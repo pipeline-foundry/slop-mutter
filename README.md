@@ -70,6 +70,26 @@ Keep the version in both manifests in sync when releasing.
   Developer Dashboard. Scripted publishing additionally needs an OAuth
   client (client ID/secret/refresh token) for the Chrome Web Store API.
 
+## Support / monetization
+
+Slop Mutter is MIT-licensed and free, with no ads, trackers, or network
+calls. The core mute buttons - and all bug and security fixes - stay free
+forever; that boundary will not move.
+
+Sustainability plan, in order:
+
+1. Voluntary GitHub Sponsors support once the org sponsors profile is
+   enabled (not configured yet, so there is deliberately no funding link
+   here - broken funding links help nobody).
+2. Only if usage warrants it, an optional one-time-unlock Pro add-on for
+   convenience features (for example synced mute lists or auto-mute
+   rules) sold outside the stores. The free core is never paywalled,
+   slowed, or nagged to upsell it.
+
+Explicitly rejected: advertising or sponsor slots inside the extension
+(it injects into someone else's product), telemetry, and dark-pattern
+upsells of any kind.
+
 ## License
 
 MIT - see LICENSE.
