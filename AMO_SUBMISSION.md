@@ -20,20 +20,34 @@ content.css, icons/.
 
 Name: Slop Mutter
 
-Summary: One-click Mute profile and Mute conversation buttons next to the
-three-dots menu on X posts.
+Summary: One-click mute buttons for X: mute a profile or a whole
+conversation from any post, right next to the three-dots menu. Free,
+open source, no data collected.
 
 Description:
 Slop Mutter adds two small buttons immediately to the left of the
-three-dots menu on every X post: mute that profile, or mute that
-conversation. Each button opens the post own X menu and clicks the
-matching native item ("Mute @handle" / "Mute this conversation"),
-including X confirmation dialog when one appears. On your own posts the
-profile button is hidden (X offers no self-mute).
+three-dots menu on every X post:
 
-The extension makes no network calls, includes no analytics or tracking,
-and stores no data. Source is unminified in the submission package and in
-the public repository.
+- Mute profile: mutes that account in one click.
+- Mute conversation: mutes that thread in one click.
+
+Each button opens the post own X menu and clicks the matching native
+item ("Mute @handle" / "Mute this conversation"), including X
+confirmation dialog when one appears. You always see X own menu do
+the muting - nothing happens invisibly. Works on both the classic X
+web app and the rebuilt x-web layout. On your own posts the profile
+button is hidden (X offers no self-mute), and if X does not offer a
+mute item for a post, the button says so instead of guessing.
+
+The core buttons are free forever, including all fixes. The extension
+makes no network calls, includes no analytics or tracking, and stores
+no data. Source is unminified in the submission package and in the
+public repository.
+
+Slop Mutter is maintained by one person in spare time. If it saves you
+time, voluntary support via GitHub Sponsors helps keep it maintained
+through X frequent layout changes:
+https://github.com/sponsors/Jorge-Mouta
 
 Permissions justification:
 Host access to x.com and twitter.com is required so the content script
