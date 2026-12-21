@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Slop Mutter",
   "short_name": "Slop Mutter",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Slop Mutter: one-click Mute profile and Mute conversation buttons next to the three-dots menu on X posts.",
   "minimum_chrome_version": "116",
   "icons": {

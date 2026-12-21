@@ -163,7 +163,11 @@
       // the post menu sits after the handle at the far end of the row.
       const popupType = (el.getAttribute("aria-haspopup") || "").toLowerCase();
       if (popupType && popupType !== "menu" && popupType !== "true") return false;
-      if (/verified/i.test(el.getAttribute("aria-label") || "")) return false;
+      const label = el.getAttribute("aria-label") || "";
+      if (/verified/i.test(label)) return false;
+      // Grok/explain buttons can appear in the post header with a menu
+      // popup; they are not the post's "..." menu.
+      if (/grok/i.test(label) || /grok/i.test(el.getAttribute("data-testid") || "")) return false;
       if (el.querySelector('svg use[href^="#icon-verified"], [aria-label="Verified account"]')) return false;
       if (handleNode && !(handleNode.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) return false;
       let node = el.parentElement;
@@ -173,7 +177,12 @@
       }
       return false;
     });
-    return candidates[0] || null;
+    if (!candidates.length) return null;
+    // Prefer the explicit "More"/"More options" menu label when present;
+    // otherwise pick the rightmost candidate (the post menu sits at the
+    // far end of the header row, after any Grok/other header buttons).
+    const preferred = candidates.find((el) => /more/i.test(el.getAttribute("aria-label") || ""));
+    return preferred || candidates[candidates.length - 1] || null;
   }
 
   function caretForArticle(article) {
