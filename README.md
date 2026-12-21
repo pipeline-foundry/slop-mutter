@@ -1,6 +1,8 @@
 # Slop Mutter
 
-Firefox and Chrome/Chromium extension for X (formerly Twitter).
+AI slop is getting out of hand. Slop Mutter is a Firefox and
+Chrome/Chromium extension for X (formerly Twitter) that adds one-click
+mute buttons to every post.
 
 Adds two small buttons immediately to the left of the three-dots (...) menu on
 every X post:

@@ -20,13 +20,11 @@ content.css, icons/.
 
 Name: Slop Mutter
 
-Summary: One-click mute buttons for X: mute a profile or a whole
-conversation from any post, right next to the three-dots menu. Free,
-open source, no data collected.
+Summary: AI slop is getting out of hand. Slop Mutter adds one-click Mute profile and Mute conversation buttons next to the three-dots menu on X posts. Free, open source, no data collected.
 
 Description:
-Slop Mutter adds two small buttons immediately to the left of the
-three-dots menu on every X post:
+AI slop is getting out of hand. Slop Mutter adds two small buttons
+immediately to the left of the three-dots menu on every X post:
 
 - Mute profile: mutes that account in one click.
 - Mute conversation: mutes that thread in one click.
