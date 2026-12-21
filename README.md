@@ -86,9 +86,10 @@ forever; that boundary will not move.
 
 Sustainability plan, in order:
 
-1. Voluntary GitHub Sponsors support once the org sponsors profile is
-   enabled (not configured yet, so there is deliberately no funding link
-   here - broken funding links help nobody).
+1. Voluntary GitHub Sponsors support:
+   https://github.com/sponsors/Jorge-Mouta - Slop Mutter is maintained by
+   one person in spare time, and sponsorships fund keeping up with X
+   layout changes.
 2. Only if usage warrants it, an optional one-time-unlock Pro add-on for
    convenience features (for example synced mute lists or auto-mute
    rules) sold outside the stores. The free core is never paywalled,
