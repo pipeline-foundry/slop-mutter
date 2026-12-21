@@ -17,12 +17,27 @@ foreach ($d in @($firefoxDir, $chromeDir)) {
 Copy-Item (Join-Path $root 'manifest.json') (Join-Path $firefoxDir 'manifest.json')
 Copy-Item (Join-Path $root 'chrome\manifest.json') (Join-Path $chromeDir 'manifest.json')
 
+# Zip via the .NET API with explicit forward-slash entry names:
+# Compress-Archive on Windows writes backslash names (icons\icon.png)
+# that AMO's validator rejects as invalid file names.
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+function New-DeployZip($dir, $zip) {
+    if (Test-Path $zip) { Remove-Item -Force $zip }
+    $archive = [System.IO.Compression.ZipFile]::Open($zip, 'Create')
+    try {
+        Get-ChildItem -Recurse -File $dir | ForEach-Object {
+            $relative = $_.FullName.Substring($dir.Length + 1) -replace '\\', '/'
+            [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $_.FullName, $relative) | Out-Null
+        }
+    } finally {
+        $archive.Dispose()
+    }
+}
 foreach ($pkg in @(
     @{ Dir = $firefoxDir; Zip = (Join-Path $dist 'slop-mutter-firefox.zip') },
     @{ Dir = $chromeDir;  Zip = (Join-Path $dist 'slop-mutter-chrome.zip') }
 )) {
-    if (Test-Path $pkg.Zip) { Remove-Item -Force $pkg.Zip }
-    Compress-Archive -Path (Join-Path $pkg.Dir '*') -DestinationPath $pkg.Zip
+    New-DeployZip $pkg.Dir $pkg.Zip
     $len = (Get-Item $pkg.Zip).Length
     Write-Host "$($pkg.Zip) ($len bytes)"
 }
