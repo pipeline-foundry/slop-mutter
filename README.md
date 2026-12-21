@@ -14,23 +14,32 @@ Mute this conversation), including X's confirmation dialog when one appears.
 No X credentials, API tokens, or network calls are involved, and no data
 leaves the page.
 
-## Install in Firefox (temporary, for testing)
+## Install
 
-1. Open about:debugging#/runtime/this-firefox
-2. Click Load Temporary Add-on...
-3. Select manifest.json in this folder.
-4. Open (or reload) an x.com tab. You should see the two new buttons to the
-   left of the ... on each post. Hover either button for its label.
+### Firefox (manual install from GitHub Releases)
 
-Temporary add-ons are removed when Firefox closes, and after changing
-manifest.json you must click Reload on the extension card (or remove and
-re-load it) for the new permissions/content_scripts to take effect.
+1. Download slop-mutter-firefox.zip from the Releases page (or build it
+   yourself, see Build below) and unzip it anywhere.
+2. Open about:debugging#/runtime/this-firefox
+3. Click Load Temporary Add-on... and select manifest.json in the unzipped
+   folder.
+4. Open (or reload) an x.com tab. The two buttons appear to the left of
+   the ... on each post; hover either button for its label.
+5. After changing manifest.json, click Reload on the extension card (or
+   remove and re-load it) for new permissions/content_scripts to take effect.
 
-## Install in Chrome/Chromium (unpacked, for testing)
+Note: temporary add-ons are removed when Firefox closes - repeat step 3
+after a restart. A permanent one-click install is coming via the AMO
+listing (submission in preparation, see Publishing); this README will be
+updated with the listing link once it is live.
 
-1. Run .\build.ps1 (see Build below) so dist\chrome exists.
-2. Open chrome://extensions and enable Developer mode.
-3. Click Load unpacked and select the dist\chrome folder.
+### Chrome / Edge (manual install from GitHub Releases)
+
+1. Download slop-mutter-chrome.zip from the Releases page (or build it
+   yourself) and unzip it anywhere.
+2. Chrome: open chrome://extensions - Edge: open edge://extensions.
+   Enable Developer mode.
+3. Click Load unpacked and select the unzipped folder.
 4. Open (or reload) an x.com tab; the two buttons appear left of the ...
    on each post, same as in Firefox.
 
@@ -61,14 +70,13 @@ Keep the version in both manifests in sync when releasing.
 
 ## Publishing
 
-- Firefox (AMO): upload dist\slop-mutter-firefox.zip at
-  https://addons.mozilla.org/developers/ - AMO signing is required for
-  permanent installs. For scripted signing, create API keys there and run
-  web-ext sign with WEB_EXT_API_KEY / WEB_EXT_API_SECRET set.
-- Chrome: register a Chrome Web Store developer account (one-time US$5),
-  then upload dist\slop-mutter-chrome.zip in the Chrome Web Store
-  Developer Dashboard. Scripted publishing additionally needs an OAuth
-  client (client ID/secret/refresh token) for the Chrome Web Store API.
+Firefox-only submission is in preparation (see AMO_SUBMISSION.md for the
+copy-paste-ready listing text and step-by-step upload). The submission
+package is dist\slop-mutter-firefox.zip, also attached to every GitHub
+release. Chrome Web Store publishing is postponed (one-time US$5 developer
+registration fee); until then Chrome/Edge users install manually as above.
+Microsoft Edge Add-ons submission is free and uses the same Chrome zip if
+that route is wanted later.
 
 ## Support / monetization
 
