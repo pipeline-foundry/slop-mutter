@@ -28,7 +28,7 @@ an **editor's stamp / redaction mark**:
 Per action:
 - **Profile mute** -> stamped `MUTED` verdict on the exiting row.
 - **Not interested** -> stamped `NOT INTERESTED` verdict, quick dismissal.
-- **Conversation mute** -> a quiet hush, not a joke: compact smooth theme-coloured frame blink marker.
+- **Conversation mute** -> a quiet hush, not a joke: compact smooth soft theme-coloured wash marker.
 
 ### 2. Old-web layer (chrome, toasts)
 
@@ -110,7 +110,7 @@ curated effects and adds no canvas debris.
 - `content.css` — seven measured family tiers (`--xqm-effect-ink`,
   `--xqm-ink-dim`, `--xqm-ink-black`), `xqm-fx-row` / `xqm-fx-fold` /
   `xqm-fx-slide` exits, `.xqm-ghost`, `.xqm-verdict` stamp, `.xqm-muted-marker`
-  top underline, `.xqm-silence` frame blink stamp badge (bell/slash + label), plus
+  top underline, `.xqm-silence` soft theme-coloured wash stamp badge (bell/slash + label), plus
   reduced-motion and forced-colors guards.
 - `icons.js` — 24px glyph grid, 1.8 stroke, curated effect marks
   (`off`, `fade`, `fold`, `slide`) and family/motion tables; `buildIcon(kind,

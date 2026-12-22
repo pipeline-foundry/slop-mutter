@@ -530,7 +530,7 @@
     veil.className = "xqm-conv-blink";
     veil.setAttribute("aria-hidden", "true");
     el.appendChild(veil);
-    window.setTimeout(function () { if (veil.isConnected) veil.remove(); }, 300);
+    window.setTimeout(function () { if (veil.isConnected) veil.remove(); }, 420);
   }
 
   // <icons:fx>
@@ -614,7 +614,7 @@
     window.setTimeout(function () {
       clearArticleFx(article);
       FX_ACTIVE.delete(article);
-    }, 320);
+    }, 420);
   }
 
   function appendCulturalFx(ghost, dur) {

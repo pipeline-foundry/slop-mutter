@@ -20,7 +20,7 @@ classes (`EFFECT_MARKS`, `EFFECT_FAMILY`, `EFFECT_FX`).
 | Name | Exit class | Motion | Family | Conversation flourish |
 |---|---|---|---|---|
 | `off` | none | no snapshot, no class, no animation; toast only | none (neutral ink) | none (`playArticleFx` returns early) |
-| `fade` (default) | `xqm-fx-row` | row fade + slight lift / bottom clip; base CSS 240ms | system | smooth theme-coloured frame blink |
+| `fade` (default) | `xqm-fx-row` | row fade + slight lift / bottom clip; base CSS 240ms | system | smooth soft theme-coloured wash |
 | `fold` | `xqm-fx-fold` | top-origin fold + clip collapse; base CSS 260ms | social | same marker, underline in social ink |
 | `slide` | `xqm-fx-slide` | short left slide + fade; base CSS 220ms | cyber | same marker, underline in cyber ink |
 
@@ -30,7 +30,7 @@ duration. Product exits pass explicit durations that override them on the ghost:
 takes no snapshot.
 
 Conversation mute is deliberately not a removal animation: the post stays in place and
-gets the shared smooth theme-coloured frame blink in section 5 for every curated
+gets the shared smooth soft theme-coloured wash in section 5 for every curated
 effect.
 
 ---
@@ -57,7 +57,7 @@ Implications implemented in `content.js`:
   immediately over it for 480ms, inside X's ~455–520ms removal window.
 - **Not interested** (default `fade`): snapshot before click because X removes the post
   synchronously (~20ms); same hidden-original clone path with a 200ms exit.
-- **Conversation**: post survives; play the smooth theme-coloured frame blink in place after the
+- **Conversation**: post survives; play the smooth soft theme-coloured wash in place after the
   menu closes (with a +90ms menu-gone grace and dialog handling if one appears).
 
 ---
@@ -109,11 +109,11 @@ The exit clone carries an editorial verdict badge, not an impact label:
   tracking; heat family ink and 2px border; 140ms `xqm-verdict-in`
 - lifecycle: appended inside the ghost so it leaves with the row; absent for `off`;
   hidden under `prefers-reduced-motion: reduce`
-- conversation mute has no verdict stamp; it uses the theme-coloured frame blink/marker instead.
+- conversation mute has no verdict stamp; it uses the soft theme-coloured wash/marker instead.
 
 ---
 
-## 5. Conversation silence (theme-coloured frame blink + underline)
+## 5. Conversation silence (soft theme-coloured wash + underline)
 
 `playArticleFx(article)` runs on the surviving post for any non-`off` effect:
 
@@ -162,7 +162,7 @@ Current curated assignment: `fade` → system, `fold` → social, `slide` → cy
 `content.css` but are not assigned to a shipped effect.
 
 Accent: `--xqm-accent` is `rgb(23, 122, 190)` (`#177abe`, system white tier; 4.60:1 on
-white), used for the toast, focus outline, theme-coloured frame blink border/text and silence slash. X's brighter blue
+white), used for the toast, focus outline, soft theme-coloured wash border/text and silence slash. X's brighter blue
 `rgb(29, 155, 240)` measures 3.00:1 on white and survives only as the translucent
 `--xqm-accent-bright` hover wash, not for body text or the toast.
 
@@ -257,7 +257,7 @@ With no X tab open it says `Open x.com to pick an effect.` instead of pretending
    X canvas colour would require re-measuring and updating the threshold.
 7. **Legacy stored effect names are ignored.** Only the four curated names are known, so
    an old value falls back to `fade`.
-8. **Conversation theme-coloured frame blink uses accent blue**, while the underline uses the effect's
+8. **Conversation soft theme-coloured wash uses accent blue**, while the underline uses the effect's
    family ink; this asymmetry is intentional (the ring is the signal layer, the underline
    carries the effect family).
 

@@ -45,7 +45,7 @@ The toolbar popup chooses one of four curated animations: Off, Fade (default),
 Fold and Slide. The popup shows each effect's small mark; on-post buttons stay
 plain silhouettes. Profile exits use a 480ms hidden-original clone with a
 "MUTED" verdict, Not interested uses a 200ms clone with "NOT INTERESTED", and
-conversation mute leaves the post in place with a smooth theme-coloured frame blink. Reduced-motion settings remove the motion
+conversation mute leaves the post in place with a smooth soft theme-coloured wash. Reduced-motion settings remove the motion
 and keep the confirmation toast.
 
 The core buttons are free to use for personal, non-commercial purposes,
