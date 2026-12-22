@@ -78,11 +78,11 @@
 <div class="ok-box">
   <b>Why two paths exist:</b> a profile mute removes the post, so there is nothing left to animate —
   the clone is taken before the click and animates while X tears the original down.
-  A conversation mute leaves the post, so the post itself animates. Same 13 visual families feed both.
+  A conversation mute leaves the post, so the post itself animates. Same 15 visual families feed both.
 </div>
 
-<h2>2 &nbsp;The 13 visual families, and which effects use each</h2>
-<p class="sub">21 effects map onto 13 distinct animations (default: fade). Effects sharing a family look identical
+<h2>2 &nbsp;The 15 visual families, and which effects use each</h2>
+<p class="sub">23 effects map onto 15 distinct animations (curated product set: fade, fold, slide). Effects sharing a family look identical
 on the post — only their button glyph, colour and motion differ.</p>
 <table id="families">
   <thead><tr><th>Visual</th><th>CSS class</th><th>Effects using it</th><th>Keyframe count</th></tr></thead>
@@ -143,7 +143,7 @@ takes its place and plays the exit, then removes itself.</p>
     fatality:'collapse', blackhole:'collapse',
     shred:'shred', yeet:'launch', confetti:'party',
     bonk:'stamp', stamp:'stamp', ratio:'soft', bruh:'soft',
-    skillissue:'glitch', glitch:'glitch', gravity:'drop', cyber:'cyber', fade:'row'
+    skillissue:'glitch', glitch:'glitch', gravity:'drop', cyber:'cyber', fade:'row', fold:'fold', slide:'slide'
   };
 
   const byVisual = {};

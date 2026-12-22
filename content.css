@@ -150,7 +150,7 @@
 
    The base silhouette never takes a family colour: it stays --xqm-icon so
    the button keeps reading as "mute" at a glance. Only the effect mark is
-   tinted, which is what makes twenty-one variants legible as one control.
+   tinted, which is what makes twenty-three variants legible as one control.
    ========================================================================== */
 
 /* X ships THREE schemas and each gets its own measured values. One dark
@@ -446,6 +446,29 @@
   animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+@keyframes xqm-fx-fold {
+  0%   { opacity: 1; transform: translateY(0) scaleY(1); clip-path: inset(0 0 0 0 round 16px); }
+  100% { opacity: 0; transform: translateY(-8px) scaleY(0.86); clip-path: inset(0 0 100% 0 round 16px); }
+}
+
+.xqm-fx-fold {
+  animation-name: xqm-fx-fold;
+  transform-origin: 50% 0;
+  --xqm-fx-dur: 260ms;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+@keyframes xqm-fx-slide {
+  0%   { opacity: 1; transform: translateX(0) scale(1); }
+  100% { opacity: 0; transform: translateX(-28px) scale(0.992); }
+}
+
+.xqm-fx-slide {
+  animation-name: xqm-fx-slide;
+  --xqm-fx-dur: 220ms;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
 .xqm-fx-blast    { animation-name: xqm-fx-blast; }
 .xqm-fx-char     { animation-name: xqm-fx-char;     --xqm-fx-dur: 1100ms; }
 .xqm-fx-dissolve { animation-name: xqm-fx-dissolve; --xqm-fx-dur: 1000ms; }
@@ -718,12 +741,15 @@
 
 /* Default row removal: one short keyframe, no layered loop, so the clone
    collapses and leaves in 240ms instead of hanging over the timeline. */
-.xqm-ghost.xqm-fx.xqm-fx-row {
-  animation-name: xqm-fx-row;
-  animation-duration: 240ms;
-  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+.xqm-ghost.xqm-fx.xqm-fx-row,
+.xqm-ghost.xqm-fx.xqm-fx-fold,
+.xqm-ghost.xqm-fx.xqm-fx-slide {
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
   animation-fill-mode: both;
 }
+.xqm-ghost.xqm-fx.xqm-fx-row  { animation-name: xqm-fx-row; }
+.xqm-ghost.xqm-fx.xqm-fx-fold { animation-name: xqm-fx-fold; transform-origin: 50% 0; }
+.xqm-ghost.xqm-fx.xqm-fx-slide { animation-name: xqm-fx-slide; }
 
 @media (prefers-reduced-motion: reduce) {
   .xqm-btn,

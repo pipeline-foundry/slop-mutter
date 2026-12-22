@@ -57,6 +57,7 @@
   var EFFECT_MOTION = window.__xqmIcons.EFFECT_MOTION;
   var EFFECT_FAMILY = window.__xqmIcons.EFFECT_FAMILY;
   var EFFECT_FX = window.__xqmIcons.EFFECT_FX;
+  var CALM_EFFECTS = { fade: 1, fold: 1, slide: 1 };
   var buildIcon = window.__xqmIcons.buildIcon;
 
     const DEBUG = /xqmdebug/.test(window.location.search + window.location.hash);
@@ -551,8 +552,10 @@
     var ink = fxInks();
     switch (ACTIVE_EFFECT) {
       case "fade":
-        // The default conversation path is deliberately silent on the canvas:
-        // the bell/marker carries the meaning, with no particle burst.
+      case "fold":
+      case "slide":
+        // Curated effects stay off the canvas; the CSS row exit and the
+        // frame-ring conversation marker carry the meaning.
         break;
       case "burn":
       case "toasty":
@@ -1226,9 +1229,9 @@
     function runGravity(gg) { engine.slice(gg, { source: source, bands: 24, vertical: true, spread: 40, life: 1.7, spinRate: 0.5 }); }
     function runPopups() { fxErrorStack(source); }
 
-    // Default effect: the row-removal CSS keyframe is the whole animation.
+    // Curated effects: the CSS exit/marker keyframes are the whole animation.
     // No particles, flash, shake, labels or inline style mutation.
-    if (ACTIVE_EFFECT === "fade") return;
+    if (CALM_EFFECTS[ACTIVE_EFFECT]) return;
 
     // The demo's chain mutates the element's style and class directly (fades,
     // grayscale, blur). That is part of the feel, so the lines stay - but a
@@ -1586,10 +1589,13 @@ if (ACTIVE_EFFECT === 'burn') {
     };
 
     ghost.addEventListener("animationend", onEnd);
+    var fallbackMs = durationMs
+      ? durationMs + 250
+      : (CALM_EFFECTS[ACTIVE_EFFECT] ? 500 : 2400);
     timer = window.setTimeout(function () {
       ghost.removeEventListener("animationend", onEnd);
       removeGhost(ghost);
-    }, durationMs ? durationMs + 250 : 2400);
+    }, fallbackMs);
   }
   // </icons:exit>
 
@@ -1656,7 +1662,7 @@ if (ACTIVE_EFFECT === 'burn') {
       }
 
       const removesPost = kind === "profile" || kind === "notinterested";
-      const liveExit = ACTIVE_EFFECT === "fade";
+      const liveExit = !!CALM_EFFECTS[ACTIVE_EFFECT];
       // Snapshot BEFORE the click: Not interested removes the post
       // synchronously during the click dispatch, so a later snapshot is gone.
       if (removesPost) ghost = snapshotForExit(article);

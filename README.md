@@ -50,7 +50,7 @@ updated with the listing link once it is live.
 ## Effect picker
 
 Click the extension toolbar button to pick the animation played when a mute or
-dismissal runs (22 names, including Off; the default is Fade, a calm row-removal animation). The choice is stored in x.com's own
+dismissal runs (curated set: Off, Fade, Fold, Slide; default is Fade, a calm row-removal animation). The choice is stored in x.com's own
 `localStorage` under `xqm:effect:v2`; the popup asks open X tabs for the current
 value and pushes changes to them. With no X tab open the popup says so instead
 of pretending to save. Nothing is sent anywhere and no extension storage is

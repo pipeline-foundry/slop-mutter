@@ -51,7 +51,7 @@ header h1 {
 
 #grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 6px;
 }
 
@@ -70,10 +70,16 @@ header h1 {
   /* Colour is never the only channel: the chosen cell is marked with a ring
      and a check, not just a tint. */
   position: relative;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 90ms ease;
 }
 
 .effect:hover {
   border-color: var(--dim);
+  background: color-mix(in srgb, var(--panel) 88%, var(--ink));
+}
+
+.effect:active {
+  transform: scale(0.985);
 }
 
 .effect:focus-visible {
@@ -126,6 +132,12 @@ footer p {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .effect {
+    transition: none;
+  }
+  .effect:active {
+    transform: none;
+  }
   .effect svg {
     animation: none !important;
   }

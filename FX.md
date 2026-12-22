@@ -41,7 +41,7 @@ only when the exit starts, so it cannot freeze over the live post.
 
 ---
 
-## 2. Effects: 22 names (21 effects + off), 13 visual classes
+## 2. Effects: 24 names (23 effects + off), 15 visual classes
 
 Effect names are user-facing; visual families are what the CSS implements.
 Several effects deliberately share a visual.
@@ -61,10 +61,16 @@ Several effects deliberately share a visual.
 | `xqm-fx-drop` | gravity |
 | `xqm-fx-cyber` | cyber |
 | `xqm-fx-row` | fade (default) |
+| `xqm-fx-fold` | fold |
+| `xqm-fx-slide` | slide |
 
-`fade` is the default: one 240ms row fold/fade keyframe, no particles, flash,
-shake, label or inline-style mutation. `off` maps to no class at all: no
-snapshot is taken and no animation runs.
+The product picker exposes the curated motion-safe set: **Off, Fade (default),
+Fold, Slide**. `fade` folds/fades the row clone; `fold` folds it upward from the
+top edge; `slide` slides it out left with a short fade. All three stay off the
+canvas: no particles, flash, shake, label or inline-style mutation, and all use
+the same frame-ring conversation marker. The remaining effects stay in the
+tables for the preview harness and legacy values. `off` maps to no class at
+all: no snapshot is taken and no animation runs.
 
 The live-post (conversation) path uses the light flavour: `fxSilence` (bell +
 slash) plus a temporary marker; the default `fade` adds no debris burst, while
@@ -130,7 +136,8 @@ Icon motion cadence varies by schema: 1.0x white, 0.9x dim, 0.82x black.
 
 ## 6. Effect selection
 
-`popup.html/css/js` is an effect chooser for all 22 names (including Off),
+`popup.html/css/js` is an effect chooser for the curated 4 names (Off, Fade,
+Fold, Slide),
 using the same glyph builder and tables from `icons.js`. The active choice is
 persisted in x.com's `localStorage` key `xqm:effect:v2`; the content script
 exposes `xqm:get` / `xqm:set` runtime messages for open X tabs. The popup does
@@ -145,7 +152,7 @@ the status line says so plainly when none is open.
 
 **Verified against files / live capture:**
 
-- 22 effect names load; `__xqm` exposes buildIcon / setEffect / playFx / ghost /
+- 24 effect names load; the picker shows the curated 4; `__xqm` exposes buildIcon / setEffect / playFx / ghost /
   exitFx / effects / active / decode / killFx.
 - Glyph tables resolve per-effect marks and family colours; all marks built with
   DOM APIs.
@@ -174,9 +181,10 @@ the status line says so plainly when none is open.
 
 ## 8. Known defects / next work
 
-1. **Default motion redesigned; optional 20 effects still loud.** Default
-   `fade` uses calm row removal + silence/marker for conversation; the other
-   effects keep the old demo-style choreography until individually reworked.
+1. **Default/curated motion redesigned; legacy effects still loud internally.**
+   Fade/Fold/Slide use calm row removal + frame-ring conversation marker; the
+   other 20 effects stay in the tables for previews but are hidden from the
+   product picker until reworked or removed.
 2. Live verification of the new default fade/row animation on x.com is still
    pending (timing already verified live; CSS/visual feel not re-captured).
 3. `playChoreo` still carries demo-era per-effect inline style mutation and a

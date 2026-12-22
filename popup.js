@@ -14,6 +14,8 @@
   var FREE_LABELS = {
     off: "Off",
     fade: "Fade",
+    fold: "Fold",
+    slide: "Slide",
     burn: "Burn",
     toasty: "Toasty",
     acid: "Acid",
@@ -46,12 +48,8 @@
     else status.removeAttribute("data-error");
   }
 
-  // "off" first so the kill switch is always in the same place.
-  var names = Object.keys(icons.EFFECT_MARKS).sort((a, b) => {
-    if (a === "off") return -1;
-    if (b === "off") return 1;
-    return (FREE_LABELS[a] || a).localeCompare(FREE_LABELS[b] || b);
-  });
+  // Curated list only: Off first, then the calm motion-safe set.
+  var names = icons.CURATED_EFFECTS.filter((name) => name === "off" || icons.EFFECT_MARKS[name]);
 
   function build(name) {
     var cell = document.createElement("button");

@@ -122,6 +122,15 @@
         { d: "M1.6 5h6.8" },
         { d: "M1.6 7.6h4.4" },
       ],
+      fold: [
+        { d: "M1.8 2.2h6.4" },
+        { d: "M1.8 5h6.4" },
+        { d: "M2.8 7.8l4.4-1.6" },
+      ],
+      slide: [
+        { d: "M1.4 5h7.2" },
+        { d: "M5.8 2.2L8.6 5l-2.8 2.8" },
+      ],
       off: [
         { d: "M5 1.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z" },
         { d: "M3.3 5h3.4" },
@@ -134,7 +143,7 @@
       confetti: "pop", bonk: "swing", ratio: "drift", bruh: "pulse",
       skillissue: "spin", gravity: "drop", popups: "pop", glitch: "glitch",
       stamp: "thump", ash: "drift", dissolve: "blink", cyber: "scan",
-      fade: "drift", off: "still",
+      fade: "drift", fold: "swing", slide: "launch", off: "still",
     }
 
   var EFFECT_FAMILY = {
@@ -145,6 +154,8 @@
       ratio: "social", bruh: "social", skillissue: "social",
       cyber: "cyber",
       fade: "system",
+      fold: "social",
+      slide: "cyber",
       off: "none",
     }
 
@@ -156,7 +167,7 @@
       skillissue: "xqm-fx-glitch", gravity: "xqm-fx-drop", popups: "xqm-fx-blast",
       glitch: "xqm-fx-glitch", stamp: "xqm-fx-stamp", ash: "xqm-fx-dissolve",
       dissolve: "xqm-fx-dissolve", cyber: "xqm-fx-cyber",
-      fade: "xqm-fx-row", off: "",
+      fade: "xqm-fx-row", fold: "xqm-fx-fold", slide: "xqm-fx-slide", off: "",
     }
 
   function buildIcon(kind, effect) {
@@ -224,6 +235,9 @@
 
   // Exposed for the popup, which has no content script to reach into.
   window.__xqmIcons = {
+    // Product picker exposes only the curated motion-safe set; the rest stay
+    // in the tables for the preview harness and legacy localStorage values.
+    CURATED_EFFECTS: ["off", "fade", "fold", "slide"],
     EFFECT_MARKS: EFFECT_MARKS,
     EFFECT_MOTION: EFFECT_MOTION,
     EFFECT_FAMILY: EFFECT_FAMILY,
