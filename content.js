@@ -561,7 +561,7 @@
     wrap.appendChild(svg);
     wrap.appendChild(label);
     el.appendChild(wrap);
-    window.setTimeout(function () { if (wrap.isConnected) wrap.remove(); }, 340);
+    window.setTimeout(function () { if (wrap.isConnected) wrap.remove(); }, 520);
   }
 
   // <icons:fx>
@@ -650,15 +650,16 @@
       article.classList.remove("xqm-muted-marker");
       clearArticleFx(article);
       FX_ACTIVE.delete(article);
-    }, 430);
+    }, 700);
   }
 
-  function appendCulturalFx(ghost) {
+  function appendCulturalFx(ghost, dur) {
     var spec = FX_LABELS[ACTIVE_EFFECT];
     if (spec) {
       var box = document.createElement("div");
       box.className = "xqm-fx-label xqm-fx-label-" + (spec[1] || "slam");
       box.setAttribute("aria-hidden", "true");
+      if (dur) box.style.animationDuration = dur + "ms";
       var span = document.createElement("span");
       span.textContent = spec[0];
       box.appendChild(span);
@@ -752,7 +753,7 @@
       stamp.textContent = verdict;
       ghost.appendChild(stamp);
     }
-    appendCulturalFx(ghost);
+    appendCulturalFx(ghost, dur);
     window.__xqm.lastExit = {
       effect: ACTIVE_EFFECT,
       dur: dur,
@@ -858,30 +859,42 @@
 
       const removesPost = kind === "profile" || kind === "notinterested";
       const liveExit = !!EFFECT_FX[ACTIVE_EFFECT];
+      const exitMs = kind === "notinterested" ? 480 : 680;
       // Snapshot BEFORE the click: Not interested removes the post
       // synchronously during the click dispatch, so a later snapshot is gone.
       if (removesPost) ghost = snapshotForExit(article);
 
-      clickElement(item);
-      // X can restore keyboard focus to the ... trigger when the menu closes;
-      // because the menu was opened programmatically that shows a focus ring
-      // around the dots. Release it once the menu action has been dispatched.
-      releaseCaretFocus(caret);
       if (liveExit && removesPost && ghost) {
-        // Hide the live original (keeping its layout space) and play the
-        // exit clone immediately over it inside the natural action window:
-        // 480ms matches profile's API wait; 200ms for the instant dismiss.
+        // Play the full exit while the live row is hidden but still occupying
+        // its layout space. The native menu click is delayed just enough that
+        // X's removal lands at the end of the motion (no clone over reflow).
         hiddenVisibility = article.style.visibility;
         article.style.visibility = "hidden";
         exitStarted = true;
         playExitFx(
           ghost,
-          kind === "notinterested" ? 260 : 480,
+          exitMs,
           EDITORIAL_EFFECTS[ACTIVE_EFFECT]
             ? (kind === "notinterested" ? "NOT INTERESTED" : "MUTED")
             : null
         );
+        const lead = kind === "notinterested" ? exitMs - 20 : 170;
+        await new Promise(function (resolve) { window.setTimeout(resolve, lead); });
       }
+
+      if (item.isConnected) {
+        clickElement(item);
+      } else {
+        // Menu timed out during a long animation: reopen once and retry.
+        clickElement(caret);
+        const menu2 = await waitFor(findOpenMenu, 1000);
+        const item2 = menu2 ? findMenuItem(menu2, kind, screenName) : null;
+        if (item2) clickElement(item2);
+      }
+      // X can restore keyboard focus to the ... trigger when the menu closes;
+      // because the menu was opened programmatically that shows a focus ring
+      // around the dots. Release it once the menu action has been dispatched.
+      releaseCaretFocus(caret);
       if (kind !== "notinterested") {
         await confirmIfDialogAppears(article, menu);
       }

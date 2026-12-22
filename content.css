@@ -332,7 +332,7 @@ html.xqm-automating [data-testid="Dropdown"] {
   border-radius: 2px;
   background: var(--xqm-effect-ink, var(--xqm-accent));
   opacity: 0;
-  animation: xqm-marker 400ms cubic-bezier(0.2, 0, 0, 1) forwards;
+  animation: xqm-marker 650ms cubic-bezier(0.2, 0, 0, 1) forwards;
   pointer-events: none;
 }
 
@@ -374,7 +374,7 @@ html.xqm-automating [data-testid="Dropdown"] {
   text-transform: uppercase;
   white-space: nowrap;
   pointer-events: none;
-  animation: xqm-silence-out 300ms ease-out forwards;
+  animation: xqm-silence-out 460ms ease-out forwards;
 }
 
 .xqm-silence svg {
@@ -386,14 +386,14 @@ html.xqm-automating [data-testid="Dropdown"] {
 
 .xqm-silence-bell {
   transform-origin: 50% 62%;
-  animation: xqm-silence-pop 160ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  animation: xqm-silence-pop 220ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
 }
 
 .xqm-silence-slash {
   stroke-width: 2.4;
   stroke-dasharray: 23;
   stroke-dashoffset: 23;
-  animation: xqm-silence-slash 140ms 90ms cubic-bezier(0.6, 0, 0.9, 0.3) forwards;
+  animation: xqm-silence-slash 180ms 110ms cubic-bezier(0.6, 0, 0.9, 0.3) forwards;
 }
 
 @keyframes xqm-silence-pop {
