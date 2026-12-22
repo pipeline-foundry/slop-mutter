@@ -618,12 +618,56 @@
   }
 
   function appendCulturalFx(ghost, dur) {
+    function meta(text) {
+      var m = document.createElement("div");
+      m.className = "xqm-fx-meta";
+      m.setAttribute("aria-hidden", "true");
+      m.textContent = text;
+      ghost.appendChild(m);
+    }
+    if (ACTIVE_EFFECT === "fatality") {
+      meta("FINISH HIM");
+      var flash = document.createElement("div");
+      flash.className = "xqm-fx-flash";
+      flash.setAttribute("aria-hidden", "true");
+      ghost.appendChild(flash);
+    }
+    if (ACTIVE_EFFECT === "toasty") {
+      var glow = document.createElement("div");
+      glow.className = "xqm-toasty-glow";
+      glow.setAttribute("aria-hidden", "true");
+      ghost.appendChild(glow);
+    }
+    if (ACTIVE_EFFECT === "ratio") {
+      var rule = document.createElement("div");
+      rule.className = "xqm-ratio-rule";
+      rule.setAttribute("aria-hidden", "true");
+      ghost.appendChild(rule);
+      var badge = document.createElement("div");
+      badge.className = "xqm-ratio-badge xqm-f-heat";
+      badge.setAttribute("aria-hidden", "true");
+      var oldV = document.createElement("span");
+      oldV.className = "old";
+      oldV.textContent = "0";
+      var arrow = document.createElement("span");
+      arrow.textContent = "\u2192";
+      var newV = document.createElement("span");
+      newV.className = "new";
+      newV.textContent = "L";
+      badge.append(oldV, arrow, newV);
+      ghost.appendChild(badge);
+    }
     var spec = FX_LABELS[ACTIVE_EFFECT];
     if (spec) {
       var box = document.createElement("div");
       box.className = "xqm-fx-label xqm-fx-label-" + (spec[1] || "slam");
       box.setAttribute("aria-hidden", "true");
-      if (dur) box.style.animationDuration = dur + "ms";
+      if (ACTIVE_EFFECT === "fatality") {
+        box.style.animationDelay = "150ms";
+        box.style.animationDuration = Math.max(260, (dur || 680) - 150) + "ms";
+      } else if (dur) {
+        box.style.animationDuration = dur + "ms";
+      }
       var span = document.createElement("span");
       span.textContent = spec[0];
       box.appendChild(span);

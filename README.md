@@ -121,6 +121,7 @@ the version in both manifests in sync when releasing.
 - `FX.md` - current operational FX record: cultural effect set, exit clone
   lifecycle/timing, verdict stamps, conversation soft theme-coloured wash, theme/family
   tokens, reduced-motion, proven/not-proven, limits and previews list.
+- `docs/fx-design-system.md` + `docs/fx-storyboards.md` - FX kit, timing windows and flagship beat sheets.
 - `docs/art-direction.md` - cultural art direction: The Feed Tribunal, verdict
   stamps, palette/type/motion rules, anti-patterns and implementation map.
 - `.skills-lock.json` - SkillHall pins for the audit/research skills used on

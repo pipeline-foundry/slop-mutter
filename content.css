@@ -339,21 +339,96 @@ html.xqm-automating [data-testid="Dropdown"] {
   100% { opacity: 0; }
 }
 
+/* Flagship FX kit: meta line, impact flash, warm wash, ratio rule/counter */
+.xqm-fx-meta {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  z-index: 6;
+  pointer-events: none;
+  font: 700 10px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--xqm-effect-ink, #e9543d);
+  animation: xqm-meta-in 180ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.xqm-fx-meta::before { content: "[ "; }
+.xqm-fx-meta::after { content: " ]"; }
+@keyframes xqm-meta-in { 0% { opacity: 0; transform: translateX(-6px); } 100% { opacity: 1; transform: none; } }
+
+.xqm-fx-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 28%, rgb(233 84 61 / 0.4), transparent 62%);
+  opacity: 0;
+  animation: xqm-fx-flash 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+@keyframes xqm-fx-flash { 0% { opacity: 0; } 22% { opacity: 1; } 100% { opacity: 0; } }
+
+.xqm-toasty-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(251 146 60 / 0.34), rgb(233 84 61 / 0.08) 46%, transparent 78%);
+  opacity: 0;
+  animation: xqm-toasty-glow 560ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+@keyframes xqm-toasty-glow { 0% { opacity: 0; } 24% { opacity: 0.85; } 60% { opacity: 0.5; } 100% { opacity: 0; } }
+
+.xqm-ratio-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 5;
+  pointer-events: none;
+  background: var(--xqm-effect-ink, #e9543d);
+  transform-origin: left center;
+  animation: xqm-ratio-rule 360ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+@keyframes xqm-ratio-rule { 0% { transform: scaleX(0); opacity: 0; } 25% { opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+
+.xqm-ratio-badge {
+  position: absolute;
+  top: 6px;
+  right: 12px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--xqm-effect-ink, #e9543d);
+  color: #fff;
+  font: 700 11px/1.1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: 0.04em;
+  transform: rotate(2deg);
+  pointer-events: none;
+  animation: xqm-ratio-badge 240ms cubic-bezier(0.05, 0.7, 0.1, 1) 180ms both;
+}
+.xqm-ratio-badge .old { text-decoration: line-through; opacity: 0.7; }
+.xqm-ratio-badge .new { font-size: 13px; }
+@keyframes xqm-ratio-badge { 0% { opacity: 0; transform: rotate(6deg) scale(1.5); } 100% { opacity: 1; transform: rotate(2deg) scale(1); } }
+
 /* --------------------------------------------------------------------------
    Cultural effect exits (recovered arcade / meme / old-web / terminal set).
    Every keyframe resolves to opacity 0; inline duration = X action window.
    -------------------------------------------------------------------------- */
-@keyframes xqm-fx-fatality { 0%{opacity:1;transform:scale(1) rotate(0)} 35%{opacity:1;transform:scale(1.06) rotate(-1deg);filter:contrast(1.15)} 100%{opacity:0;transform:scale(.82) rotate(1.5deg);filter:blur(2px)} }
-@keyframes xqm-fx-toasty { 0%{opacity:1;filter:none;transform:scale(1)} 30%{filter:sepia(.5) saturate(1.5) brightness(1.15);transform:scale(.98)} 100%{opacity:0;filter:sepia(.9) brightness(.8);transform:scale(.94)} }
+@keyframes xqm-fx-fatality { 0%{opacity:1;transform:scale(1) rotate(0);filter:saturate(.5) brightness(.9)} 12%{transform:scale(1.025);filter:saturate(1.1) brightness(1.18)} 24%{transform:scale(1) rotate(0);filter:contrast(1.12)} 58%{opacity:1;transform:scale(.97) rotate(-1deg);filter:saturate(.8)} 100%{opacity:0;transform:scale(.78) rotate(1.5deg);filter:blur(3px)} }
+@keyframes xqm-fx-toasty { 0%{opacity:1;filter:none;transform:scale(1)} 18%{filter:sepia(.38) saturate(1.35) brightness(1.12);transform:scale(.99)} 55%{filter:sepia(.55) saturate(1.25) brightness(1.04);transform:scale(.975)} 100%{opacity:0;filter:sepia(.9) brightness(.82) blur(1px);transform:scale(.94)} }
 @keyframes xqm-fx-bonk { 0%{opacity:1;transform:scale(1,1) rotate(0)} 25%{transform:scale(1.1,.72) rotate(-2deg)} 45%{transform:scale(.96,1.04)} 100%{opacity:0;transform:scale(.9,.8) rotate(2deg)} }
 @keyframes xqm-fx-stamp { 0%{opacity:1;transform:scale(1.08)} 22%{transform:scale(.88)} 100%{opacity:0;transform:scale(.72)} }
 @keyframes xqm-fx-shred { 0%{opacity:1;clip-path:inset(0 0 0 0)} 18%{clip-path:inset(0 0 62% 0)} 34%{clip-path:inset(36% 0 28% 0);transform:translateX(-4px)} 52%{clip-path:inset(68% 0 0 0);transform:translateX(4px)} 76%{clip-path:inset(0 0 0 0);transform:translateX(-2px)} 100%{opacity:0;transform:translateX(0)} }
 @keyframes xqm-fx-blackhole { 0%{opacity:1;transform:scale(1) rotate(0)} 55%{opacity:.8;transform:scale(.45) rotate(-12deg)} 100%{opacity:0;transform:scale(0) rotate(-28deg)} }
 @keyframes xqm-fx-yeet { 0%{opacity:1;transform:translate(0,0) rotate(0)} 100%{opacity:0;transform:translate(46px,-90px) rotate(12deg) scale(.92)} }
 @keyframes xqm-fx-confetti { 0%{opacity:1;transform:scale(1)} 35%{transform:scale(1.02)} 100%{opacity:0;transform:scale(.96)} }
-@keyframes xqm-fx-ratio { 0%{opacity:1;transform:translateX(0) rotate(0)} 100%{opacity:0;transform:translateX(-18px) rotate(-2deg)} }
+@keyframes xqm-fx-ratio { 0%{opacity:1;transform:translateX(0) rotate(0)} 28%{transform:translateX(-7px) rotate(-1.4deg)} 55%{transform:translateX(-3px) rotate(-2deg)} 100%{opacity:0;transform:translateX(-28px) rotate(-3deg)} }
 @keyframes xqm-fx-bruh { 0%{opacity:1;transform:scaleY(1)} 100%{opacity:0;transform:translateY(10px) scaleY(.45)} }
-@keyframes xqm-fx-popups { 0%{opacity:1;transform:scale(1);filter:none} 100%{opacity:0;transform:scale(.97);filter:brightness(.75)} }
+@keyframes xqm-fx-popups { 0%{opacity:1;transform:scale(1);filter:none} 70%{opacity:1;transform:scale(1);filter:brightness(.95)} 100%{opacity:0;transform:scale(.96);filter:brightness(.7)} }
 @keyframes xqm-fx-glitch { 0%{opacity:1;transform:none;filter:none} 12%{transform:translate(-3px,0) skewX(-1.2deg);filter:hue-rotate(70deg) saturate(1.6)} 22%{transform:translate(3px,0);filter:none} 48%{transform:translate(-2px,0);filter:invert(.85)} 58%{transform:translate(2px,0);filter:none} 100%{opacity:0;transform:translate(0,0) scale(1.02);filter:none} }
 @keyframes xqm-fx-cyber { 0%{opacity:1;clip-path:inset(0 0 0 0);transform:translateX(0)} 25%{clip-path:inset(0 0 0 30%);transform:translateX(-4px)} 55%{clip-path:inset(0 0 0 8%);transform:translateX(3px)} 100%{opacity:0;clip-path:inset(0 0 0 100%);transform:translateX(0)} }
 .xqm-fx-fatality { animation-name: xqm-fx-fatality; }
@@ -419,7 +494,8 @@ html.xqm-automating [data-testid="Dropdown"] {
 .xqm-errwin-bar { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 2px 6px; background: linear-gradient(90deg, #0a246a, #3a6ea5); color: #fff; font-weight: 700; font-size: 10px; }
 .xqm-errwin-close { width: 14px; height: 12px; display: grid; place-items: center; background: #d4d0c8; color: #000; border: 1px solid #808080; font-size: 9px; }
 .xqm-errwin p { margin: 10px 8px 8px; }
-.xqm-errwin button { display: block; margin: 0 8px 8px auto; min-width: 52px; padding: 1px 7px; background: #d4d0c8; color: #000; border: 1px solid #808080; font: inherit; }
+.xqm-errwin button { display: block; margin: 0 8px 8px auto; min-width: 52px; padding: 1px 7px; background: #d4d0c8; color: #000; border: 1px solid #808080; font: inherit; animation: xqm-ok-pulse 420ms steps(2, end) 260ms both; }
+@keyframes xqm-ok-pulse { 0%, 100% { box-shadow: none; } 50% { box-shadow: 0 0 0 2px #0a246a; } }
 @keyframes xqm-errwin-in { 0% { opacity: 0; transform: translate(calc(var(--i) * 10px + 6px), calc(var(--i) * 11px + 6px)) scale(0.96); } 100% { opacity: 1; } }
 
 /* Confetti bits (DOM only, no canvas) */
@@ -472,6 +548,11 @@ html.xqm-automating [data-testid="Dropdown"] {
   .xqm-verdict,
   .xqm-conv-blink,
   .xqm-fx-label,
+  .xqm-fx-meta,
+  .xqm-fx-flash,
+  .xqm-toasty-glow,
+  .xqm-ratio-rule,
+  .xqm-ratio-badge,
   .xqm-errstack,
   .xqm-confetti-bit {
     animation: none !important;
@@ -479,6 +560,11 @@ html.xqm-automating [data-testid="Dropdown"] {
   .xqm-verdict,
   .xqm-conv-blink,
   .xqm-fx-label,
+  .xqm-fx-meta,
+  .xqm-fx-flash,
+  .xqm-toasty-glow,
+  .xqm-ratio-rule,
+  .xqm-ratio-badge,
   .xqm-errstack,
   .xqm-confetti-bit {
     display: none;
