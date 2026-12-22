@@ -638,6 +638,30 @@
       glow.setAttribute("aria-hidden", "true");
       ghost.appendChild(glow);
     }
+    if (ACTIVE_EFFECT === "fatality" || ACTIVE_EFFECT === "blackhole" || ACTIVE_EFFECT === "popups") {
+      var dim = document.createElement("div");
+      dim.className = "xqm-fx-dim";
+      dim.setAttribute("aria-hidden", "true");
+      ghost.appendChild(dim);
+    }
+    if (ACTIVE_EFFECT === "bonk" || ACTIVE_EFFECT === "yeet") {
+      var lines = document.createElement("div");
+      lines.className = "xqm-fx-speedlines";
+      lines.setAttribute("aria-hidden", "true");
+      ghost.appendChild(lines);
+    }
+    if (ACTIVE_EFFECT === "glitch" || ACTIVE_EFFECT === "cyber") {
+      var scan = document.createElement("div");
+      scan.className = "xqm-fx-scanlines";
+      scan.setAttribute("aria-hidden", "true");
+      ghost.appendChild(scan);
+    }
+    if (ACTIVE_EFFECT === "blackhole") {
+      var vortex = document.createElement("div");
+      vortex.className = "xqm-fx-vortex";
+      vortex.setAttribute("aria-hidden", "true");
+      ghost.appendChild(vortex);
+    }
     if (ACTIVE_EFFECT === "ratio") {
       var rule = document.createElement("div");
       rule.className = "xqm-ratio-rule";
@@ -707,7 +731,7 @@
     }
     if (ACTIVE_EFFECT === "confetti") {
       var colors = ["#f0abfc", "#f472b6", "#fcd34d", "#67e8f9", "#4ade80", "#fb923c"];
-      for (var i = 0; i < 18; i++) {
+      for (var i = 0; i < 34; i++) {
         var bit = document.createElement("i");
         bit.className = "xqm-confetti-bit";
         bit.setAttribute("aria-hidden", "true");
@@ -867,7 +891,7 @@
 
       const removesPost = kind === "profile" || kind === "notinterested";
       const liveExit = !!EFFECT_FX[ACTIVE_EFFECT];
-      const exitMs = kind === "notinterested" ? 480 : 680;
+      const exitMs = kind === "notinterested" ? 560 : 760;
       // Snapshot BEFORE the click: Not interested removes the post
       // synchronously during the click dispatch, so a later snapshot is gone.
       if (removesPost) ghost = snapshotForExit(article);
@@ -886,7 +910,7 @@
             ? (kind === "notinterested" ? "NOT INTERESTED" : "MUTED")
             : null
         );
-        const lead = kind === "notinterested" ? exitMs - 20 : 170;
+        const lead = kind === "notinterested" ? exitMs - 20 : 190;
         await new Promise(function (resolve) { window.setTimeout(resolve, lead); });
       }
 
