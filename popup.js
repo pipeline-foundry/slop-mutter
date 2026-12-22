@@ -31,6 +31,13 @@
     cyber: "Cyber",
   };
 
+  var GROUPS = [
+    { title: "Editorial", names: ["off", "fade", "fold", "slide"] },
+    { title: "Arcade", names: ["fatality", "toasty", "bonk", "stamp"] },
+    { title: "Meme", names: ["ratio", "bruh", "yeet", "blackhole", "confetti"] },
+    { title: "Old Web / Signal", names: ["shred", "popups", "glitch", "cyber"] },
+  ];
+
   var grid = document.getElementById("grid");
   var status = document.getElementById("status");
   var icons = window.__xqmIcons;
@@ -41,8 +48,12 @@
     else status.removeAttribute("data-error");
   }
 
-  // Curated list only: Off first, then the calm motion-safe set.
-  var names = icons.CURATED_EFFECTS;
+  var orderedNames = [];
+  GROUPS.forEach((group) =>
+    group.names.forEach((name) => {
+      if (icons.EFFECT_MARKS[name] && !orderedNames.includes(name)) orderedNames.push(name);
+    })
+  );
 
   function build(name) {
     var cell = document.createElement("button");
@@ -51,6 +62,7 @@
     cell.setAttribute("role", "radio");
     cell.setAttribute("aria-checked", "false");
     cell.setAttribute("aria-label", FREE_LABELS[name] || name);
+    cell.setAttribute("tabindex", "-1");
     cell.dataset.effect = name;
 
     // Same builder the content script uses, so the chooser shows the real glyph.
@@ -65,14 +77,58 @@
     return cell;
   }
 
-  var cells = names.map(build);
-  for (var c of cells) grid.appendChild(c);
+  var cells = [];
+  GROUPS.forEach((group) => {
+    var section = document.createElement("section");
+    section.className = "group";
+    var heading = document.createElement("h2");
+    heading.className = "group-title";
+    heading.id = "group-" + group.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    heading.textContent = group.title;
+    section.setAttribute("aria-labelledby", heading.id);
+    section.setAttribute("role", "group");
+
+    var groupGrid = document.createElement("div");
+    groupGrid.className = "group-grid";
+    group.names.forEach((name) => {
+      if (!icons.EFFECT_MARKS[name]) return;
+      var cell = build(name);
+      cells.push(cell);
+      groupGrid.appendChild(cell);
+    });
+    section.appendChild(heading);
+    section.appendChild(groupGrid);
+    grid.appendChild(section);
+  });
+
+  var activeName = null;
 
   function paint(active) {
+    activeName = active;
+    var first = cells[0];
     for (var c of cells) {
-      c.setAttribute("aria-checked", String(c.dataset.effect === active));
+      var checked = c.dataset.effect === active;
+      c.setAttribute("aria-checked", String(checked));
+      c.setAttribute("tabindex", checked || (!active && c === first) ? "0" : "-1");
     }
   }
+
+  // Roving tabindex keyboard behaviour for the radiogroup.
+  grid.addEventListener("keydown", (event) => {
+    var key = event.key;
+    if (!["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"].includes(key)) return;
+    var idx = cells.indexOf(document.activeElement);
+    if (idx < 0) return;
+    event.preventDefault();
+    var next = idx;
+    if (key === "ArrowRight" || key === "ArrowDown") next = (idx + 1) % cells.length;
+    if (key === "ArrowLeft" || key === "ArrowUp") next = (idx - 1 + cells.length) % cells.length;
+    if (key === "Home") next = 0;
+    if (key === "End") next = cells.length - 1;
+    var cell = cells[next];
+    cell.focus();
+    choose(cell.dataset.effect);
+  });
 
   // Ask every X tab what is active. Tabs without the content script simply do
   // not answer, which is normal before the page is reloaded after install.
@@ -123,5 +179,6 @@
     });
   }
 
+  paint(null);
   askTabs();
 })();
