@@ -10,10 +10,10 @@ $chromeDir = Join-Path $dist 'chrome'
 foreach ($d in @($firefoxDir, $chromeDir)) {
     if (Test-Path $d) { Remove-Item -Recurse -Force $d }
     New-Item -ItemType Directory -Force $d | Out-Null
-    # Everything the manifests reference. icons.js is the shared glyph module
-    # and fx-engine.js the physics engine; both load before content.js, so a
-    # package that omits either ships a manifest pointing at missing files.
-    foreach ($f in @('icons.js', 'fx-engine.js', 'content.js', 'content.css',
+    # Everything the manifests reference. icons.js is the shared glyph module;
+    # it loads before content.js, so a package that omits it ships a manifest
+    # pointing at missing files.
+    foreach ($f in @('icons.js', 'content.js', 'content.css',
                      'popup.html', 'popup.css', 'popup.js')) {
         Copy-Item (Join-Path $root $f) (Join-Path $d $f)
     }

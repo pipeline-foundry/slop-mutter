@@ -16,26 +16,6 @@
     fade: "Fade",
     fold: "Fold",
     slide: "Slide",
-    burn: "Burn",
-    toasty: "Toasty",
-    acid: "Acid",
-    dissolve: "Dissolve",
-    ash: "Ash",
-    explode: "Explode",
-    popups: "Pop-ups",
-    fatality: "Fatality",
-    shred: "Shred",
-    blackhole: "Black hole",
-    gravity: "Gravity",
-    yeet: "Yeet",
-    confetti: "Confetti",
-    bonk: "Bonk",
-    stamp: "Stamp",
-    ratio: "Ratio",
-    bruh: "Bruh",
-    glitch: "Glitch",
-    skillissue: "Skill issue",
-    cyber: "Cyber",
   };
 
   var grid = document.getElementById("grid");
@@ -49,7 +29,7 @@
   }
 
   // Curated list only: Off first, then the calm motion-safe set.
-  var names = icons.CURATED_EFFECTS.filter((name) => name === "off" || icons.EFFECT_MARKS[name]);
+  var names = icons.CURATED_EFFECTS;
 
   function build(name) {
     var cell = document.createElement("button");
@@ -61,7 +41,7 @@
     cell.dataset.effect = name;
 
     // Same builder the content script uses, so the chooser shows the real glyph.
-    cell.appendChild(icons.buildIcon("profile", name));
+    cell.appendChild(icons.buildIcon("profile", name, true));
 
     var label = document.createElement("span");
     label.className = "label";

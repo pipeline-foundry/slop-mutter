@@ -25,7 +25,6 @@
       ],
       "js": [
         "icons.js",
-        "fx-engine.js",
         "content.js"
       ],
       "run_at": "document_idle"

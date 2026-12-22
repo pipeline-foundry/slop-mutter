@@ -4,21 +4,21 @@
 <title>Slop Mutter — simulated Tweet</title>
 <link rel="stylesheet" href="../content.css">
 <style>
-  :root { --bg:#000; --ink:#e7e9ea; --dim:#71767b; --line:#2f3336; --accent:#1d9bf0; }
+  :root { --bg:#000; --ink:#e7e9ea; --dim:#71767b; --line:#2f3336; --accent:#177abe; }
   * { box-sizing:border-box; }
   html, body { margin:0; background:var(--bg); color:var(--ink); }
   body { font:15px/1.3125 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
 
-  .bar { position:sticky; top:0; z-index:20; display:flex; gap:10px; align-items:center;
+  .bar { position:sticky; top:0; z-index:20; display:flex; gap:10px; align-items:center; flex-wrap:wrap;
          padding:10px 18px; background:rgba(0,0,0,.72); backdrop-filter:blur(12px);
          border-bottom:1px solid var(--line); font-size:12px; color:var(--dim); }
   .bar b { color:var(--ink); font-weight:700; }
-  .bar select { background:transparent; color:inherit; border:1px solid #3a3f45; border-radius:9999px;
-                padding:4px 9px; font-size:12px; font-family:inherit; }
   .bar .seg { display:flex; border:1px solid #3a3f45; border-radius:9999px; overflow:hidden; }
   .bar .seg button { background:transparent; border:0; color:var(--dim); font:inherit;
-                     padding:4px 11px; cursor:pointer; }
-  .bar .seg button[aria-pressed="true"] { background:#1d9bf0; color:#fff; }
+                     display:inline-flex; align-items:center; gap:4px;
+                     padding:4px 10px; cursor:pointer; }
+  .bar .seg button svg { width:14px; height:14px; display:block; }
+  .bar .seg button[aria-pressed="true"] { background:var(--accent); color:#fff; }
 
   .shell { max-width:600px; margin:0 auto; border-left:1px solid var(--line); border-right:1px solid var(--line);
            min-height:100vh; }
@@ -31,19 +31,19 @@
   .main { flex:1 1 auto; min-width:0; }
   .head { display:flex; align-items:center; gap:4px; font-size:15px; position:relative; }
   .name { font-weight:700; }
-  .verified { width:18px; height:18px; flex:0 0 18px; color:#1d9bf0; }
+  .verified { width:18px; height:18px; flex:0 0 18px; color:var(--accent); }
   .handle, .dot, .time { color:var(--dim); font-weight:400; }
   .head .spacer { margin-left:auto; }
   .caret { width:34px; height:34px; border:0; border-radius:9999px; background:transparent;
            color:var(--dim); cursor:pointer; display:inline-flex; align-items:center;
            justify-content:center; flex:0 0 34px; }
-  .caret:hover { background:rgba(29,155,240,.1); color:#1d9bf0; }
+  .caret:hover { background:rgb(29 155 240 / .1); color:rgb(29,155,240); }
   .text { margin:2px 0 0; font-size:15px; line-height:20px; white-space:pre-wrap; }
   .media { margin-top:10px; border-radius:16px; overflow:hidden; border:1px solid var(--line); }
-  .media .ph { aspect-ratio:16/9; background:
+  .media .ph { height:210px; background:
       radial-gradient(120% 120% at 30% 20%, #24405c 0%, #16222e 55%, #0d1218 100%); }
-  .stamp { margin-top:12px; display:flex; gap:8px; align-items:center; font-size:13px;
-           color:var(--dim); border-top:1px solid var(--line); padding-top:10px; }
+  .meta { margin-top:12px; display:flex; gap:8px; align-items:center; font-size:13px;
+          color:var(--dim); border-top:1px solid var(--line); padding-top:10px; }
   .actions { display:flex; justify-content:space-between; max-width:425px; margin-top:12px;
              color:var(--dim); font-size:13px; }
   .actions .a { display:flex; align-items:center; gap:6px; }
@@ -58,7 +58,7 @@
   <b>Simulated post</b>
   <span>·</span>
   <span>effect</span>
-  <select id="effectSel"></select>
+  <div class="seg" id="effectSeg" role="group" aria-label="Curated effect (popup marks)"></div>
   <span>·</span>
   <div class="seg" id="themeSeg">
     <button type="button" data-t="black" aria-pressed="true">Lights out</button>
@@ -93,7 +93,7 @@
 
       <div class="media"><div class="ph"></div></div>
 
-      <div class="stamp"><span>6:41 PM · Dec 21, 2026</span></div>
+      <div class="meta"><span>6:41 PM · Dec 21, 2026</span></div>
 
       <div class="actions">
         <div class="a"><span>128</span></div>
@@ -105,114 +105,156 @@
   </article>
 </div>
 
-<div class="toast-note" id="note">Buttons below are built by content.js, not markup</div>
+<div class="toast-note" id="note">On-post buttons are monochrome silhouettes built by content.js</div>
 
 <script src="../icons.js"></script>
-<script src="../fx-engine.js"></script>
 <script src="../content.js"></script>
 <script>
 (() => {
   const X = window.__xqm;
-  const EFFECTS = X.effects();
-  const sel = document.getElementById('effectSel');
-  const cluster = document.getElementById('cluster');
+  const CURATED = ['off', 'fade', 'fold', 'slide'];
+  const LABELS = { off: 'Off', fade: 'Fade', fold: 'Fold', slide: 'Slide' };
+  const KINDS = ['profile', 'conversation', 'notinterested'];
+  const shell = document.querySelector('.shell');
+  const seg = document.getElementById('effectSeg');
   const state = document.getElementById('state');
   const note = document.getElementById('note');
+  const template = document.getElementById('post').cloneNode(true);
+  let effect = CURATED.includes(X.active()) ? X.active() : 'fade';
+  let busy = false;
 
-  EFFECTS.forEach(e => {
-    const o = document.createElement('option');
-    o.value = e; o.textContent = e;
-    sel.appendChild(o);
-  });
-  sel.value = X.active();
-  sel.addEventListener('change', () => { X.setEffect(sel.value); paint(); });
-
-  function paint() {
-    // the real glyph builder, exactly as injected on X
-    cluster.replaceChildren();
-    ['profile', 'conversation', 'notinterested'].forEach(kind => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'xqm-btn xqm-' + kind;
-      b.setAttribute('aria-label', kind === 'profile' ? 'Mute @slopaccount' : kind === 'notinterested' ? 'Not interested in this post' : 'Mute conversation');
-      b.title = b.getAttribute('aria-label');
-      b.dataset.xqmKind = kind;
-      b.appendChild(X.buildIcon(kind, sel.value));
-      b.addEventListener('click', () => run(kind));
-      cluster.appendChild(b);
+  seg.replaceChildren();
+  CURATED.forEach((name) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.effect = name;
+    b.title = LABELS[name] + ' (popup mark)';
+    b.setAttribute('aria-label', LABELS[name]);
+    b.appendChild(X.buildIcon('profile', name, true));
+    const label = document.createElement('span');
+    label.textContent = LABELS[name];
+    b.appendChild(label);
+    b.addEventListener('click', () => {
+      effect = name;
+      X.setEffect(name);
+      paint();
     });
-  }
+    seg.appendChild(b);
+  });
 
-  function run(kind) {
-    const post = document.getElementById('post');
-    const fx = sel.value;
-    state.textContent = kind + ': ' + fx;
-
-    if (kind === 'conversation') {
-      // the post survives a conversation mute, so it animates in place
-      X.playFx(post);
-      note.textContent = 'conversation mute — post stays, flourish plays on it';
-      return;
-    }
-
-    // profile mute and not interested remove the post; snapshot first, like the extension
-    const ghost = X.ghost(post);
-    if (!ghost) { note.textContent = 'no animation (effect "off")'; return; }
-    post.remove();
-    X.exitFx(ghost);
-    note.textContent = kind + ' — real post removed, clone played the exit';
-    setTimeout(() => {
-      const fresh = post.cloneNode(true);
-      fresh.removeAttribute('id');
-      const wrap = document.querySelector('.shell');
-      wrap.appendChild(fresh);
-      fresh.id = 'post';
-      const c = fresh.querySelector('#cluster') || fresh.querySelector('.xqm-actions');
-      if (c) { c.id = 'cluster'; c.replaceChildren(); }
-      const caret = fresh.querySelector('.caret');
-      if (caret) caret.id = 'caret';
-      // rebind the cluster on the restored post
-      const nc = fresh.querySelector('.xqm-actions');
-      if (nc) { nc.id = 'cluster'; }
-      paintInto(fresh.querySelector('.xqm-actions'));
-      document.getElementById('note').textContent = 'Buttons below are built by content.js, not markup';
-      state.textContent = 'static preview';
-    }, 1400);
+  function labelFor(kind) {
+    return kind === 'profile'
+      ? 'Mute @slopaccount'
+      : kind === 'notinterested'
+        ? 'Not interested in this post'
+        : 'Mute conversation';
   }
 
   function paintInto(host) {
     if (!host) return;
     host.replaceChildren();
-    ['profile', 'conversation', 'notinterested'].forEach(kind => {
+    KINDS.forEach((kind) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'xqm-btn xqm-' + kind;
-      b.setAttribute('aria-label', kind === 'profile' ? 'Mute @slopaccount' : kind === 'notinterested' ? 'Not interested in this post' : 'Mute conversation');
-      b.appendChild(X.buildIcon(kind, sel.value));
+      b.dataset.xqmKind = kind;
+      b.setAttribute('aria-label', labelFor(kind));
+      b.title = labelFor(kind);
+      // On-post controls are monochrome silhouettes; no effect mark.
+      b.appendChild(X.buildIcon(kind, effect, false));
       b.addEventListener('click', () => run(kind));
       host.appendChild(b);
     });
   }
 
-  document.getElementById('caret').addEventListener('click', () => {
-    note.textContent = 'This is the real X caret position — the extension inserts left of it';
+  function paint() {
+    [...seg.querySelectorAll('button')].forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.effect === effect));
+    });
+    paintInto(document.getElementById('cluster'));
+  }
+
+  function playGhost(ghost, dur, verdict) {
+    X.exitFx(ghost, dur, verdict);
+    if (!ghost.isConnected) return;
+    if (dur) ghost.style.animationDuration = dur + 'ms';
+    if (verdict && !ghost.querySelector('.xqm-verdict')) {
+      const badge = document.createElement('div');
+      badge.className = 'xqm-verdict xqm-f-heat';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.textContent = verdict;
+      ghost.appendChild(badge);
+    }
+  }
+
+  function run(kind) {
+    if (busy) return;
+    const post = document.getElementById('post');
+    if (!post) return;
+    const fx = effect;
+    const dur = kind === 'notinterested' ? 200 : 480;
+    const verdict = kind === 'notinterested' ? 'NOT INTERESTED' : 'MUTED';
+    state.textContent = kind + ': ' + fx;
+
+    if (kind === 'conversation') {
+      // The post survives a conversation mute, so the flourish plays on it.
+      X.playFx(post);
+      note.textContent = 'conversation mute — post stays; frame ring + bell/slash badge + top underline';
+      window.setTimeout(() => { state.textContent = 'static preview'; }, 800);
+      return;
+    }
+
+    // Profile / Not interested remove the post. Snapshot before hiding the
+    // original, keep its layout space, and play the exit on the detached clone.
+    const ghost = fx === 'off' ? null : X.ghost(post);
+    if (fx !== 'off' && !ghost) {
+      note.textContent = 'no snapshot available for ' + fx;
+      return;
+    }
+    busy = true;
+    post.style.visibility = 'hidden';
+    if (ghost) {
+      playGhost(ghost, dur, verdict);
+      note.textContent = kind + ' — hidden original, clone plays ' + fx + ' (' + dur + 'ms, ' + verdict + ')';
+    } else {
+      note.textContent = kind + ' — off: no clone, no animation';
+    }
+
+    window.setTimeout(() => {
+      if (post.isConnected) post.remove();
+      const fresh = template.cloneNode(true);
+      fresh.id = 'post';
+      shell.appendChild(fresh);
+      paintInto(fresh.querySelector('.xqm-actions'));
+      note.textContent = 'On-post buttons are monochrome silhouettes built by content.js';
+      state.textContent = 'static preview';
+      busy = false;
+    }, dur + 650);
+  }
+
+  shell.addEventListener('click', (e) => {
+    if (e.target.closest('.caret')) {
+      note.textContent = 'This is the real X caret position — the extension inserts left of it';
+    }
   });
 
-  // theme switch, using the same attribute the extension detects
-  document.getElementById('themeSeg').addEventListener('click', e => {
+  const THEME_BG = { black: '#000', dim: '#15202b', light: '#ffffff' };
+  const THEME_FG = { black: '#e7e9ea', dim: '#e7e9ea', light: '#0f1419' };
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-xqm-theme', t);
+    document.body.style.background = THEME_BG[t];
+    document.body.style.color = THEME_FG[t];
+    [...document.querySelectorAll('#themeSeg button')].forEach((x) =>
+      x.setAttribute('aria-pressed', String(x.dataset.t === t)));
+  }
+  document.getElementById('themeSeg').addEventListener('click', (e) => {
     const b = e.target.closest('button');
-    if (!b) return;
-    const t = b.dataset.t;
-    document.documentElement.setAttribute('data-xqm-theme', t === 'light' ? 'light' : t);
-    document.body.style.background = t === 'light' ? '#fff' : (t === 'dim' ? '#15202b' : '#000');
-    document.body.style.color = t === 'light' ? '#0f1419' : '#e7e9ea';
-    [...document.querySelectorAll('#themeSeg button')].forEach(x =>
-      x.setAttribute('aria-pressed', String(x === b)));
+    if (b) setTheme(b.dataset.t);
   });
 
-  document.documentElement.setAttribute('data-xqm-theme', 'black');
+  setTheme('black');
   paint();
-  window.__sim = { effects: EFFECTS.length, active: X.active() };
+  window.__sim = { effects: CURATED, active: effect };
 })();
 </script>
 </body>

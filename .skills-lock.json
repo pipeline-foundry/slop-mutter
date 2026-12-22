@@ -16,24 +16,6 @@
         "docs code drift"
       ]
     },
-    "design/visual-signature-designer": {
-      "version": "1.0.0",
-      "skill_md_sha256": "393094a96be7d904456948d78b3e259a45f003b888f2ba0dfc9e8f4986e7971b",
-      "archive_sha256": "9754c1142f1c4c368580069327efec77dd569f5244c471a4b028bb5ed774ba7e",
-      "archive_url": "archives/design/visual-signature-designer.zip",
-      "matched_needs": [
-        "purposeful micro-interactions"
-      ]
-    },
-    "code/game-loop-auditor": {
-      "version": "1.0.0",
-      "skill_md_sha256": "35daf431c5c5825031a59acee0927ac3ee4fd762d5e7299a080f17384273585f",
-      "archive_sha256": "9fdc206ed094451ff698710a6760557f3bf75be6dd23ad55cf611bd308c55675",
-      "archive_url": "archives/code/game-loop-auditor.zip",
-      "matched_needs": [
-        "game loop frame timing"
-      ]
-    },
     "code/browser-extension-auditor": {
       "version": "1.1.0",
       "skill_md_sha256": "4327c7d3a23e2e35979a44ba533d5681df3ac9918caa3ab9654fa42e7ad04ea0",
@@ -51,20 +33,40 @@
       "matched_needs": [
         "motion design craft"
       ]
+    },
+    "ops/worker-task-delegator": {
+      "version": "1.0.0",
+      "skill_md_sha256": "edbf55b0e9439c5830d7d6b19803ec470d0eecc2c6cfc86df33ae51e076e3c9e",
+      "archive_sha256": "d6819a67f0bc4f8179b5709d5c2a6bba41c52242e43cb97ae6957842795ea614",
+      "archive_url": "archives/ops/worker-task-delegator.zip",
+      "matched_needs": [
+        "worker task delegation"
+      ]
+    },
+    "ops/token-quota-saver": {
+      "version": "1.0.0",
+      "skill_md_sha256": "9f255e2c06207e8438be0c6436ef233eaca04764563d94d9cc0448e473b27355",
+      "archive_sha256": "689c00c23c892cd6ccb0a8a0dd16a29734a2f3f4b9c1ebc742b247e13454c6d8",
+      "archive_url": "archives/ops/token-quota-saver.zip",
+      "matched_needs": [
+        "token quota efficiency"
+      ]
     }
   },
   "budget": {
     "max_skills": 5,
     "max_tokens": 10000,
     "selected_skills": 5,
-    "estimated_tokens": 9138
+    "estimated_tokens": 8098
   },
   "rotated": {
     "from": [
-      "code/dynamic-host-dom-adapter"
+      "design/visual-signature-designer",
+      "code/game-loop-auditor"
     ],
     "to": [
-      "design/ui-craft-details"
+      "ops/worker-task-delegator",
+      "ops/token-quota-saver"
     ]
   }
 }

@@ -4,15 +4,15 @@
 <title>Slop Mutter — color system audit</title>
 <link rel="stylesheet" href="../content.css">
 <style>
-  :root { --line:#2a2d33; --panel:#16181c; --dim:#71767b; }
+  :root { --line:#2a2d33; --panel:#16181c; --dim:#71767b; --accent:#177abe; }
   * { box-sizing:border-box; }
   body { margin:0; padding:26px 24px 70px; background:#000; color:#e7e9ea;
          font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
   h1 { font-size:15px; font-weight:600; margin:0 0 4px; }
-  p.lead { color:var(--dim); font-size:13px; margin:0 0 24px; max-width:78ch; }
+  p.lead { color:var(--dim); font-size:13px; margin:0 0 24px; max-width:80ch; }
   h2 { font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
        color:var(--dim); margin:32px 0 12px; padding-bottom:7px; border-bottom:1px solid var(--line); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(126px,1fr)); gap:9px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); gap:9px; }
   .card { background:var(--panel); border:1px solid var(--line); border-radius:12px;
           padding:11px 8px 9px; display:flex; flex-direction:column; align-items:center; gap:7px; }
   .name { font-size:11px; color:var(--dim); }
@@ -20,7 +20,7 @@
   .btnrow { display:flex; gap:2px; }
   .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
   table { border-collapse:collapse; width:100%; font-size:12.5px; }
-  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:middle; }
   th { color:var(--dim); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
   td.ok { color:#4ac27a; } td.bad { color:#e9543d; font-weight:600; }
   .swatch { width:14px; height:14px; border-radius:4px; display:inline-block; vertical-align:-2px; margin-right:7px; border:1px solid rgba(255,255,255,.15); }
@@ -32,141 +32,149 @@
   .pane h3 { margin:0 0 12px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; opacity:.6; }
   .toastbox { display:flex; flex-direction:column; gap:9px; align-items:flex-start; }
   .t { padding:10px 18px; border-radius:9999px; font-size:15px; text-align:center; }
-  .t.old { background:rgb(29,155,240); color:#fff; }
-  .t.new { background:rgb(23,122,190); color:#fff; }
-  .lbl { font-size:10px; color:var(--dim); letter-spacing:.06em; text-transform:uppercase; }
+  .t.xblue { background:rgb(29,155,240); color:#fff; }
+  .t.accent { background:rgb(23,122,190); color:#fff; }
+  .lbl { font-size:10px; color:var(--dim); letter-spacing:.06em; text-transform:uppercase; max-width:78ch; }
   .note { margin-top:30px; padding-top:14px; border-top:1px solid var(--line); color:#8b9096;
-          font-size:12px; max-width:80ch; }
+          font-size:12px; max-width:82ch; }
   code { background:#1b1f25; padding:1px 5px; border-radius:4px; font-size:11px; }
 </style>
 
 <h1>Color system — measured, not eyeballed</h1>
 <p class="lead">
-  Every value here was computed against WCAG relative luminance, then checked on
-  both pure-black and pure-white backgrounds, because an extension injected into
-  X cannot know which theme the reader uses. Six families, not twenty hues.
+  Every value here is read from <code>content.css</code> and the measured record in
+  <code>FX.md</code>. There are seven measured families, each with a white, dim and black
+  tier, so a single family clears its contrast target on all three X themes. Family names
+  are semantic tokens, not a list of effect variants: the product ships only
+  <code>off</code>, <code>fade</code> (default), <code>fold</code> and <code>slide</code>.
 </p>
 
-<h2>The luminance band problem</h2>
+<h2>Theme schemas — canvas and measured relative luminance</h2>
 <table>
-  <thead><tr><th>Rule</th><th>Value</th><th>Consequence</th></tr></thead>
+  <thead><tr><th>Schema</th><th>Canvas</th><th>Relative luminance</th><th>Attribute stamped by content.js</th></tr></thead>
   <tbody>
-    <tr><td>Clears 3:1 on black</td><td class="mono">rel. luminance ≥ 0.10</td><td>any darker and it vanishes in dark mode</td></tr>
-    <tr><td>Clears 3:1 on white</td><td class="mono">rel. luminance ≤ 0.30</td><td>any lighter and it vanishes in light mode</td></tr>
-    <tr><td>Usable band</td><td class="mono">0.10 – 0.30</td><td>0.20 wide. This is why the palette looks muted, not because of taste.</td></tr>
-    <tr><td>X's own blue</td><td class="mono">#1d9bf0 · 0.300 · 3.00:1 on white</td><td>fails by rounding — X's toast is below AA for its own text</td></tr>
+    <tr><td>light</td><td class="mono">#ffffff</td><td class="mono">1.000</td><td class="mono">data-xqm-theme="light"</td></tr>
+    <tr><td>dim</td><td class="mono">#15202b</td><td class="mono">0.016</td><td class="mono">data-xqm-theme="dim"</td></tr>
+    <tr><td>black</td><td class="mono">#000000</td><td class="mono">0.000</td><td class="mono">data-xqm-theme="black"</td></tr>
   </tbody>
 </table>
 
-<h2>The six families, with measured ratios</h2>
+<h2>Seven families — white / dim / black tiers and ratios</h2>
 <table id="famTable">
-  <thead><tr><th>Family</th><th>Hex</th><th>Luminance</th><th>on black</th><th>on white</th><th>Both ≥3:1</th><th>Effects</th></tr></thead>
+  <thead>
+    <tr>
+      <th>Family</th>
+      <th>White tier (on #fff)</th>
+      <th>Dim tier (on #15202b)</th>
+      <th>Black tier (on #000)</th>
+      <th>Curated effect</th>
+    </tr>
+  </thead>
   <tbody></tbody>
 </table>
 
-<h2>All 20 marks, color + motion + silhouette</h2>
+<h2>Curated marks — color + silhouette</h2>
 <div class="grid" id="grid"></div>
 
-<h2>Grayscale proof — color is the third channel, never the only one</h2>
+<h2>Grayscale proof — color is a third channel, never the only one</h2>
 <div class="grid gray" id="gridGray"></div>
 
 <h2>Dark and light side by side</h2>
 <div class="two">
-  <div class="pane dark"><h3>Dark theme</h3><div class="grid" id="darkPane" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))"></div></div>
-  <div class="pane light"><h3>Light theme</h3><div class="grid" id="lightPane" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))"></div></div>
+  <div class="pane dark" data-xqm-theme="black"><h3>Dark theme</h3><div class="grid" id="darkPane" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))"></div></div>
+  <div class="pane light" data-xqm-theme="light"><h3>Light theme</h3><div class="grid" id="lightPane" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))"></div></div>
 </div>
 
-<h2>The toast defect, and the fix</h2>
+<h2>Accent blue and the toast</h2>
 <div class="toastbox">
-  <span class="lbl">Before — rgb(29,155,240) · white text · 3.00:1 · FAILS AA</span>
-  <div class="t old">Conversation muted.</div>
-  <span class="lbl">After — rgb(23,122,190) · white text · 4.60:1 · PASSES AA</span>
-  <div class="t new">Conversation muted.</div>
+  <span class="lbl">X's bright blue rgb(29,155,240) — 3.00:1 on white — NOT the accent; kept only as the translucent --xqm-accent-bright hover wash in content.css</span>
+  <div class="t xblue">Mute effect</div>
+  <span class="lbl">Extension accent #177abe / rgb(23,122,190) — 4.60:1 on white — toast, focus outline, frame ring and silence slash</span>
+  <div class="t accent">Conversation muted.</div>
 </div>
 
 <div class="note">
-  <b>Why only the mark is tinted:</b> the silhouette stays <code>--xqm-icon</code>, a
-  72% wash of X's own text color. If the person and bubble shapes took a family
-  color, twenty buttons would read as twenty unrelated controls. Keeping the base
-  neutral is what makes the set legible as one thing.<br><br>
-  <b>Forced-colors:</b> Windows high-contrast discards custom colors entirely, so
-  <code>@media (forced-colors: active)</code> resets marks to <code>CanvasText</code>.
-  Tinting without that fallback would mean invisible glyphs for those readers.
+  <b>Token wiring:</b> <code>content.css</code> declares each family's three tiers as
+  <code>--xqm-effect-ink</code> (white), <code>--xqm-ink-dim</code> (dim) and
+  <code>--xqm-ink-black</code> (black); <code>[data-xqm-theme]</code> selects the tier.
+  Curated assignment today: <code>fade</code> → system, <code>fold</code> → social,
+  <code>slide</code> → cyber; <code>off</code> → none (neutral <code>--xqm-icon</code>);
+  heat/acid/chaos/force are reserved measured tokens and are not assigned to a shipped
+  effect.<br><br>
+  <b>Where marks appear:</b> only popup/icon grids show the effect mark
+  (<code>buildIcon(kind, effect, true)</code>). On-post buttons call
+  <code>buildIcon(kind, effect, false)</code> and remain monochrome silhouettes.<br><br>
+  <b>Forced-colors:</b> Windows high-contrast discards custom colors, so
+  <code>@media (forced-colors: active)</code> resets marks to <code>CanvasText</code> and
+  the toast/frame markers to system colours.
 </div>
 
 <script src="../icons.js"></script>
-<script src="../fx-engine.js"></script>
 <script src="../content.js"></script>
 <script>
 (() => {
   var X = window.__xqm;
-  var EFFECTS = X.effects();
+  var CURATED = ['off', 'fade', 'fold', 'slide'];
 
-  var FAMILY = {
-    burn:'heat', fatality:'heat', explode:'heat', toasty:'heat',
-    acid:'acid', ash:'acid', dissolve:'acid', blackhole:'acid',
-    confetti:'chaos', glitch:'chaos', yeet:'chaos', bonk:'chaos',
-    gravity:'force', stamp:'force', shred:'force', popups:'force',
-    ratio:'social', bruh:'social', skillissue:'social', off:'none'
+  // Measured values from FX.md / content.css family tokens.
+  var FAMILIES = [
+    { name:'heat',   white:['#e9543d', 3.62], dim:['#ff8f66', 7.36], black:['#ff7043', 7.65], use:'token only' },
+    { name:'acid',   white:['#369c6b', 3.43], dim:['#86efac', 11.75], black:['#4ade80', 12.05], use:'token only' },
+    { name:'chaos',  white:['#c565cc', 3.44], dim:['#f0abfc', 9.37], black:['#e07ce8', 8.22], use:'token only' },
+    { name:'force',  white:['#b1822e', 3.44], dim:['#fcd34d', 11.44], black:['#f2b134', 11.11], use:'token only' },
+    { name:'social', white:['#cf6a89', 3.46], dim:['#fbb6ce', 9.96], black:['#f48fb1', 9.41], use:'fold' },
+    { name:'cyber',  white:['#0891b2', 3.68], dim:['#67e8f9', 11.38], black:['#22d3ee', 11.62], use:'slide' },
+    { name:'system', white:['#177abe', 4.60], dim:['#7dd3fc', 9.89], black:['#3ea6f5', 7.98], use:'fade' }
+  ];
+
+  var FAMILY_OF = { off:'none', fade:'system', fold:'social', slide:'cyber' };
+  var FAMILY_HEX = {
+    heat:'#e9543d', acid:'#369c6b', chaos:'#c565cc', force:'#b1822e',
+    social:'#cf6a89', cyber:'#0891b2', system:'#177abe', none:null
   };
 
-  var HEX = {
-    heat:'#e9543d', acid:'#369c6b', chaos:'#c565cc',
-    force:'#b1822e', social:'#cf6a89', system:'#1d9bf0', none:'—'
-  };
-
-  var RATIO = {
-    heat:[5.80,3.62], acid:[6.12,3.43], chaos:[6.11,3.44],
-    force:[6.10,3.44], social:[6.08,3.46], system:[7.00,3.00], none:[0,0]
-  };
-
-  function members(fam) {
-    return EFFECTS.filter(function (e) { return FAMILY[e] === fam; });
+  function tierCell(tier) {
+    return '<td><span class="swatch" style="background:' + tier[0] + '"></span>' +
+      '<span class="mono">' + tier[0] + '</span> · <span class="mono">' + tier[1].toFixed(2) + ':1</span></td>';
   }
 
-  function btnRow(effect) {
+  var tb = document.querySelector('#famTable tbody');
+  FAMILIES.forEach(function (fam) {
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><span class="swatch" style="background:' + fam.white[0] + '"></span>' + fam.name + '</td>' +
+      tierCell(fam.white) + tierCell(fam.dim) + tierCell(fam.black) +
+      '<td class="mono">' + fam.use + '</td>';
+    tb.appendChild(tr);
+  });
+
+  function btnRow(effect, marks) {
     var row = document.createElement('div');
     row.className = 'btnrow';
-    ['profile','conversation'].forEach(function (kind) {
+    ['profile', 'conversation', 'notinterested'].forEach(function (kind) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'xqm-btn';
       b.setAttribute('aria-label', kind);
-      b.appendChild(X.buildIcon(kind, effect));
+      b.appendChild(X.buildIcon(kind, effect, marks));
       row.appendChild(b);
     });
     return row;
   }
 
-  // family table
-  var tb = document.querySelector('#famTable tbody');
-  ['heat','acid','chaos','force','social','system'].forEach(function (fam) {
-    var tr = document.createElement('tr');
-    var both = RATIO[fam][0] >= 3 && RATIO[fam][1] >= 3;
-    tr.innerHTML =
-      '<td><span class="swatch" style="background:' + HEX[fam] + '"></span>' + fam + '</td>' +
-      '<td class="mono">' + HEX[fam] + '</td>' +
-      '<td class="mono">' + (fam === 'system' ? '0.300' : '~0.255') + '</td>' +
-      '<td class="mono">' + RATIO[fam][0].toFixed(2) + '</td>' +
-      '<td class="mono">' + RATIO[fam][1].toFixed(2) + '</td>' +
-      '<td class="' + (both ? 'ok' : 'bad') + '">' + (both ? 'pass' : 'FAIL') + '</td>' +
-      '<td class="mono" style="font-size:11px">' + members(fam).join(', ') + '</td>';
-    tb.appendChild(tr);
-  });
-
-  // cards
-  function card(effect) {
+  function card(effect, marks) {
     var el = document.createElement('div');
     el.className = 'card';
-    el.appendChild(btnRow(effect));
+    el.appendChild(btnRow(effect, marks));
     var n = document.createElement('span');
     n.className = 'name';
     n.textContent = effect;
     el.appendChild(n);
+    var famName = FAMILY_OF[effect] || 'none';
     var f = document.createElement('span');
     f.className = 'fam';
-    f.style.color = HEX[FAMILY[effect]] === '—' ? '' : HEX[FAMILY[effect]];
-    f.textContent = FAMILY[effect];
+    if (FAMILY_HEX[famName]) f.style.color = FAMILY_HEX[famName];
+    f.textContent = famName;
     el.appendChild(f);
     return el;
   }
@@ -176,28 +184,40 @@
   var dark = document.getElementById('darkPane');
   var light = document.getElementById('lightPane');
 
-  EFFECTS.forEach(function (e) {
-    grid.appendChild(card(e));
-    gray.appendChild(card(e));
-    dark.appendChild(btnRow(e));
-    var lp = btnRow(e);
-    lp.querySelectorAll('.xqm-btn').forEach(function (b) { b.style.color = '#536471'; });
-    light.appendChild(lp);
+  CURATED.forEach(function (e) {
+    grid.appendChild(card(e, true));
+    gray.appendChild(card(e, true));
+    var d = document.createElement('div');
+    d.appendChild(btnRow(e, true));
+    dark.appendChild(d);
+    var l = document.createElement('div');
+    l.appendChild(btnRow(e, true));
+    light.appendChild(l);
   });
 
-  // report the resolved mark stroke so the color claim is checked, not asserted
+  // Report the resolved mark stroke so the color claim is checked, not asserted.
+  var markStrokes = {};
+  CURATED.forEach(function (e) {
+    var svg = X.buildIcon('profile', e, true);
+    var mark = svg.querySelector('.xqm-mark-in');
+    if (!mark) {
+      markStrokes[e] = { mark: null };
+      return;
+    }
+    var tmp = document.createElement('div');
+    tmp.style.position = 'absolute';
+    tmp.style.visibility = 'hidden';
+    tmp.appendChild(svg);
+    document.body.appendChild(tmp);
+    var cs = getComputedStyle(mark);
+    markStrokes[e] = { cls: mark.getAttribute('class'), stroke: cs.stroke, anim: cs.animationName };
+    tmp.remove();
+  });
+
   window.__colorAudit = {
-    markStrokes: EFFECTS.reduce(function (acc, e) {
-      var svg = X.buildIcon('profile', e);
-      var mark = svg.querySelector('.xqm-mark-in');
-      var tmp = document.body.appendChild(document.createElement('div'));
-      tmp.style.position = 'absolute'; tmp.style.visibility = 'hidden';
-      tmp.appendChild(svg);
-      var cs = getComputedStyle(mark);
-      acc[e] = { cls: mark.getAttribute('class'), stroke: cs.stroke, anim: cs.animationName };
-      tmp.remove();
-      return acc;
-    }, {})
+    curated: CURATED,
+    families: FAMILIES,
+    markStrokes: markStrokes
   };
 })();
 </script>

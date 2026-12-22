@@ -1,126 +1,153 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><title>Slop Mutter — dark / bright variation</title>
+<html lang="en"><meta charset="utf-8"><title>Slop Mutter — dark / dim / light signatures</title>
 <link rel="stylesheet" href="../content.css">
 <style>
   * { box-sizing:border-box; }
-  body { margin:0; font:14px/1.5 system-ui,sans-serif; background:#000; }
+  body { margin:0; font:14px/1.5 system-ui,sans-serif; background:#15202b; }
   .pane { padding:22px; min-height:220px; }
   .pane.black { background:#000;      color:#e7e9ea; }
   .pane.dim   { background:#15202b;   color:#e7e9ea; }
   .pane.white { background:#fff;      color:#0f1419; }
   .pane h3 { margin:0 0 4px; font-size:11px; letter-spacing:.08em;
              text-transform:uppercase; opacity:.65; font-weight:600; }
-  .pane p.sub { margin:0 0 14px; font-size:11.5px; opacity:.6; }
+  .pane p.sub { margin:0 0 14px; font-size:11.5px; opacity:.6; max-width:74ch; }
   .post { border-radius:14px; padding:12px 14px; max-width:520px;
           border:1px solid rgba(128,128,128,.28); }
   .pane.black .post, .pane.dim .post { background:#15181c; }
   .pane.white .post { background:#fff; border-color:#d6d9db; }
+  .post-head { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+  .post-head .who { display:flex; flex-direction:column; font-size:12.5px; }
+  .post-head .who span { opacity:.55; font-size:11.5px; }
+  .post-head .spacer { margin-left:auto; }
   .body { margin:0; font-size:13.5px; line-height:1.45; }
   .row { display:flex; gap:8px; align-items:center; margin-bottom:10px; flex-wrap:wrap; }
   .row .name { font-size:11px; opacity:.6; font-variant-numeric:tabular-nums; }
   button.go { border:1px solid rgba(128,128,128,.4); background:transparent;
               color:inherit; border-radius:9999px; padding:5px 11px; font-size:11.5px; cursor:pointer; }
-  .strip { display:flex; gap:4px; flex-wrap:wrap; }
+  button.go:hover, button.go[aria-pressed="true"] { border-color:rgb(23,122,190); color:rgb(23,122,190); }
+  .strip { display:flex; gap:4px; flex-wrap:wrap; align-items:center; }
+  .strip .cap { font-size:10px; opacity:.55; margin-right:4px; }
 </style>
 
-<div class="pane black" id="p-black">
+<div class="pane black" id="p-black" data-xqm-theme="black">
   <h3>Pure black — emission</h3>
-  <p class="sub">Glow, bloom, lit edge. Colour reads as light against darkness.</p>
+  <p class="sub">Black canvas tokens: the family switches to its <code>--xqm-ink-black</code> tier; the confirmation underline gets a subtle glow.</p>
   <div class="row"><span class="name">effect:</span>
-    <button class="go" data-fx="burn">burn</button>
-    <button class="go" data-fx="explode">explode</button>
-    <button class="go" data-fx="glitch">glitch</button>
-    <button class="go" data-fx="shred">shred</button>
+    <button class="go" type="button" data-fx="off">off</button>
+    <button class="go" type="button" data-fx="fade">fade</button>
+    <button class="go" type="button" data-fx="fold">fold</button>
+    <button class="go" type="button" data-fx="slide">slide</button>
   </div>
-  <div class="post"><p class="body">I asked a model to write my newsletter and it replied with twelve paragraphs about "unlocking value".</p></div>
+  <div class="post">
+    <div class="post-head"><div class="who"><b>Some Account</b><span>@someaccount</span></div><div class="spacer"></div><div class="xqm-actions" data-cluster></div></div>
+    <p class="body">Curated conversation flourish on black. On-post controls stay monochrome silhouettes.</p>
+  </div>
   <div class="strip" id="s-black" style="margin-top:12px"></div>
 </div>
 
-<div class="pane dim" id="p-dim">
+<div class="pane dim" id="p-dim" data-xqm-theme="dim">
   <h3>Dim (X default) — emission, lower</h3>
-  <p class="sub">Same tokens, checked against rgb(21,32,43) rather than black.</p>
-  <div class="post"><p class="body">The dim theme is X's default, so this is the pane most readers actually see.</p></div>
+  <p class="sub">Dim canvas tokens use <code>--xqm-ink-dim</code>, lifted above black because the canvas is rgb(21,32,43), not true black.</p>
+  <div class="post">
+    <div class="post-head"><div class="who"><b>Some Account</b><span>@someaccount</span></div><div class="spacer"></div><div class="xqm-actions" data-cluster></div></div>
+    <p class="body">The dim theme is X's default dark canvas; content.js detects it from the rendered background.</p>
+  </div>
   <div class="strip" id="s-dim" style="margin-top:12px"></div>
 </div>
 
-<div class="pane white" id="p-white">
-  <h3>Pure white — cast shadow</h3>
-  <p class="sub">No glow (it disappears on white). Tight scale + soft shadow instead.</p>
+<div class="pane white" id="p-white" data-xqm-theme="light">
+  <h3>Pure white — flat rule</h3>
+  <p class="sub">Light canvas tokens use the base <code>--xqm-effect-ink</code> tier; no glow on the underline marker.</p>
   <div class="row"><span class="name">effect:</span>
-    <button class="go" data-fx="burn">burn</button>
-    <button class="go" data-fx="explode">explode</button>
-    <button class="go" data-fx="glitch">glitch</button>
-    <button class="go" data-fx="shred">shred</button>
+    <button class="go" type="button" data-fx="off">off</button>
+    <button class="go" type="button" data-fx="fade">fade</button>
+    <button class="go" type="button" data-fx="fold">fold</button>
+    <button class="go" type="button" data-fx="slide">slide</button>
   </div>
-  <div class="post"><p class="body">The same four effects on white: smaller displacement, shadow instead of glow.</p></div>
+  <div class="post">
+    <div class="post-head"><div class="who"><b>Some Account</b><span>@someaccount</span></div><div class="spacer"></div><div class="xqm-actions" data-cluster></div></div>
+    <p class="body">The same tokens on white: the underline is a flat rule, and the silhouette stays neutral ink.</p>
+  </div>
   <div class="strip" id="s-white" style="margin-top:12px"></div>
 </div>
 
 <script src="../icons.js"></script>
-<script src="../fx-engine.js"></script>
 <script src="../content.js"></script>
 <script>
 (() => {
   const X = window.__xqm;
+  const CURATED = ['off', 'fade', 'fold', 'slide'];
+  let selected = CURATED.includes(X.active()) ? X.active() : 'fade';
 
-  // Paint each pane at its own polarity, using the same detector the extension runs.
-  const PANES = {
-    'p-black': '#000000',
-    'p-dim':   '#15202b',
-    'p-white': '#ffffff'
-  };
-  for (const [id, bg] of Object.entries(PANES)) {
-    const el = document.getElementById(id);
-    const prev = el.style.backgroundColor;
-    el.style.backgroundColor = bg;
-    const theme = (function () {
-      const c = getComputedStyle(el).backgroundColor.match(/\d+/g).map(Number);
-      const s = v => { v/=255; return v<=0.04045 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); };
-      const L = 0.2126*s(c[0]) + 0.7152*s(c[1]) + 0.0722*s(c[2]);
-      return L > 0.5 ? 'light' : 'dark';
-    })();
-    el.dataset.theme = theme;
-    el.style.backgroundColor = prev;
-  }
-
-  // Build a glyph strip per pane, scoped to that pane's polarity so the
-  // dark token override resolves correctly inside each one.
-  const EFFECTS = ['burn','acid','explode','fatality','shred','glitch','confetti','gravity','ratio','off'];
-  function strip(id, theme) {
+  // Popup-style effect marks (buildIcon(..., true)) in each theme's strip.
+  function strip(id) {
     const host = document.getElementById(id);
-    host.setAttribute('data-xqm-theme', theme);
-    for (const e of EFFECTS) {
+    host.replaceChildren();
+    const cap = document.createElement('span');
+    cap.className = 'cap';
+    cap.textContent = 'popup marks';
+    host.appendChild(cap);
+    for (const e of CURATED) {
       const b = document.createElement('span');
       b.className = 'xqm-btn';
       b.style.pointerEvents = 'none';
-      const svg = X.buildIcon('profile', e);
-      b.appendChild(svg);
+      b.appendChild(X.buildIcon('profile', e, true));
       host.appendChild(b);
     }
   }
-  strip('s-black', 'dark');
-  strip('s-dim', 'dark');
-  strip('s-white', 'light');
 
-  // Fire the flourish in a pane, at that pane's polarity.
-  document.querySelectorAll('.go').forEach(btn => {
+  // On-post controls: monochrome silhouettes, no effect marks.
+  function cluster(host) {
+    host.replaceChildren();
+    ['profile', 'conversation', 'notinterested'].forEach((kind) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'xqm-btn xqm-' + kind;
+      b.setAttribute('aria-label', kind);
+      b.appendChild(X.buildIcon(kind, selected, false));
+      host.appendChild(b);
+    });
+  }
+
+  strip('s-black');
+  strip('s-dim');
+  strip('s-white');
+  document.querySelectorAll('[data-cluster]').forEach(cluster);
+
+  function paintButtons() {
+    document.querySelectorAll('button.go[data-fx]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.fx === selected));
+    });
+  }
+  paintButtons();
+
+  document.querySelectorAll('button.go[data-fx]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const pane = btn.closest('.pane');
       const post = pane.querySelector('.post');
-      const theme = pane.dataset.theme;
-      post.setAttribute('data-xqm-theme', theme);
-      document.documentElement.setAttribute('data-xqm-theme', theme);
-      X.setEffect(btn.dataset.fx);
-      X.playFx(post);
+      selected = btn.dataset.fx;
+      X.setEffect(selected);
+      paintButtons();
+      if (selected !== 'off') X.playFx(post);
     });
   });
 
   window.__themeReport = () => {
-    const out = {};
-    for (const [id, theme] of [['s-black','dark'],['s-dim','dark'],['s-white','light']]) {
+    const out = { htmlTheme: document.documentElement.getAttribute('data-xqm-theme') };
+    for (const id of ['s-black', 's-dim', 's-white']) {
       const host = document.getElementById(id);
-      const mark = host.querySelector('.xqm-mark-in');
-      out[id] = { theme, stroke: getComputedStyle(mark).stroke, dur: getComputedStyle(mark).animationDuration };
+      const marks = {};
+      host.querySelectorAll('.xqm-mark-in').forEach((mark) => {
+        const cs = getComputedStyle(mark);
+        marks[mark.getAttribute('data-xqm-effect')] = {
+          stroke: cs.stroke,
+          dur: cs.animationDuration,
+        };
+      });
+      out[id] = {
+        paneTheme: host.closest('.pane').getAttribute('data-xqm-theme'),
+        marks,
+      };
     }
     return out;
   };

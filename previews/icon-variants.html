@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<title>Slop Mutter — icon + conversation FX variants</title>
+<title>Slop Mutter — curated effect marks + conversation flourish</title>
 <link rel="stylesheet" href="../content.css">
 <style>
   :root {
-    --bg: #000; --panel: #16181c; --line: #2a2d33; --ink: #e7e9ea; --dim: #71767b;
+    --bg: #000; --panel: #16181c; --line: #2a2d33; --ink: #e7e9ea; --dim: #71767b; --accent: #177abe;
   }
   * { box-sizing: border-box; }
   body {
@@ -13,7 +13,7 @@
     font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   h1 { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
-  p.lead { color: var(--dim); font-size: 13px; margin: 0 0 22px; max-width: 70ch; }
+  p.lead { color: var(--dim); font-size: 13px; margin: 0 0 22px; max-width: 78ch; }
   h2 {
     font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
     color: var(--dim); margin: 30px 0 12px; padding-bottom: 7px; border-bottom: 1px solid var(--line);
@@ -25,10 +25,10 @@
     cursor: pointer; transition: border-color .15s, background-color .15s;
   }
   .card:hover { border-color: #3f434a; }
-  .card[aria-pressed="true"] { border-color: rgb(29,155,240); background: #0f1a24; }
+  .card[aria-pressed="true"] { border-color: var(--accent); background: #0f1a24; }
   .pair { display: flex; gap: 2px; }
   .name { font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; }
-  .card[aria-pressed="true"] .name { color: rgb(29,155,240); }
+  .card[aria-pressed="true"] .name { color: var(--accent); }
 
   /* a faithful stand-in for an X post: same header row, same 34px targets */
   .post {
@@ -47,17 +47,17 @@
     color: var(--dim); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   }
   .caret:hover { background: rgb(29 155 240 / .1); }
-  .fake-menu { display: flex; gap: 10px; margin-top: 10px; align-items: center; }
+  .fake-menu { display: flex; gap: 10px; margin-top: 10px; align-items: center; flex-wrap: wrap; }
   .btn-run {
     border: 1px solid var(--line); background: #1b1f25; color: var(--ink); border-radius: 9999px;
     padding: 7px 14px; font-size: 12px; cursor: pointer;
   }
-  .btn-run:hover { border-color: rgb(29,155,240); color: rgb(29,155,240); }
-  .btn-run.primary { border-color: rgb(29,155,240); color: rgb(29,155,240); }
+  .btn-run:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-run.primary { border-color: var(--accent); color: var(--accent); }
   .ladder { display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-top: 4px; }
   .ladder .cell { display: flex; flex-direction: column; align-items: center; gap: 5px; }
   .ladder .cap { font-size: 10px; color: var(--dim); }
-  .note { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--line); color: #8b9096; font-size: 12px; max-width: 76ch; }
+  .note { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--line); color: #8b9096; font-size: 12px; max-width: 78ch; }
   code { background: #1b1f25; padding: 1px 5px; border-radius: 4px; font-size: 11px; }
   .light { background: #fff; color: #0f1419; border-color: #d6d9db; }
   .light .who span, .light .name, .light .cap { color: #536471; }
@@ -66,20 +66,23 @@
   .light .avatar { background: #cfd9de; }
 </style>
 
-<h1>Per-profile icon variants + conversation-mute flourish</h1>
+<h1>Curated effect marks + conversation-mute flourish</h1>
 <p class="lead">
-  Rendered from the extension's real <code>content.css</code> and <code>content.js</code>
-  via <code>window.__xqm</code>. Each effect owns a mark inside a constant silhouette,
-  plus one motion family. Click a card to make it the active effect.
+  Rendered from the extension's real <code>content.css</code>, <code>icons.js</code> and
+  <code>content.js</code> via <code>window.__xqm</code>. The product ships four effects:
+  <code>off</code>, <code>fade</code> (default), <code>fold</code>, <code>slide</code>.
+  Popup and icon grids call <code>buildIcon(kind, effect, true)</code> to show the tinted
+  effect mark; on-post controls call <code>buildIcon(kind, effect, false)</code> and stay
+  monochrome silhouettes. Click a card to make it the active effect.
 </p>
 
-<h2>All 20 variants — mute profile / mute conversation, at 20px in a 34px target</h2>
+<h2>Curated effect marks — profile / conversation at 20px in a 34px target</h2>
 <div class="grid" id="grid"></div>
 
-<h2>Same glyphs on X's light theme</h2>
-<div class="grid light" id="gridLight" style="padding:12px;border-radius:12px"></div>
+<h2>Same marks on X's light theme</h2>
+<div class="grid light" id="gridLight" data-xqm-theme="light" style="padding:12px;border-radius:12px"></div>
 
-<h2>Optical ladder — 16px to 56px (burn / shred / gravity)</h2>
+<h2>Optical ladder — fade mark from 16px to 56px</h2>
 <div class="ladder" id="ladder"></div>
 
 <h2>Conversation mute: the post stays, so the post reacts</h2>
@@ -89,37 +92,37 @@
     <div class="who"><b>Some Account</b><span>@someaccount</span></div>
     <div class="spacer"></div>
     <div class="xqm-actions" id="cluster"></div>
-    <button class="caret" aria-label="More options">
+    <button class="caret" type="button" aria-label="More options">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>
     </button>
   </div>
   <p class="body">I asked a model to write my newsletter and it replied with twelve paragraphs about "unlocking value". Anyway, here is my take.</p>
   <div class="fake-menu">
-    <button class="btn-run primary" id="runConversation">Mute conversation (house style)</button>
-    <button class="btn-run" id="runProfile">Mute profile (post leaves, no flourish)</button>
+    <button class="btn-run primary" id="runConversation" type="button">Mute conversation (frame ring + badge + underline)</button>
+    <button class="btn-run" id="runProfile" type="button">Mute profile (no flourish on live post)</button>
     <span class="name" id="fxState">idle</span>
   </div>
 </div>
 
 <div class="note">
-  <b>What is real here:</b> the glyph construction, the stroke weight, the motion
-  families, the flourish keyframes and the reduced-motion collapse all come from the
-  shipped files. Only the surrounding post chrome is stand-in markup.<br><br>
-  Every flourish <em>ends at identity</em> — scale 1, no filter, no offset, no clip.
-  That is the invariant that stops the earlier bug where a post was left dimmed and
-  unclickable after an interrupted animation.
+  <b>What is real here:</b> the glyph construction, the 1.8 stroke weight, the effect mark
+  colours, the curated exit keyframes and the conversation frame ring / bell-slash badge /
+  top underline all come from the shipped files. Only the surrounding post chrome is
+  stand-in markup.<br><br>
+  The live cluster in the post uses <code>buildIcon(kind, effect, false)</code> — no marks on
+  on-post controls. Popup and grid cards above use <code>true</code> so the effect identity
+  is visible where the user chooses it.
 </div>
 
 <script src="../icons.js"></script>
-<script src="../fx-engine.js"></script>
 <script src="../content.js"></script>
 <script>
 (() => {
   var X = window.__xqm;
-  var EFFECTS = X.effects();
-  var active = X.active();
+  var CURATED = ['off', 'fade', 'fold', 'slide'];
+  var active = CURATED.indexOf(X.active()) >= 0 ? X.active() : 'fade';
 
-  function cluster(effect) {
+  function cluster(effect, marks) {
     var wrap = document.createElement('div');
     wrap.className = 'xqm-actions';
     ['profile', 'conversation'].forEach(function (kind) {
@@ -127,37 +130,42 @@
       b.type = 'button';
       b.className = 'xqm-btn xqm-' + kind;
       b.setAttribute('aria-label', kind === 'profile' ? 'Mute profile' : 'Mute conversation');
-      b.appendChild(X.buildIcon(kind, effect));
+      b.appendChild(X.buildIcon(kind, effect, marks));
       wrap.appendChild(b);
     });
     return wrap;
   }
 
   function card(effect) {
-    var el = document.createElement('button');
-    el.type = 'button';
+    var el = document.createElement('div');
     el.className = 'card';
+    el.setAttribute('role', 'button');
+    el.tabIndex = 0;
     el.setAttribute('aria-pressed', String(effect === active));
     el.dataset.effect = effect;
-    el.appendChild(cluster(effect));
+    el.appendChild(cluster(effect, true));
     var n = document.createElement('span');
     n.className = 'name';
     n.textContent = effect;
     el.appendChild(n);
-    el.addEventListener('click', function () {
+    function choose() {
       active = effect;
       X.setEffect(effect);
       document.querySelectorAll('.card').forEach(function (c) {
         c.setAttribute('aria-pressed', String(c.dataset.effect === effect));
       });
       refreshCluster();
+    }
+    el.addEventListener('click', choose);
+    el.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); choose(); }
     });
     return el;
   }
 
   var grid = document.getElementById('grid');
   var gridLight = document.getElementById('gridLight');
-  EFFECTS.forEach(function (e) {
+  CURATED.forEach(function (e) {
     grid.appendChild(card(e));
     var light = card(e);
     light.style.background = '#fff';
@@ -168,12 +176,12 @@
     gridLight.appendChild(light);
   });
 
-  // optical ladder
+  // optical ladder — mark at real and enlarged sizes
   var ladder = document.getElementById('ladder');
   [16, 20, 34, 56].forEach(function (size) {
     var cell = document.createElement('div');
     cell.className = 'cell';
-    var svg = X.buildIcon('profile', 'burn');
+    var svg = X.buildIcon('profile', 'fade', true);
     svg.setAttribute('width', size);
     svg.setAttribute('height', size);
     cell.appendChild(svg);
@@ -184,10 +192,12 @@
     ladder.appendChild(cell);
   });
 
-  // live cluster inside the post
+  // live cluster inside the post — on-post buttons are monochrome silhouettes
   var liveCluster = document.getElementById('cluster');
   function refreshCluster() {
-    liveCluster.replaceChildren(cluster(active));
+    liveCluster.replaceChildren();
+    var c = cluster(active, false);
+    while (c.firstChild) liveCluster.appendChild(c.firstChild);
   }
   refreshCluster();
 
@@ -195,18 +205,22 @@
   var state = document.getElementById('fxState');
 
   document.getElementById('runConversation').addEventListener('click', function () {
-    state.textContent = 'playing: ' + X.active();
+    if (active === 'off') {
+      state.textContent = 'off — no flourish';
+      return;
+    }
+    state.textContent = 'playing: ' + active;
     X.playFx(post);
-    window.setTimeout(function () { state.textContent = 'idle'; }, 2300);
+    window.setTimeout(function () { state.textContent = 'idle'; }, 900);
   });
 
   document.getElementById('runProfile').addEventListener('click', function () {
-    // parity check: a profile mute must NOT trigger a flourish
+    // parity check: a profile mute must NOT trigger a flourish on the live post
     var before = post.className;
     state.textContent = 'no flourish by design';
     window.setTimeout(function () {
       state.textContent = post.className === before ? 'idle' : 'LEAKED: ' + post.className;
-    }, 2600);
+    }, 1200);
   });
 })();
 </script>
