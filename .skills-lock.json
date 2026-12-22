@@ -7,22 +7,13 @@
     "skills": 145
   },
   "skills": {
-    "writing/docs-code-drift-auditor": {
+    "design/visual-signature-designer": {
       "version": "1.0.0",
-      "skill_md_sha256": "78403040fc92cb94f0807ac2870e8730185becf4c35eaa4d8f5c4549aae11f6f",
-      "archive_sha256": "dad7ec2e4fcf6831da934c18ad028198648b3dfd445b9575f5c3031f959cfa39",
-      "archive_url": "archives/writing/docs-code-drift-auditor.zip",
+      "skill_md_sha256": "393094a96be7d904456948d78b3e259a45f003b888f2ba0dfc9e8f4986e7971b",
+      "archive_sha256": "9754c1142f1c4c368580069327efec77dd569f5244c471a4b028bb5ed774ba7e",
+      "archive_url": "archives/design/visual-signature-designer.zip",
       "matched_needs": [
-        "docs code drift"
-      ]
-    },
-    "code/browser-extension-auditor": {
-      "version": "1.1.0",
-      "skill_md_sha256": "4327c7d3a23e2e35979a44ba533d5681df3ac9918caa3ab9654fa42e7ad04ea0",
-      "archive_sha256": "4cfd25d5453522df00a93a2a4110ef9958bf5fe92a20a154039a440e61b6b2ff",
-      "archive_url": "archives/code/browser-extension-auditor.zip",
-      "matched_needs": [
-        "browser extension packaging"
+        "purposeful micro-interactions"
       ]
     },
     "design/ui-craft-details": {
@@ -34,6 +25,24 @@
         "motion design craft"
       ]
     },
+    "design/ux-accessibility-auditor": {
+      "version": "1.0.0",
+      "skill_md_sha256": "9e8f5e7a058ba81252db357945d79edca649902bbfa43dfbd7c198fc72b19028",
+      "archive_sha256": "3b290e60a3c5d971bf328b1268eb01e89a812aa31edc203f0252f9b00efc6eaa",
+      "archive_url": "archives/design/ux-accessibility-auditor.zip",
+      "matched_needs": [
+        "ui ux audit"
+      ]
+    },
+    "design/ui-architecture-designer": {
+      "version": "1.0.0",
+      "skill_md_sha256": "eb1747d3866d1b901555c28d7aa0f7866db3f558b319c1d531e615895863326a",
+      "archive_sha256": "21fe8fe88014526b8321044f1ee4f7f642eef12ea715096fb508c7a0c7fa886f",
+      "archive_url": "archives/design/ui-architecture-designer.zip",
+      "matched_needs": [
+        "ui layout architecture"
+      ]
+    },
     "ops/worker-task-delegator": {
       "version": "1.0.0",
       "skill_md_sha256": "edbf55b0e9439c5830d7d6b19803ec470d0eecc2c6cfc86df33ae51e076e3c9e",
@@ -42,31 +51,24 @@
       "matched_needs": [
         "worker task delegation"
       ]
-    },
-    "ops/token-quota-saver": {
-      "version": "1.0.0",
-      "skill_md_sha256": "9f255e2c06207e8438be0c6436ef233eaca04764563d94d9cc0448e473b27355",
-      "archive_sha256": "689c00c23c892cd6ccb0a8a0dd16a29734a2f3f4b9c1ebc742b247e13454c6d8",
-      "archive_url": "archives/ops/token-quota-saver.zip",
-      "matched_needs": [
-        "token quota efficiency"
-      ]
     }
   },
   "budget": {
     "max_skills": 5,
     "max_tokens": 10000,
     "selected_skills": 5,
-    "estimated_tokens": 8098
+    "estimated_tokens": 8852
   },
   "rotated": {
     "from": [
-      "design/visual-signature-designer",
-      "code/game-loop-auditor"
+      "writing/docs-code-drift-auditor",
+      "code/browser-extension-auditor",
+      "ops/token-quota-saver"
     ],
     "to": [
-      "ops/worker-task-delegator",
-      "ops/token-quota-saver"
+      "design/ux-accessibility-auditor",
+      "design/ui-architecture-designer",
+      "design/visual-signature-designer"
     ]
   }
 }
