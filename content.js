@@ -56,17 +56,34 @@
   var EFFECT_FX = window.__xqmIcons.EFFECT_FX;
   var EDITORIAL_EFFECTS = { fade: 1, fold: 1, slide: 1 };
   var FX_LABELS = {
-    fatality: ["FATALITY", "souls"],
+    fatality: ["FATALITY", "souls", "flawless victory"],
     toasty: ["TOASTY!", "toasty", "crispy slop"],
-    bonk: ["BONK", "slam"],
-    stamp: ["MUTED", "stamp"],
-    ratio: ["RATIO'D", "slam"],
-    bruh: ["BRUH", "slam"],
-    blackhole: ["WASTED", "wasted"],
-    yeet: ["YEET", "slam"],
-    glitch: ["SIGNAL LOST", "terminal"],
-    cyber: ["LOCKED ON", "terminal"],
-    shred: ["SHREDDED", "terminal"],
+    bonk: ["BONK", "slam", "right in the feed"],
+    stamp: ["MUTED", "stamp", "form 86-B: denied"],
+    ratio: ["RATIO'D", "slam", "the replies won"],
+    bruh: ["BRUH", "bruh", "moment of silence"],
+    blackhole: ["WASTED", "wasted", "nothing escapes"],
+    yeet: ["YEET", "yeet", "gone. just gone."],
+    glitch: ["SIGNAL LOST", "terminal", "checksum failed"],
+    cyber: ["LOCKED ON", "terminal", "target neutralized"],
+    shred: ["SHREDDED", "terminal", "do not reconstruct"],
+    confetti: ["SEE YA!", "pop", "you won't be missed"],
+  };
+  // Beat map: ms after exit start before the verdict word lands, so each
+  // label hits with its effect's impact frame instead of frame zero.
+  var FX_LABEL_BEAT = {
+    fatality: 150,
+    toasty: 90,
+    bonk: 110,
+    stamp: 120,
+    ratio: 220,
+    bruh: 250,
+    yeet: 150,
+    blackhole: 180,
+    shred: 200,
+    confetti: 70,
+    glitch: 180,
+    cyber: 240,
   };
   var ERROR_WINDOWS = [
     ["x.com", "Something went wrong. Try muting it again."],
@@ -625,25 +642,25 @@
       m.textContent = text;
       ghost.appendChild(m);
     }
+    function layer(cls) {
+      var el = document.createElement("div");
+      el.className = cls;
+      el.setAttribute("aria-hidden", "true");
+      ghost.appendChild(el);
+      return el;
+    }
+    var fx = ACTIVE_EFFECT;
+
     if (kind === "profile") {
       ghost.classList.add("xqm-action-profile");
       meta((screenName ? "@" + screenName + " " : "") + "MUTED");
       // Press-proof registration: crop marks + ink sweep + print grain frame
       // the post as an editorial artefact before the identity is redacted.
       ["tl", "tr", "bl", "br"].forEach(function (pos) {
-        var cm = document.createElement("div");
-        cm.className = "xqm-cropmark xqm-cropmark-" + pos;
-        cm.setAttribute("aria-hidden", "true");
-        ghost.appendChild(cm);
+        layer("xqm-cropmark xqm-cropmark-" + pos);
       });
-      var sweep = document.createElement("div");
-      sweep.className = "xqm-ink-sweep";
-      sweep.setAttribute("aria-hidden", "true");
-      ghost.appendChild(sweep);
-      var grain = document.createElement("div");
-      grain.className = "xqm-print-grain";
-      grain.setAttribute("aria-hidden", "true");
-      ghost.appendChild(grain);
+      layer("xqm-ink-sweep");
+      layer("xqm-print-grain");
       // Redact the author identity itself: handle gets an ink bar, avatar
       // desaturates and drops. This is the difference from hiding a post.
       var nodes = ghost.querySelectorAll("span, a");
@@ -659,53 +676,79 @@
     if (kind === "notinterested") {
       ghost.classList.add("xqm-action-skip");
       meta("SKIPPED", "right");
-      var swipe = document.createElement("div");
-      swipe.className = "xqm-skip-swipe";
-      swipe.setAttribute("aria-hidden", "true");
-      ghost.appendChild(swipe);
+      layer("xqm-skip-swipe");
     }
-    if (ACTIVE_EFFECT === "fatality") {
+
+    // Effect-specific staging: each exit is a produced moment with its own
+    // anticipation / hit / verdict / exit beats -- never the same clone
+    // transform with a label swap. All layers are reduced-motion safe.
+    if (fx === "fade") {
+      // Classified file: ink bars sweep over the content line by line.
+      var rTop = [38, 52, 66], rWid = [72, 84, 54];
+      for (var ri = 0; ri < 3; ri++) {
+        var rbar = layer("xqm-redact-bar");
+        rbar.style.setProperty("--i", ri);
+        rbar.style.top = rTop[ri] + "%";
+        rbar.style.width = rWid[ri] + "%";
+      }
+    } else if (fx === "fold") {
+      // Crease score burns in, the corner turns, the page folds away.
+      layer("xqm-fold-crease");
+      layer("xqm-fold-corner");
+    } else if (fx === "slide") {
+      // Wind-up against the right wall, then launched off the left edge.
+      var sTop = [30, 44, 58, 72], sWid = [34, 52, 28, 42];
+      for (var si = 0; si < 4; si++) {
+        var st = layer("xqm-slide-streak");
+        st.style.setProperty("--i", si);
+        st.style.top = sTop[si] + "%";
+        st.style.width = sWid[si] + "%";
+      }
+    } else if (fx === "fatality") {
+      // Arcade KO: arena dims, impact star + flash land, life bar drains
+      // in discrete ticks, the post slumps out of frame.
       meta("FINISH HIM", "right");
-      var flash = document.createElement("div");
-      flash.className = "xqm-fx-flash";
-      flash.setAttribute("aria-hidden", "true");
-      ghost.appendChild(flash);
-    }
-    if (ACTIVE_EFFECT === "toasty") {
-      var glow = document.createElement("div");
-      glow.className = "xqm-toasty-glow";
-      glow.setAttribute("aria-hidden", "true");
-      ghost.appendChild(glow);
-    }
-    if (ACTIVE_EFFECT === "fatality" || ACTIVE_EFFECT === "blackhole" || ACTIVE_EFFECT === "popups") {
-      var dim = document.createElement("div");
-      dim.className = "xqm-fx-dim";
-      dim.setAttribute("aria-hidden", "true");
-      ghost.appendChild(dim);
-    }
-    if (ACTIVE_EFFECT === "bonk" || ACTIVE_EFFECT === "yeet") {
-      var lines = document.createElement("div");
-      lines.className = "xqm-fx-speedlines";
-      lines.setAttribute("aria-hidden", "true");
-      ghost.appendChild(lines);
-    }
-    if (ACTIVE_EFFECT === "glitch" || ACTIVE_EFFECT === "cyber") {
-      var scan = document.createElement("div");
-      scan.className = "xqm-fx-scanlines";
-      scan.setAttribute("aria-hidden", "true");
-      ghost.appendChild(scan);
-    }
-    if (ACTIVE_EFFECT === "blackhole") {
-      var vortex = document.createElement("div");
-      vortex.className = "xqm-fx-vortex";
-      vortex.setAttribute("aria-hidden", "true");
-      ghost.appendChild(vortex);
-    }
-    if (ACTIVE_EFFECT === "ratio") {
-      var rule = document.createElement("div");
-      rule.className = "xqm-ratio-rule";
-      rule.setAttribute("aria-hidden", "true");
-      ghost.appendChild(rule);
+      layer("xqm-fx-dim");
+      layer("xqm-fx-flash");
+      layer("xqm-impact-star");
+      var lifebar = layer("xqm-lifebar");
+      lifebar.appendChild(document.createElement("i"));
+    } else if (fx === "toasty") {
+      // Toasted: warm wash floods, embers rise, smoke drifts up, the post
+      // shrivels and curls out.
+      layer("xqm-toasty-glow");
+      for (var ei = 0; ei < 12; ei++) {
+        var ember = layer("xqm-ember-bit");
+        ember.style.left = (8 + Math.random() * 84) + "%";
+        ember.style.setProperty("--dx", Math.round((Math.random() - 0.5) * 50) + "px");
+        ember.style.setProperty("--delay", Math.round(Math.random() * 120) + "ms");
+        ember.style.setProperty("--d", (380 + Math.round(Math.random() * 200)) + "ms");
+      }
+      for (var wi = 0; wi < 2; wi++) {
+        var wisp = layer("xqm-smoke-wisp");
+        wisp.style.left = (24 + wi * 42) + "%";
+        wisp.style.setProperty("--i", wi);
+      }
+    } else if (fx === "bonk") {
+      // Comic hammer: wind-up stretch, splat squash with shock ring and
+      // speedlines, jelly rebound, knock-down exit.
+      layer("xqm-fx-speedlines");
+      layer("xqm-impact-star");
+      layer("xqm-shock-ring");
+    } else if (fx === "stamp") {
+      // Officially denied: ink splatter bursts, a filing barcode rises, the
+      // post is stamped flat twice before being filed away.
+      layer("xqm-ink-splatter");
+      var barcode = layer("xqm-barcode");
+      for (var bi = 0; bi < 12; bi++) {
+        var bl = document.createElement("i");
+        bl.style.height = (6 + Math.floor(Math.random() * 12)) + "px";
+        barcode.appendChild(bl);
+      }
+    } else if (fx === "ratio") {
+      // The replies take over: a rule sweeps in, quote-cards stack up the
+      // right edge, the counter flips 0 -> L, each hit shoves the post.
+      layer("xqm-ratio-rule");
       var badge = document.createElement("div");
       badge.className = "xqm-ratio-badge xqm-f-heat";
       badge.setAttribute("aria-hidden", "true");
@@ -719,29 +762,64 @@
       newV.textContent = "L";
       badge.append(oldV, arrow, newV);
       ghost.appendChild(badge);
-    }
-    var spec = FX_LABELS[ACTIVE_EFFECT];
-    if (spec) {
-      var box = document.createElement("div");
-      box.className = "xqm-fx-label xqm-fx-label-" + (spec[1] || "slam");
-      box.setAttribute("aria-hidden", "true");
-      if (ACTIVE_EFFECT === "fatality") {
-        box.style.animationDelay = "150ms";
-        box.style.animationDuration = Math.max(260, (dur || 680) - 150) + "ms";
-      } else if (dur) {
-        box.style.animationDuration = dur + "ms";
+      for (var rri = 0; rri < 3; rri++) {
+        var reply = layer("xqm-ratio-reply");
+        reply.style.setProperty("--i", rri);
+        reply.appendChild(document.createElement("b"));
+        reply.appendChild(document.createElement("span"));
+        reply.appendChild(document.createElement("i"));
       }
-      var span = document.createElement("span");
-      span.textContent = spec[0];
-      box.appendChild(span);
-      if (spec[2]) {
-        var small = document.createElement("small");
-        small.textContent = spec[2];
-        box.appendChild(small);
+    } else if (fx === "bruh") {
+      // Disappointment: one deep breath, a long deflating sigh, a pressure
+      // gauge bleeding out, and the flattest label in the set.
+      var pressure = layer("xqm-pressure");
+      pressure.appendChild(document.createElement("i"));
+    } else if (fx === "yeet") {
+      // Ballistic: crouch, launch up the arc, trail streaks, and a puff
+      // cloud where the post left the timeline.
+      layer("xqm-fx-speedlines");
+      layer("xqm-yeet-trail");
+      layer("xqm-yeet-poof");
+    } else if (fx === "blackhole") {
+      // Singularity: the frame trembles, the post spaghettifies toward the
+      // centre and is slurped through a collapsing vortex.
+      layer("xqm-fx-dim");
+      layer("xqm-fx-vortex");
+      layer("xqm-suck-ring");
+    } else if (fx === "shred") {
+      // The shredder mouth opens, cutter lines rattle down, the post is
+      // dragged below the slot and paper strips flutter after it.
+      layer("xqm-shred-slot");
+      for (var shi = 0; shi < 8; shi++) {
+        var cut = layer("xqm-shred-line");
+        cut.style.left = (7 + shi * 12) + "%";
+        cut.style.setProperty("--i", shi);
       }
-      ghost.appendChild(box);
-    }
-    if (ACTIVE_EFFECT === "popups") {
+      for (var spi = 0; spi < 6; spi++) {
+        var strip = layer("xqm-paper-strip");
+        strip.style.left = (8 + spi * 14) + "%";
+        strip.style.setProperty("--i", spi);
+      }
+    } else if (fx === "confetti") {
+      // Celebration: squash, pop, mixed-shape confetti rain, dashed
+      // birthday-card verdict.
+      layer("xqm-party-burst");
+      var colors = ["#f0abfc", "#f472b6", "#fcd34d", "#67e8f9", "#4ade80", "#fb923c"];
+      for (var ci = 0; ci < 34; ci++) {
+        var bit = layer("xqm-confetti-bit");
+        bit.style.left = (6 + Math.random() * 88) + "%";
+        bit.style.background = colors[ci % colors.length];
+        bit.style.setProperty("--x", Math.round((Math.random() - 0.5) * 120) + "px");
+        bit.style.setProperty("--y", Math.round(110 + Math.random() * 110) + "px");
+        bit.style.setProperty("--r", Math.round((Math.random() - 0.5) * 720) + "deg");
+        bit.style.setProperty("--delay", Math.round(Math.random() * 90) + "ms");
+        bit.style.setProperty("--d", Math.round(360 + Math.random() * 120) + "ms");
+      }
+    } else if (fx === "popups") {
+      // Old-web death: error windows cascade in, a fake cursor tours the OK
+      // buttons, a blue-screen flash seals it before the fade.
+      layer("xqm-fx-dim");
+      layer("xqm-fake-cursor");
       var stack = document.createElement("div");
       stack.className = "xqm-errstack";
       stack.setAttribute("aria-hidden", "true");
@@ -767,113 +845,52 @@
         stack.appendChild(win);
       });
       ghost.appendChild(stack);
-    }
-    if (ACTIVE_EFFECT === "confetti") {
-      var colors = ["#f0abfc", "#f472b6", "#fcd34d", "#67e8f9", "#4ade80", "#fb923c"];
-      for (var i = 0; i < 34; i++) {
-        var bit = document.createElement("i");
-        bit.className = "xqm-confetti-bit";
-        bit.setAttribute("aria-hidden", "true");
-        bit.style.left = (6 + Math.random() * 88) + "%";
-        bit.style.background = colors[i % colors.length];
-        bit.style.setProperty("--x", Math.round((Math.random() - 0.5) * 120) + "px");
-        bit.style.setProperty("--y", Math.round(110 + Math.random() * 110) + "px");
-        bit.style.setProperty("--r", Math.round((Math.random() - 0.5) * 720) + "deg");
-        bit.style.setProperty("--delay", Math.round(Math.random() * 90) + "ms");
-        bit.style.setProperty("--d", Math.round(360 + Math.random() * 120) + "ms");
-        ghost.appendChild(bit);
-      }
-    }
-    // Effect-specific set pieces so every theme is a produced moment, not a
-    // label swap. Small DOM layers, all reduced-motion safe.
-    function layer(cls) {
-      var el = document.createElement("div");
-      el.className = cls;
-      el.setAttribute("aria-hidden", "true");
-      ghost.appendChild(el);
-      return el;
-    }
-    if (ACTIVE_EFFECT === "fade") {
-      var rTop = [38, 52, 66], rWid = [72, 84, 54];
-      for (var ri = 0; ri < 3; ri++) {
-        var rbar = layer("xqm-redact-bar");
-        rbar.style.setProperty("--i", ri);
-        rbar.style.top = rTop[ri] + "%";
-        rbar.style.width = rWid[ri] + "%";
-      }
-    } else if (ACTIVE_EFFECT === "fold") {
-      layer("xqm-fold-crease");
-      layer("xqm-fold-corner");
-    } else if (ACTIVE_EFFECT === "slide") {
-      var sTop = [30, 44, 58, 72], sWid = [34, 52, 28, 42];
-      for (var si = 0; si < 4; si++) {
-        var st = layer("xqm-slide-streak");
-        st.style.setProperty("--i", si);
-        st.style.top = sTop[si] + "%";
-        st.style.width = sWid[si] + "%";
-      }
-    } else if (ACTIVE_EFFECT === "fatality") {
-      layer("xqm-impact-star");
-      var lifebar = layer("xqm-lifebar");
-      lifebar.appendChild(document.createElement("i"));
-    } else if (ACTIVE_EFFECT === "toasty") {
-      for (var ei = 0; ei < 12; ei++) {
-        var ember = layer("xqm-ember-bit");
-        ember.style.left = (8 + Math.random() * 84) + "%";
-        ember.style.setProperty("--dx", Math.round((Math.random() - 0.5) * 50) + "px");
-        ember.style.setProperty("--delay", Math.round(Math.random() * 120) + "ms");
-        ember.style.setProperty("--d", (380 + Math.round(Math.random() * 200)) + "ms");
-      }
-    } else if (ACTIVE_EFFECT === "bonk") {
-      layer("xqm-impact-star");
-      layer("xqm-shock-ring");
-    } else if (ACTIVE_EFFECT === "stamp") {
-      layer("xqm-ink-splatter");
-      var barcode = layer("xqm-barcode");
-      for (var bi = 0; bi < 12; bi++) {
-        var bl = document.createElement("i");
-        bl.style.height = (6 + Math.floor(Math.random() * 12)) + "px";
-        barcode.appendChild(bl);
-      }
-    } else if (ACTIVE_EFFECT === "ratio") {
-      for (var rri = 0; rri < 3; rri++) {
-        var reply = layer("xqm-ratio-reply");
-        reply.style.setProperty("--i", rri);
-        reply.appendChild(document.createElement("b"));
-        reply.appendChild(document.createElement("span"));
-      }
-    } else if (ACTIVE_EFFECT === "bruh") {
-      var pressure = layer("xqm-pressure");
-      pressure.appendChild(document.createElement("i"));
-    } else if (ACTIVE_EFFECT === "yeet") {
-      layer("xqm-yeet-trail");
-    } else if (ACTIVE_EFFECT === "blackhole") {
-      layer("xqm-suck-ring");
-    } else if (ACTIVE_EFFECT === "shred") {
-      for (var shi = 0; shi < 8; shi++) {
-        var cut = layer("xqm-shred-line");
-        cut.style.left = (7 + shi * 12) + "%";
-        cut.style.setProperty("--i", shi);
-      }
-      for (var spi = 0; spi < 6; spi++) {
-        var strip = layer("xqm-paper-strip");
-        strip.style.left = (8 + spi * 14) + "%";
-        strip.style.setProperty("--i", spi);
-      }
-    } else if (ACTIVE_EFFECT === "confetti") {
-      layer("xqm-party-burst");
-    } else if (ACTIVE_EFFECT === "popups") {
-      layer("xqm-fake-cursor");
-    } else if (ACTIVE_EFFECT === "glitch") {
+      var bsod = layer("xqm-bsod");
+      bsod.textContent = "OUT OF PATIENCE \u00B7 0x5L0P";
+    } else if (fx === "glitch") {
+      // Signal death: RGB tears, scanline noise, a chromatic-split verdict,
+      // a horizontal de-sync wipe.
+      layer("xqm-fx-scanlines");
       var gTop = [24, 48, 70];
       for (var gi = 0; gi < 3; gi++) {
         var gbar = layer("xqm-glitch-bar");
         gbar.style.setProperty("--i", gi);
         gbar.style.top = gTop[gi] + "%";
       }
-    } else if (ACTIVE_EFFECT === "cyber") {
+    } else if (fx === "cyber") {
+      // Lock-on: reticle corners snap in, two scan passes sweep, a readout
+      // types out the subject, then the data is deleted column by column.
+      layer("xqm-fx-scanlines");
       layer("xqm-reticle");
       layer("xqm-scanbeam");
+      layer("xqm-scanbeam xqm-scanbeam-2");
+      var readout = layer("xqm-cyber-readout");
+      readout.textContent =
+        "SUBJ " + (screenName ? "@" + screenName : "UNKNOWN") + "\nSTATUS REMOVED";
+    }
+
+    // The verdict word: timed per effect (FX_LABEL_BEAT) so it lands on the
+    // hit beat, and always finishes fading inside the exit window.
+    var spec = FX_LABELS[fx];
+    if (spec) {
+      var box = document.createElement("div");
+      box.className = "xqm-fx-label xqm-fx-label-" + (spec[1] || "slam");
+      box.setAttribute("aria-hidden", "true");
+      var beat = Object.prototype.hasOwnProperty.call(FX_LABEL_BEAT, fx)
+        ? FX_LABEL_BEAT[fx]
+        : 60;
+      box.style.animationDelay = beat + "ms";
+      box.style.animationDuration = Math.max(300, (dur || 700) - beat - 40) + "ms";
+      var span = document.createElement("span");
+      span.textContent = spec[0];
+      if (fx === "glitch") span.setAttribute("data-txt", spec[0]);
+      box.appendChild(span);
+      if (spec[2]) {
+        var small = document.createElement("small");
+        small.textContent = spec[2];
+        box.appendChild(small);
+      }
+      ghost.appendChild(box);
     }
   }
 
