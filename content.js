@@ -1118,6 +1118,19 @@
     childList: true,
     subtree: true,
   });
+  // X switches themes by swapping classes/styles on html/body without
+  // necessarily replacing DOM nodes; watch those attributes too so all
+  // injected controls/effects re-resolve their theme tokens live.
+  new MutationObserver(scheduleScan).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["style", "class"],
+  });
+  if (document.body) {
+    new MutationObserver(scheduleScan).observe(document.body, {
+      attributes: true,
+      attributeFilter: ["style", "class"],
+    });
+  }
 
   scan();
 

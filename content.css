@@ -360,6 +360,9 @@ html.xqm-automating [data-testid="Dropdown"] {
   animation: xqm-avatar-out 520ms cubic-bezier(0.05, 0.7, 0.1, 1) both;
 }
 @keyframes xqm-avatar-out { 0% { opacity: 1; transform: scale(1) rotate(0); } 40% { opacity: .7; transform: scale(.88) rotate(-6deg); } 100% { opacity: 0; transform: scale(.4) rotate(-18deg); } }
+[data-xqm-theme="light"] .xqm-skip-swipe {
+  background: linear-gradient(105deg, transparent 34%, rgb(0 0 0 / 0.12) 46%, rgb(0 0 0 / 0.22) 50%, rgb(0 0 0 / 0.12) 54%, transparent 66%);
+}
 .xqm-skip-swipe {
   position: absolute;
   inset: -10% -40%;
@@ -435,7 +438,7 @@ html.xqm-automating [data-testid="Dropdown"] {
   padding: 2px 7px;
   border-radius: 3px;
   background: var(--xqm-effect-ink, #e9543d);
-  color: #fff;
+  color: #0b0b0b;
   font: 700 11px/1.1 ui-monospace, "Cascadia Mono", Consolas, monospace;
   letter-spacing: 0.04em;
   transform: rotate(2deg);
@@ -461,6 +464,13 @@ html.xqm-automating [data-testid="Dropdown"] {
   animation: xqm-fx-speedlines 480ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 @keyframes xqm-fx-speedlines { 0% { opacity: 0; transform: scale(1.35); } 22% { opacity: .9; } 100% { opacity: 0; transform: scale(.96); } }
+[data-xqm-theme="light"] .xqm-fx-speedlines {
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgb(0 0 0 / 0.18) 0deg 1.2deg, transparent 1.2deg 13deg);
+}
+[data-xqm-theme="black"] .xqm-fx-scanlines,
+[data-xqm-theme="dim"] .xqm-fx-scanlines {
+  background: repeating-linear-gradient(180deg, rgb(255 255 255 / 0.18) 0 1px, transparent 1px 4px);
+}
 .xqm-fx-scanlines {
   position: absolute; inset: 0; z-index: 5; pointer-events: none;
   background: repeating-linear-gradient(180deg, rgb(0 0 0 / 0.28) 0 1px, transparent 1px 4px);
@@ -535,10 +545,18 @@ html.xqm-automating [data-testid="Dropdown"] {
   letter-spacing: 0.12em;
   color: var(--xqm-effect-ink, #fff);
 }
-.xqm-fx-label-souls span { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(36px, 14vw, 84px); letter-spacing: 0.05em; color: #b91c1c; text-shadow: 0 0 22px rgb(185 28 28 / 0.55), 0 2px 2px #000; }
-.xqm-fx-label-wasted span { font-family: Impact, "Arial Narrow Bold", sans-serif; color: #ef4444; text-shadow: 0 2px 0 #000, 0 4px 0 #450a0a, 0 0 18px rgb(239 68 68 / 0.45); }
-.xqm-fx-label-terminal span { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-weight: 700; font-size: clamp(18px, 6vw, 30px); letter-spacing: 0.14em; color: #4ade80; text-shadow: 0 0 10px rgb(74 222 128 / 0.5); }
-.xqm-fx-label-toasty span { color: #fb923c; }
+.xqm-fx-label-souls span { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(36px, 14vw, 84px); letter-spacing: 0.05em; color: #991b1b; text-shadow: 0 0 22px rgb(185 28 28 / 0.55), 0 2px 2px #000; }
+[data-xqm-theme="dim"] .xqm-fx-label-souls span,
+[data-xqm-theme="black"] .xqm-fx-label-souls span { color: #fca5a5; }
+.xqm-fx-label-wasted span { font-family: Impact, "Arial Narrow Bold", sans-serif; color: #b91c1c; text-shadow: 0 2px 0 #000, 0 4px 0 #450a0a, 0 0 18px rgb(239 68 68 / 0.45); }
+[data-xqm-theme="dim"] .xqm-fx-label-wasted span,
+[data-xqm-theme="black"] .xqm-fx-label-wasted span { color: #ff7a6b; }
+.xqm-fx-label-terminal span { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-weight: 700; font-size: clamp(18px, 6vw, 30px); letter-spacing: 0.14em; color: #166534; text-shadow: 0 0 10px rgb(74 222 128 / 0.35); }
+[data-xqm-theme="dim"] .xqm-fx-label-terminal span,
+[data-xqm-theme="black"] .xqm-fx-label-terminal span { color: #86efac; }
+.xqm-fx-label-toasty span { color: #b45309; }
+[data-xqm-theme="dim"] .xqm-fx-label-toasty span,
+[data-xqm-theme="black"] .xqm-fx-label-toasty span { color: #fdba74; }
 .xqm-fx-label-stamp span { border: 3px solid var(--xqm-effect-ink, #e9543d); border-radius: 3px; padding: 2px 10px 1px; transform: rotate(-4deg); color: var(--xqm-effect-ink, #e9543d); background: color-mix(in srgb, currentColor 10%, transparent); }
 @keyframes xqm-fx-label-in {
   0%   { opacity: 0; transform: translateX(-50%) scale(1.6) rotate(-4deg); }
