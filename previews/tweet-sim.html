@@ -161,7 +161,7 @@
       b.setAttribute('aria-label', labelFor(kind));
       b.title = labelFor(kind);
       // On-post controls are monochrome silhouettes; no effect mark.
-      b.appendChild(X.buildIcon(kind, effect, false));
+      b.appendChild(X.buildIcon(kind, effect, true));
       b.addEventListener('click', () => run(kind));
       host.appendChild(b);
     });

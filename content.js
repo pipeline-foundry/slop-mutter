@@ -128,7 +128,7 @@
   // wait for X to recycle a post.
   function repaintIcons() {
     for (var el of document.querySelectorAll(".xqm-btn[data-xqm-kind]")) {
-      el.replaceChildren(buildIcon(el.dataset.xqmKind, ACTIVE_EFFECT, false));
+      el.replaceChildren(buildIcon(el.dataset.xqmKind, ACTIVE_EFFECT, true));
     }
   }
 
@@ -1129,7 +1129,7 @@
           : "Mute conversation";
     button.setAttribute("aria-label", label);
     button.title = label;
-    button.appendChild(buildIcon(kind, ACTIVE_EFFECT, false));
+    button.appendChild(buildIcon(kind, ACTIVE_EFFECT, true));
     button.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();

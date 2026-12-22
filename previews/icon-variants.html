@@ -72,7 +72,7 @@
   <code>content.js</code> via <code>window.__xqm</code>. The product ships four effects:
   <code>off</code>, <code>fade</code> (default), <code>fold</code>, <code>slide</code>.
   Popup and icon grids call <code>buildIcon(kind, effect, true)</code> to show the tinted
-  effect mark; on-post controls call <code>buildIcon(kind, effect, false)</code> and stay
+  effect mark; on-post controls call <code>buildIcon(kind, effect, true)</code> and stay
   monochrome silhouettes. Click a card to make it the active effect.
 </p>
 
@@ -109,7 +109,7 @@
   colours, the curated exit keyframes and the conversation soft theme-coloured wash stamp badge /
   top underline all come from the shipped files. Only the surrounding post chrome is
   stand-in markup.<br><br>
-  The live cluster in the post uses <code>buildIcon(kind, effect, false)</code> — no marks on
+  The live cluster in the post uses <code>buildIcon(kind, effect, true)</code> — no marks on
   on-post controls. Popup and grid cards above use <code>true</code> so the effect identity
   is visible where the user chooses it.
 </div>
