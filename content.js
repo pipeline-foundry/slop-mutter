@@ -684,12 +684,14 @@
     // transform with a label swap. All layers are reduced-motion safe.
     if (fx === "fade") {
       // Classified file: ink bars sweep over the content line by line.
-      var rTop = [38, 52, 66], rWid = [72, 84, 54];
-      for (var ri = 0; ri < 3; ri++) {
+      var rpr = ghost.__xqmRect || { width: 360, height: 180 };
+      var rCount = Math.max(3, Math.min(8, Math.round(rpr.height / 72)));
+      var rWids = [72, 84, 54, 78, 62, 88, 48, 70];
+      for (var ri = 0; ri < rCount; ri++) {
         var rbar = layer("xqm-redact-bar");
         rbar.style.setProperty("--i", ri);
-        rbar.style.top = rTop[ri] + "%";
-        rbar.style.width = rWid[ri] + "%";
+        rbar.style.top = (30 + (ri * 58) / Math.max(1, rCount - 1)) + "%";
+        rbar.style.width = rWids[ri % rWids.length] + "%";
       }
     } else if (fx === "fold") {
       // Crease score burns in, the corner turns, the page folds away.
@@ -718,9 +720,11 @@
       // shrivels and curls out.
       layer("xqm-toasty-glow");
       for (var ei = 0; ei < 12; ei++) {
+        var epr = ghost.__xqmRect || { width: 360, height: 180 };
         var ember = layer("xqm-ember-bit");
         ember.style.left = (8 + Math.random() * 84) + "%";
         ember.style.setProperty("--dx", Math.round((Math.random() - 0.5) * 50) + "px");
+        ember.style.setProperty("--rise", -Math.round(Math.max(90, Math.min(epr.height * 0.55, 360))) + "px");
         ember.style.setProperty("--delay", Math.round(Math.random() * 120) + "ms");
         ember.style.setProperty("--d", (380 + Math.round(Math.random() * 200)) + "ms");
       }
@@ -795,25 +799,29 @@
         cut.style.left = (7 + shi * 12) + "%";
         cut.style.setProperty("--i", shi);
       }
+      var spr = ghost.__xqmRect || { width: 360, height: 180 };
       for (var spi = 0; spi < 6; spi++) {
         var strip = layer("xqm-paper-strip");
         strip.style.left = (8 + spi * 14) + "%";
         strip.style.setProperty("--i", spi);
+        strip.style.setProperty("--drop", Math.round(Math.max(28, Math.min(spr.height * 0.3, 140))) + "px");
       }
     } else if (fx === "confetti") {
       // Celebration: squash, pop, mixed-shape confetti rain, dashed
       // birthday-card verdict.
       layer("xqm-party-burst");
       var colors = ["#f0abfc", "#f472b6", "#fcd34d", "#67e8f9", "#4ade80", "#fb923c"];
-      for (var ci = 0; ci < 34; ci++) {
+      var cpr = ghost.__xqmRect || { width: 360, height: 180 };
+      var cCount = Math.max(24, Math.min(52, Math.round((cpr.width * cpr.height) / 2600)));
+      for (var ci = 0; ci < cCount; ci++) {
         var bit = layer("xqm-confetti-bit");
-        bit.style.left = (6 + Math.random() * 88) + "%";
+        bit.style.left = (4 + Math.random() * 92) + "%";
         bit.style.background = colors[ci % colors.length];
-        bit.style.setProperty("--x", Math.round((Math.random() - 0.5) * 120) + "px");
-        bit.style.setProperty("--y", Math.round(110 + Math.random() * 110) + "px");
+        bit.style.setProperty("--x", Math.round((Math.random() - 0.5) * Math.max(90, cpr.width * 0.35)) + "px");
+        bit.style.setProperty("--y", Math.round(Math.max(110, cpr.height * (0.35 + Math.random() * 0.5))) + "px");
         bit.style.setProperty("--r", Math.round((Math.random() - 0.5) * 720) + "deg");
-        bit.style.setProperty("--delay", Math.round(Math.random() * 90) + "ms");
-        bit.style.setProperty("--d", Math.round(360 + Math.random() * 120) + "ms");
+        bit.style.setProperty("--delay", Math.round(Math.random() * 110) + "ms");
+        bit.style.setProperty("--d", Math.round(360 + Math.random() * 180 + Math.min(180, cpr.height * 0.12)) + "ms");
       }
     } else if (fx === "popups") {
       // Old-web death: error windows cascade in, a fake cursor tours the OK
@@ -910,6 +918,17 @@
     // refresh race and guarantees the clone is visible at the exact old rect.
     var dur = durationMs || (ACTIVE_EFFECT === "fold" ? 260 : ACTIVE_EFFECT === "slide" ? 220 : 240);
     var rect = ghost.__xqmRect;
+    // Adaptive scale: the real post rect drives label sizes, burst geometry
+    // and layer density so wide/tall posts feel filled, not letterboxed.
+    var pw = rect && rect.width ? rect.width : 360;
+    var ph = rect && rect.height ? rect.height : 180;
+    var pScale = Math.max(0.82, Math.min(2.1, pw / 360));
+    var hScale = Math.max(0.85, Math.min(2.8, ph / 200));
+    ghost.style.setProperty("--xqm-post-w", Math.round(pw) + "px");
+    ghost.style.setProperty("--xqm-post-h", Math.round(ph) + "px");
+    ghost.style.setProperty("--xqm-post-scale", pScale.toFixed(3));
+    ghost.style.setProperty("--xqm-post-hscale", hScale.toFixed(3));
+    ghost.style.setProperty("--xqm-burst-size", Math.round(Math.min(Math.max(pw * 0.72, 150), Math.max(ph * 0.9, 150), 460)) + "px");
     var pin = function (prop, value) { ghost.style.setProperty(prop, String(value), "important"); };
     pin("position", "fixed");
     pin("visibility", "visible");

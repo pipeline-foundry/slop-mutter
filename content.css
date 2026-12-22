@@ -316,7 +316,7 @@ html.xqm-automating [data-testid="Dropdown"] {
   border-radius: 2px;
   color: var(--xqm-effect-ink, #e9543d);
   background: color-mix(in srgb, currentColor 12%, transparent);
-  font: 900 14px/1.1 Impact, "Haettenschweiler", "Arial Narrow Bold", system-ui, sans-serif;
+  font: 900 calc(14px * var(--xqm-post-scale, 1))/1.1 Impact, "Haettenschweiler", "Arial Narrow Bold", system-ui, sans-serif;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   transform: rotate(-3deg);
@@ -374,8 +374,8 @@ html.xqm-automating [data-testid="Dropdown"] {
    redaction, misregistered stamp. Reads as an editorial verdict, not a fade. */
 .xqm-cropmark {
   position: absolute;
-  width: 16px;
-  height: 16px;
+  width: calc(16px * var(--xqm-post-scale, 1));
+  height: calc(16px * var(--xqm-post-scale, 1));
   z-index: 7;
   pointer-events: none;
   border-color: var(--xqm-effect-ink, #e9543d);
@@ -422,7 +422,7 @@ html.xqm-automating [data-testid="Dropdown"] {
 
 .xqm-verdict-sub {
   position: absolute;
-  top: 34px;
+  top: calc(34px * var(--xqm-post-scale, 1));
   left: 12px;
   z-index: 4;
   pointer-events: none;
@@ -747,7 +747,7 @@ html.xqm-automating [data-testid="Dropdown"] {
   display: inline-block;
   font-family: Impact, "Haettenschweiler", "Arial Narrow Bold", system-ui, sans-serif;
   font-weight: 900;
-  font-size: clamp(34px, 13vw, 76px);
+  font-size: clamp(28px, calc(var(--xqm-post-w, 360px) * 0.17), 96px);
   line-height: 1;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -780,7 +780,7 @@ html.xqm-automating [data-testid="Dropdown"] {
 .xqm-fx-label-souls span {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
-  font-size: clamp(36px, 14vw, 84px);
+  font-size: clamp(32px, calc(var(--xqm-post-w, 360px) * 0.19), 104px);
   letter-spacing: 0.05em;
   color: #991b1b;
   text-shadow: 0 0 22px rgb(185 28 28 / 0.55), 0 2px 2px #000;
@@ -887,7 +887,7 @@ html.xqm-automating [data-testid="Dropdown"] {
 .xqm-fx-label-terminal span {
   font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
   font-weight: 700;
-  font-size: clamp(18px, 6vw, 30px);
+  font-size: clamp(15px, calc(var(--xqm-post-w, 360px) * 0.07), 34px);
   letter-spacing: 0.14em;
   color: #166534;
   text-shadow: 0 0 10px rgb(74 222 128 / 0.35);
@@ -955,7 +955,7 @@ html.xqm-automating [data-testid="Dropdown"] {
    in sequence by the fake cursor, then the blue screen flashes.
    -------------------------------------------------------------------------- */
 .xqm-errstack { position: absolute; inset: 0; z-index: 9; pointer-events: none; display: grid; place-items: start center; padding-top: 10px; }
-.xqm-errwin { grid-area: 1 / 1; width: min(74%, 290px); background: #d4d0c8; color: #101010; border: 1px solid #808080; box-shadow: 2px 2px 0 rgb(0 0 0 / 0.5); font: 11px/1.25 Tahoma, "Segoe UI", sans-serif; transform: translate(calc(var(--i) * 10px), calc(var(--i) * 11px)); animation: xqm-errwin-in 110ms steps(2, end) calc(var(--i) * 55ms) both; }
+.xqm-errwin { grid-area: 1 / 1; width: min(78%, calc(290px * var(--xqm-post-scale, 1))); background: #d4d0c8; color: #101010; border: 1px solid #808080; box-shadow: 2px 2px 0 rgb(0 0 0 / 0.5); font: 11px/1.25 Tahoma, "Segoe UI", sans-serif; transform: translate(calc(var(--i) * 10px), calc(var(--i) * 11px)); animation: xqm-errwin-in 110ms steps(2, end) calc(var(--i) * 55ms) both; }
 .xqm-errwin-bar { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 2px 6px; background: linear-gradient(90deg, #0a246a, #3a6ea5); color: #fff; font-weight: 700; font-size: 10px; }
 .xqm-errwin-close { width: 14px; height: 12px; display: grid; place-items: center; background: #d4d0c8; color: #000; border: 1px solid #808080; font-size: 9px; }
 .xqm-errwin p { margin: 10px 8px 8px; }
@@ -1031,7 +1031,7 @@ html.xqm-automating [data-testid="Dropdown"] {
 @keyframes xqm-life-drain { 0% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
 
 .xqm-ember-bit { position: absolute; bottom: 4px; width: 3px; height: 6px; border-radius: 2px; z-index: 6; pointer-events: none; background: #fb923c; box-shadow: 0 0 8px #fb923c; opacity: 0; animation: xqm-ember-rise var(--d, 480ms) cubic-bezier(0.2, 0.6, 0.3, 1) var(--delay, 0ms) both; }
-@keyframes xqm-ember-rise { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--dx, 12px), -110px) rotate(28deg); opacity: 0; } }
+@keyframes xqm-ember-rise { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--dx, 12px), var(--rise, -110px)) rotate(28deg); opacity: 0; } }
 .xqm-smoke-wisp { position: absolute; bottom: 18%; width: 12px; height: 28px; z-index: 5; pointer-events: none; border-radius: 50%; background: color-mix(in srgb, var(--xqm-effect-ink, #fb923c) 30%, transparent); filter: blur(4px); opacity: 0; animation: xqm-smoke-rise 520ms cubic-bezier(0.2, 0.5, 0.4, 1) calc(140ms + var(--i) * 70ms) both; }
 @keyframes xqm-smoke-rise { 0% { opacity: 0; transform: translateY(0) scaleX(1); } 20% { opacity: 0.55; } 100% { opacity: 0; transform: translateY(-70px) scaleX(2.1); } }
 
