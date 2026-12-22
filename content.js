@@ -735,6 +735,9 @@
     let exitStarted = false;
     let hiddenVisibility = null;
     try {
+      // Hide the native menu/dialog chrome while we drive it programmatically,
+      // so the action feels like the button itself instead of a menu flash.
+      document.documentElement.classList.add("xqm-automating");
       // The native trigger shows its focus/open ring when the menu is driven
       // programmatically; keep it visually quiet while our button owns the action.
       caret.classList.add("xqm-caret-quiet");
@@ -823,6 +826,7 @@
       if (article && article.isConnected && hiddenVisibility !== null) {
         article.style.visibility = hiddenVisibility;
       }
+      document.documentElement.classList.remove("xqm-automating");
       releaseCaretFocus(caret);
       if (caret && caret.isConnected) caret.classList.remove("xqm-caret-quiet");
       button.disabled = false;

@@ -78,6 +78,17 @@
   background-color: transparent !important;
 }
 
+/* Programmatic menu actions run natively but should not flash X's menu or
+   confirmation dialog in front of the user. */
+html.xqm-automating [role="menu"],
+html.xqm-automating [role="alertdialog"],
+html.xqm-automating [role="dialog"],
+html.xqm-automating [aria-modal="true"] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: none !important;
+}
+
 .xqm-toast {
   position: fixed;
   left: 50%;
