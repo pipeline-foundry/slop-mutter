@@ -644,7 +644,17 @@
 
     // Add the exit classes so the CSS keyframes start on the same clock.
     ghost.classList.add("xqm-fx", cls, "xqm-f-" + (EFFECT_FAMILY[ACTIVE_EFFECT] || "none"));
-    if (durationMs) ghost.style.animationDuration = durationMs + "ms";
+    // Belt-and-braces inline animation: survives any staging/CSS refresh race
+    // and guarantees the clone is visible at the exact old rect.
+    var dur = durationMs || (ACTIVE_EFFECT === "fold" ? 260 : ACTIVE_EFFECT === "slide" ? 220 : 240);
+    ghost.style.position = "fixed";
+    ghost.style.visibility = "visible";
+    ghost.style.display = "block";
+    ghost.style.zIndex = "2147483000";
+    ghost.style.animationName = cls;
+    ghost.style.animationDuration = dur + "ms";
+    ghost.style.animationTimingFunction = "cubic-bezier(0.3, 0.7, 0.2, 1)";
+    ghost.style.animationFillMode = "both";
     if (verdict) {
       var stamp = document.createElement("div");
       stamp.className = "xqm-verdict xqm-f-heat";
@@ -652,6 +662,7 @@
       stamp.textContent = verdict;
       ghost.appendChild(stamp);
     }
+    if (DEBUG) console.log("[slop-mutter debug] exit", { effect: ACTIVE_EFFECT, dur: dur, verdict: verdict, rect: ghost.__xqmRect });
 
     var timer = 0;
     var onEnd = function (event) {
@@ -662,7 +673,7 @@
     };
 
     ghost.addEventListener("animationend", onEnd);
-    var fallbackMs = durationMs ? durationMs + 250 : 500;
+    var fallbackMs = dur + 250;
     timer = window.setTimeout(function () {
       ghost.removeEventListener("animationend", onEnd);
       removeGhost(ghost);
