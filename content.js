@@ -624,7 +624,7 @@
       article.classList.remove("xqm-muted-marker");
       clearArticleFx(article);
       FX_ACTIVE.delete(article);
-    }, 460);
+    }, 430);
   }
 
   function playExitFx(ghost, durationMs, verdict) {
@@ -656,7 +656,7 @@
     }
     ghost.style.animationName = cls;
     ghost.style.animationDuration = dur + "ms";
-    ghost.style.animationTimingFunction = "cubic-bezier(0.3, 0.7, 0.2, 1)";
+    ghost.style.animationTimingFunction = "cubic-bezier(0.05, 0.7, 0.1, 1)";
     ghost.style.animationFillMode = "both";
     if (verdict) {
       var stamp = document.createElement("div");

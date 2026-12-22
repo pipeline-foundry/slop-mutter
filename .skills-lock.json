@@ -3,53 +3,53 @@
   "registry": "SkillHall",
   "index": {
     "url": "api/v1/index.json",
-    "sha256": "49c2eafb15fb25a06ffbd49fbfb9db041568248f4234da1f67351916d8a9fa75",
-    "skills": 145
+    "sha256": "98d035fd108b384cab84835c17b73ee394d9e2538de01e56666af0069d68a35d",
+    "skills": 146
   },
   "skills": {
+    "research/deep-research-protocol": {
+      "version": "1.0.0",
+      "skill_md_sha256": "10ef94cffb506a2c281b7f8e124ec80feef2371e9e08cd26fa55b890eabfde7c",
+      "archive_sha256": "72208ee3bbaa1240b0de0b57f23626524c3eeb1cf0493d8497f27322e6f1765e",
+      "archive_url": "archives/research/deep-research-protocol.zip",
+      "matched_needs": [
+        "decision-grade cultural research"
+      ]
+    },
+    "arts/project-art-director": {
+      "version": "1.0.0",
+      "skill_md_sha256": "6702a5d3d20de244c560429a2f404f32a0b999478b733488df9ed9f1c06ca4f9",
+      "archive_sha256": "aee3eb0e80cf59a63e097e36af0a069500343e9eb67f886a51038006bc617f40",
+      "archive_url": "archives/arts/project-art-director.zip",
+      "matched_needs": [
+        "art direction"
+      ]
+    },
+    "design/brand-identity-architect": {
+      "version": "1.0.0",
+      "skill_md_sha256": "fabd4b805171e01fd66f9e42137586a877ee63ee96e30bbb0a23362d14398c16",
+      "archive_sha256": "5b49790ed82758fe9a26d6ff86a78e209cc7472af7be701e678d6092c2e2e537",
+      "archive_url": "archives/design/brand-identity-architect.zip",
+      "matched_needs": [
+        "brand identity voice"
+      ]
+    },
+    "writing/developer-copy-editor": {
+      "version": "1.0.0",
+      "skill_md_sha256": "8ac314359fc9f52d47cd5f28a816c6d1ed89d515d0767113467eb391df0dbc80",
+      "archive_sha256": "c866a07bc43d38d6ee5563a71440d5edfd7e717f4c2f22f02c669add574ce3fc",
+      "archive_url": "archives/writing/developer-copy-editor.zip",
+      "matched_needs": [
+        "anti-slop developer copy"
+      ]
+    },
     "design/visual-signature-designer": {
       "version": "1.0.0",
       "skill_md_sha256": "393094a96be7d904456948d78b3e259a45f003b888f2ba0dfc9e8f4986e7971b",
-      "archive_sha256": "9754c1142f1c4c368580069327efec77dd569f5244c471a4b028bb5ed774ba7e",
+      "archive_sha256": "fa60e24e4f5b6c44db53fd453ed922edae84e664648e6f0a5ab3d8bff53f1f31",
       "archive_url": "archives/design/visual-signature-designer.zip",
       "matched_needs": [
         "purposeful micro-interactions"
-      ]
-    },
-    "design/ui-craft-details": {
-      "version": "1.1.0",
-      "skill_md_sha256": "c77c2b6473a6abe7b7b24558bfaaec40ec9452c6df733ded86e9ef9eafe8d912",
-      "archive_sha256": "1b062964d98198691c7351b2345d504da42981c1186b748eb6c41dbffdb6871a",
-      "archive_url": "archives/design/ui-craft-details.zip",
-      "matched_needs": [
-        "motion design craft"
-      ]
-    },
-    "design/ux-accessibility-auditor": {
-      "version": "1.0.0",
-      "skill_md_sha256": "9e8f5e7a058ba81252db357945d79edca649902bbfa43dfbd7c198fc72b19028",
-      "archive_sha256": "3b290e60a3c5d971bf328b1268eb01e89a812aa31edc203f0252f9b00efc6eaa",
-      "archive_url": "archives/design/ux-accessibility-auditor.zip",
-      "matched_needs": [
-        "ui ux audit"
-      ]
-    },
-    "design/ui-architecture-designer": {
-      "version": "1.0.0",
-      "skill_md_sha256": "eb1747d3866d1b901555c28d7aa0f7866db3f558b319c1d531e615895863326a",
-      "archive_sha256": "21fe8fe88014526b8321044f1ee4f7f642eef12ea715096fb508c7a0c7fa886f",
-      "archive_url": "archives/design/ui-architecture-designer.zip",
-      "matched_needs": [
-        "ui layout architecture"
-      ]
-    },
-    "ops/worker-task-delegator": {
-      "version": "1.0.0",
-      "skill_md_sha256": "edbf55b0e9439c5830d7d6b19803ec470d0eecc2c6cfc86df33ae51e076e3c9e",
-      "archive_sha256": "d6819a67f0bc4f8179b5709d5c2a6bba41c52242e43cb97ae6957842795ea614",
-      "archive_url": "archives/ops/worker-task-delegator.zip",
-      "matched_needs": [
-        "worker task delegation"
       ]
     }
   },
@@ -57,18 +57,20 @@
     "max_skills": 5,
     "max_tokens": 10000,
     "selected_skills": 5,
-    "estimated_tokens": 8852
+    "estimated_tokens": 8730
   },
   "rotated": {
     "from": [
-      "writing/docs-code-drift-auditor",
-      "code/browser-extension-auditor",
-      "ops/token-quota-saver"
-    ],
-    "to": [
+      "design/ui-craft-details",
       "design/ux-accessibility-auditor",
       "design/ui-architecture-designer",
-      "design/visual-signature-designer"
+      "ops/worker-task-delegator"
+    ],
+    "to": [
+      "research/deep-research-protocol",
+      "arts/project-art-director",
+      "design/brand-identity-architect",
+      "writing/developer-copy-editor"
     ]
   }
 }
