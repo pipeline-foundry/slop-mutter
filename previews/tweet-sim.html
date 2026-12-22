@@ -199,7 +199,7 @@
     if (kind === 'conversation') {
       // The post survives a conversation mute, so the flourish plays on it.
       X.playFx(post);
-      note.textContent = 'conversation mute — post stays; HUSHED stamp badge + top underline';
+      note.textContent = 'conversation mute — post stays; smooth theme-coloured frame blink';
       window.setTimeout(() => { state.textContent = 'static preview'; }, 800);
       return;
     }

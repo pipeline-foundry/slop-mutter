@@ -68,13 +68,6 @@
     cyber: ["LOCKED ON", "terminal"],
     shred: ["SHREDDED", "terminal"],
   };
-  var CONVERSATION_LABELS = {
-    fatality: "SILENCED", toasty: "TOASTED", bonk: "BONKED",
-    stamp: "MUTED", ratio: "RATIO'D", bruh: "BRUH",
-    blackhole: "WASTED", yeet: "YEETED", glitch: "SIGNAL MUTED",
-    cyber: "LOCKED ON", shred: "SHREDDED", popups: "MUTED (OK)",
-    confetti: "HUSHED",
-  };
   var ERROR_WINDOWS = [
     ["x.com", "Something went wrong. Try muting it again."],
     ["Slop Mutter", "The post could not be saved. It has been muted anyway."],
@@ -531,37 +524,13 @@
   // Conversation mute means one thing: this thread will not notify you again.
   // So it gets a quiet frame ring on the post itself and a compact bell/slash
   // badge with its sound waves dying - no canvas, no particles, no engine.
-  function fxSilence(el) {
+  function fxBlink(el) {
     if (!el || !el.isConnected || reducedMotion()) return;
-    var NS = "http://www.w3.org/2000/svg";
-    var wrap = document.createElement("div");
-    wrap.className = "xqm-silence";
-    wrap.setAttribute("aria-hidden", "true");
-
-    var svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("fill", "none");
-    svg.setAttribute("stroke", "currentColor");
-    svg.setAttribute("stroke-width", "1.8");
-    svg.setAttribute("stroke-linecap", "round");
-    svg.setAttribute("stroke-linejoin", "round");
-    function part(name, attrs) {
-      var node = document.createElementNS(NS, name);
-      for (var key in attrs) {
-        if (Object.prototype.hasOwnProperty.call(attrs, key)) node.setAttribute(key, attrs[key]);
-      }
-      svg.appendChild(node);
-      return node;
-    }
-    part("path", { d: "M12 3.2a4.8 4.8 0 0 0-4.8 4.8v3.3L5.6 15h12.8l-1.6-3.7V8A4.8 4.8 0 0 0 12 3.2z", "class": "xqm-silence-bell" });
-    part("path", { d: "M10.3 17.6a1.7 1.7 0 0 0 3.4 0", "class": "xqm-silence-bell" });
-    part("line", { x1: "4", y1: "4", x2: "20", y2: "20", "class": "xqm-silence-slash" });
-    var label = document.createElement("span");
-    label.textContent = CONVERSATION_LABELS[ACTIVE_EFFECT] || "HUSHED";
-    wrap.appendChild(svg);
-    wrap.appendChild(label);
-    el.appendChild(wrap);
-    window.setTimeout(function () { if (wrap.isConnected) wrap.remove(); }, 520);
+    var veil = document.createElement("div");
+    veil.className = "xqm-conv-blink";
+    veil.setAttribute("aria-hidden", "true");
+    el.appendChild(veil);
+    window.setTimeout(function () { if (veil.isConnected) veil.remove(); }, 300);
   }
 
   // <icons:fx>
@@ -635,22 +604,17 @@
     if (!EFFECT_FX[ACTIVE_EFFECT]) return; // "off" means: no flourish at all
     if (FX_ACTIVE.has(article)) return;
 
-    // Conversation mute, and the post SURVIVES it. So this is deliberately not
-    // the full exit animation: just the quiet frame-ring flourish, the effect's
-    // family class and a brief marker.
+    // Conversation mute leaves the post in place: one smooth theme-coloured
+    // blink on the post frame, no badge/underline clutter.
     FX_ACTIVE.add(article);
-    // The semantic layer: the thread is going quiet, so show quiet.
-    fxSilence(article);
-
     clearArticleFx(article);
     article.classList.add("xqm-f-" + (EFFECT_FAMILY[ACTIVE_EFFECT] || "none"));
-    article.classList.add("xqm-muted-marker");
+    fxBlink(article);
 
     window.setTimeout(function () {
-      article.classList.remove("xqm-muted-marker");
       clearArticleFx(article);
       FX_ACTIVE.delete(article);
-    }, 700);
+    }, 320);
   }
 
   function appendCulturalFx(ghost, dur) {

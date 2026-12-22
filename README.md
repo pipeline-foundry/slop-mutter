@@ -119,7 +119,7 @@ the version in both manifests in sync when releasing.
   Serve with `python -m http.server 8137` from the repo root and open
   `http://127.0.0.1:8137/previews/`.
 - `FX.md` - current operational FX record: cultural effect set, exit clone
-  lifecycle/timing, verdict stamps, conversation HUSHED badge, theme/family
+  lifecycle/timing, verdict stamps, conversation theme-coloured frame blink, theme/family
   tokens, reduced-motion, proven/not-proven, limits and previews list.
 - `docs/art-direction.md` - cultural art direction: The Feed Tribunal, verdict
   stamps, palette/type/motion rules, anti-patterns and implementation map.
