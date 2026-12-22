@@ -119,7 +119,7 @@
 <script>
 (() => {
   var X = window.__xqm;
-  var CURATED = ['off', 'fade', 'fold', 'slide'];
+  var CURATED = window.__xqmIcons.CURATED_EFFECTS.slice();
   var active = CURATED.indexOf(X.active()) >= 0 ? X.active() : 'fade';
 
   function cluster(effect, marks) {

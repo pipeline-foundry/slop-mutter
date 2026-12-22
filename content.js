@@ -54,7 +54,33 @@
   var EFFECT_MARKS = window.__xqmIcons.EFFECT_MARKS;
   var EFFECT_FAMILY = window.__xqmIcons.EFFECT_FAMILY;
   var EFFECT_FX = window.__xqmIcons.EFFECT_FX;
-  var CALM_EFFECTS = { fade: 1, fold: 1, slide: 1 };
+  var EDITORIAL_EFFECTS = { fade: 1, fold: 1, slide: 1 };
+  var FX_LABELS = {
+    fatality: ["FATALITY", "souls"],
+    toasty: ["TOASTY!", "toasty", "crispy slop"],
+    bonk: ["BONK", "slam"],
+    stamp: ["MUTED", "stamp"],
+    ratio: ["RATIO'D", "slam"],
+    bruh: ["BRUH", "slam"],
+    blackhole: ["WASTED", "wasted"],
+    yeet: ["YEET", "slam"],
+    glitch: ["SIGNAL LOST", "terminal"],
+    cyber: ["LOCKED ON", "terminal"],
+    shred: ["SHREDDED", "terminal"],
+  };
+  var CONVERSATION_LABELS = {
+    fatality: "SILENCED", toasty: "TOASTED", bonk: "BONKED",
+    stamp: "MUTED", ratio: "RATIO'D", bruh: "BRUH",
+    blackhole: "WASTED", yeet: "YEETED", glitch: "SIGNAL MUTED",
+    cyber: "LOCKED ON", shred: "SHREDDED", popups: "MUTED (OK)",
+    confetti: "HUSHED",
+  };
+  var ERROR_WINDOWS = [
+    ["x.com", "Something went wrong. Try muting it again."],
+    ["Slop Mutter", "The post could not be saved. It has been muted anyway."],
+    ["System", "Too many opinions in one timeline."],
+    ["x.com", "Are you still there?"],
+  ];
   var buildIcon = window.__xqmIcons.buildIcon;
 
     const DEBUG = /xqmdebug/.test(window.location.search + window.location.hash);
@@ -531,7 +557,7 @@
     part("path", { d: "M10.3 17.6a1.7 1.7 0 0 0 3.4 0", "class": "xqm-silence-bell" });
     part("line", { x1: "4", y1: "4", x2: "20", y2: "20", "class": "xqm-silence-slash" });
     var label = document.createElement("span");
-    label.textContent = "HUSHED";
+    label.textContent = CONVERSATION_LABELS[ACTIVE_EFFECT] || "HUSHED";
     wrap.appendChild(svg);
     wrap.appendChild(label);
     el.appendChild(wrap);
@@ -627,6 +653,67 @@
     }, 430);
   }
 
+  function appendCulturalFx(ghost) {
+    var spec = FX_LABELS[ACTIVE_EFFECT];
+    if (spec) {
+      var box = document.createElement("div");
+      box.className = "xqm-fx-label xqm-fx-label-" + (spec[1] || "slam");
+      box.setAttribute("aria-hidden", "true");
+      var span = document.createElement("span");
+      span.textContent = spec[0];
+      box.appendChild(span);
+      if (spec[2]) {
+        var small = document.createElement("small");
+        small.textContent = spec[2];
+        box.appendChild(small);
+      }
+      ghost.appendChild(box);
+    }
+    if (ACTIVE_EFFECT === "popups") {
+      var stack = document.createElement("div");
+      stack.className = "xqm-errstack";
+      stack.setAttribute("aria-hidden", "true");
+      ERROR_WINDOWS.forEach(function (pair, i) {
+        var win = document.createElement("div");
+        win.className = "xqm-errwin";
+        win.style.setProperty("--i", i);
+        var bar = document.createElement("div");
+        bar.className = "xqm-errwin-bar";
+        var title = document.createElement("span");
+        title.textContent = pair[0];
+        var close = document.createElement("span");
+        close.className = "xqm-errwin-close";
+        close.textContent = "\u00D7";
+        bar.append(title, close);
+        var body = document.createElement("p");
+        body.textContent = pair[1];
+        var ok = document.createElement("button");
+        ok.type = "button";
+        ok.tabIndex = -1;
+        ok.textContent = "OK";
+        win.append(bar, body, ok);
+        stack.appendChild(win);
+      });
+      ghost.appendChild(stack);
+    }
+    if (ACTIVE_EFFECT === "confetti") {
+      var colors = ["#f0abfc", "#f472b6", "#fcd34d", "#67e8f9", "#4ade80", "#fb923c"];
+      for (var i = 0; i < 18; i++) {
+        var bit = document.createElement("i");
+        bit.className = "xqm-confetti-bit";
+        bit.setAttribute("aria-hidden", "true");
+        bit.style.left = (6 + Math.random() * 88) + "%";
+        bit.style.background = colors[i % colors.length];
+        bit.style.setProperty("--x", Math.round((Math.random() - 0.5) * 120) + "px");
+        bit.style.setProperty("--y", Math.round(110 + Math.random() * 110) + "px");
+        bit.style.setProperty("--r", Math.round((Math.random() - 0.5) * 720) + "deg");
+        bit.style.setProperty("--delay", Math.round(Math.random() * 90) + "ms");
+        bit.style.setProperty("--d", Math.round(360 + Math.random() * 120) + "ms");
+        ghost.appendChild(bit);
+      }
+    }
+  }
+
   function playExitFx(ghost, durationMs, verdict) {
     if (!ghost) return;
     var cls = EFFECT_FX[ACTIVE_EFFECT];
@@ -665,6 +752,7 @@
       stamp.textContent = verdict;
       ghost.appendChild(stamp);
     }
+    appendCulturalFx(ghost);
     window.__xqm.lastExit = {
       effect: ACTIVE_EFFECT,
       dur: dur,
@@ -700,7 +788,7 @@
     // Color family is set on the post for the duration of the flourish so the
     // confirmation underline matches the effect, then removed with everything
     // else. A post must never keep state it did not have before the click.
-    for (var fam in { social: 1, cyber: 1, system: 1, none: 1 }) {
+    for (var fam in { heat: 1, acid: 1, chaos: 1, force: 1, social: 1, cyber: 1, system: 1, none: 1 }) {
       el.classList.remove("xqm-f-" + fam);
     }
   }
@@ -769,7 +857,7 @@
       }
 
       const removesPost = kind === "profile" || kind === "notinterested";
-      const liveExit = !!CALM_EFFECTS[ACTIVE_EFFECT];
+      const liveExit = !!EFFECT_FX[ACTIVE_EFFECT];
       // Snapshot BEFORE the click: Not interested removes the post
       // synchronously during the click dispatch, so a later snapshot is gone.
       if (removesPost) ghost = snapshotForExit(article);
@@ -788,8 +876,10 @@
         exitStarted = true;
         playExitFx(
           ghost,
-          kind === "notinterested" ? 200 : 480,
-          kind === "notinterested" ? "NOT INTERESTED" : "MUTED"
+          kind === "notinterested" ? 260 : 480,
+          EDITORIAL_EFFECTS[ACTIVE_EFFECT]
+            ? (kind === "notinterested" ? "NOT INTERESTED" : "MUTED")
+            : null
         );
       }
       if (kind !== "notinterested") {

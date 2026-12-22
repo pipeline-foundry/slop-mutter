@@ -1,7 +1,6 @@
 # Mute FX — current operational record
 
-Product state: Slop Mutter ships a curated four-effect set: **Off, Fade (default), Fold,
-Slide**. The FX layer is CSS keyframes plus small DOM markers in `content.js` — there is
+Product state: Slop Mutter ships a 17-name cultural set: **Off, Fade, Fold, Slide, Fatality, Toasty, Bonk, Stamp, Ratio, Bruh, Yeet, Black hole, Shred, Confetti, Pop-ups, Glitch, Cyber**. The FX layer is CSS keyframes plus small DOM markers in `content.js` — there is
 no particle engine, canvas choreography, flash, shake, or impact-label system in the
 shipped extension. `fx-engine.js` has been removed from the repository; earlier
 experimental effects are retired and archived in git history; they are not selectable,
@@ -191,7 +190,7 @@ Icon marks (popup/icon grids only; `buildIcon(kind, effect, true)`) use
 
 ## 8. Effect selection and storage
 
-`popup.html/css/js` is the curated chooser: **Off, Fade, Fold, Slide**, using the same
+`popup.html/css/js` is the curated chooser: **Off, Fade, Fold, Slide, Fatality, Toasty, Bonk, Stamp, Ratio, Bruh, Yeet, Black hole, Shred, Confetti, Pop-ups, Glitch, Cyber**, using the same
 `icons.js` mark builder (`buildIcon(kind, effect, true)`). The choice is persisted in
 x.com's own `localStorage` under key `xqm:effect:v2`; the content script exposes
 `xqm:get` / `xqm:set` runtime messages for open X tabs. The popup does not use extension

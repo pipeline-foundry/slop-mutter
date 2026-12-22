@@ -16,6 +16,19 @@
     fade: "Fade",
     fold: "Fold",
     slide: "Slide",
+    fatality: "Fatality",
+    toasty: "Toasty",
+    bonk: "Bonk",
+    stamp: "Stamp",
+    ratio: "Ratio",
+    bruh: "Bruh",
+    yeet: "Yeet",
+    blackhole: "Black hole",
+    shred: "Shred",
+    confetti: "Confetti",
+    popups: "Pop-ups",
+    glitch: "Glitch",
+    cyber: "Cyber",
   };
 
   var grid = document.getElementById("grid");

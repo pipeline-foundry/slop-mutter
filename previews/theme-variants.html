@@ -76,7 +76,7 @@
 <script>
 (() => {
   const X = window.__xqm;
-  const CURATED = ['off', 'fade', 'fold', 'slide'];
+  const CURATED = window.__xqmIcons.CURATED_EFFECTS.slice();
   let selected = CURATED.includes(X.active()) ? X.active() : 'fade';
 
   // Popup-style effect marks (buildIcon(..., true)) in each theme's strip.

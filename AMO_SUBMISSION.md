@@ -88,7 +88,7 @@ Source code notes for reviewers:
 - Debug aid: appending #xqmdebug to an x.com URL shows a one-shot toast with
   DOM counts. It is inert in normal use.
 
-Version notes: 0.2.0 - pruned to the curated four-effect set (Off, Fade
+Version notes: 0.2.0 - pruned to the 17-name cultural set (Off, Fade
 default, Fold, Slide), with three actions (Mute profile, Mute conversation,
 Not interested), event-driven action timing, hidden-original exit clones and
 conversation HUSHED-badge feedback; Firefox and Chrome builds share the same

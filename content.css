@@ -410,6 +410,106 @@ html.xqm-automating [data-testid="Dropdown"] {
   100%    { opacity: 0; }
 }
 
+
+/* --------------------------------------------------------------------------
+   Cultural effect exits (recovered arcade / meme / old-web / terminal set).
+   Every keyframe resolves to opacity 0; inline duration = X action window.
+   -------------------------------------------------------------------------- */
+@keyframes xqm-fx-fatality { 0%{opacity:1;transform:scale(1) rotate(0)} 35%{opacity:1;transform:scale(1.06) rotate(-1deg);filter:contrast(1.15)} 100%{opacity:0;transform:scale(.82) rotate(1.5deg);filter:blur(2px)} }
+@keyframes xqm-fx-toasty { 0%{opacity:1;filter:none;transform:scale(1)} 30%{filter:sepia(.5) saturate(1.5) brightness(1.15);transform:scale(.98)} 100%{opacity:0;filter:sepia(.9) brightness(.8);transform:scale(.94)} }
+@keyframes xqm-fx-bonk { 0%{opacity:1;transform:scale(1,1) rotate(0)} 25%{transform:scale(1.1,.72) rotate(-2deg)} 45%{transform:scale(.96,1.04)} 100%{opacity:0;transform:scale(.9,.8) rotate(2deg)} }
+@keyframes xqm-fx-stamp { 0%{opacity:1;transform:scale(1.08)} 22%{transform:scale(.88)} 100%{opacity:0;transform:scale(.72)} }
+@keyframes xqm-fx-shred { 0%{opacity:1;clip-path:inset(0 0 0 0)} 18%{clip-path:inset(0 0 62% 0)} 34%{clip-path:inset(36% 0 28% 0);transform:translateX(-4px)} 52%{clip-path:inset(68% 0 0 0);transform:translateX(4px)} 76%{clip-path:inset(0 0 0 0);transform:translateX(-2px)} 100%{opacity:0;transform:translateX(0)} }
+@keyframes xqm-fx-blackhole { 0%{opacity:1;transform:scale(1) rotate(0)} 55%{opacity:.8;transform:scale(.45) rotate(-12deg)} 100%{opacity:0;transform:scale(0) rotate(-28deg)} }
+@keyframes xqm-fx-yeet { 0%{opacity:1;transform:translate(0,0) rotate(0)} 100%{opacity:0;transform:translate(46px,-90px) rotate(12deg) scale(.92)} }
+@keyframes xqm-fx-confetti { 0%{opacity:1;transform:scale(1)} 35%{transform:scale(1.02)} 100%{opacity:0;transform:scale(.96)} }
+@keyframes xqm-fx-ratio { 0%{opacity:1;transform:translateX(0) rotate(0)} 100%{opacity:0;transform:translateX(-18px) rotate(-2deg)} }
+@keyframes xqm-fx-bruh { 0%{opacity:1;transform:scaleY(1)} 100%{opacity:0;transform:translateY(10px) scaleY(.45)} }
+@keyframes xqm-fx-popups { 0%{opacity:1;transform:scale(1);filter:none} 100%{opacity:0;transform:scale(.97);filter:brightness(.75)} }
+@keyframes xqm-fx-glitch { 0%{opacity:1;transform:none;filter:none} 12%{transform:translate(-3px,0) skewX(-1.2deg);filter:hue-rotate(70deg) saturate(1.6)} 22%{transform:translate(3px,0);filter:none} 48%{transform:translate(-2px,0);filter:invert(.85)} 58%{transform:translate(2px,0);filter:none} 100%{opacity:0;transform:translate(0,0) scale(1.02);filter:none} }
+@keyframes xqm-fx-cyber { 0%{opacity:1;clip-path:inset(0 0 0 0);transform:translateX(0)} 25%{clip-path:inset(0 0 0 30%);transform:translateX(-4px)} 55%{clip-path:inset(0 0 0 8%);transform:translateX(3px)} 100%{opacity:0;clip-path:inset(0 0 0 100%);transform:translateX(0)} }
+.xqm-fx-fatality { animation-name: xqm-fx-fatality; }
+.xqm-fx-toasty { animation-name: xqm-fx-toasty; }
+.xqm-fx-bonk { animation-name: xqm-fx-bonk; }
+.xqm-fx-stamp { animation-name: xqm-fx-stamp; }
+.xqm-fx-shred { animation-name: xqm-fx-shred; }
+.xqm-fx-blackhole { animation-name: xqm-fx-blackhole; }
+.xqm-fx-yeet { animation-name: xqm-fx-yeet; }
+.xqm-fx-confetti { animation-name: xqm-fx-confetti; }
+.xqm-fx-ratio { animation-name: xqm-fx-ratio; }
+.xqm-fx-bruh { animation-name: xqm-fx-bruh; }
+.xqm-fx-popups { animation-name: xqm-fx-popups; }
+.xqm-fx-glitch { animation-name: xqm-fx-glitch; }
+.xqm-fx-cyber { animation-name: xqm-fx-cyber; }
+
+/* Top-anchored cultural labels */
+.xqm-fx-label {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 6;
+  pointer-events: none;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: xqm-fx-label-in 440ms cubic-bezier(0.05, 0.7, 0.1, 1) both;
+}
+.xqm-fx-label span {
+  display: inline-block;
+  font-family: Impact, "Haettenschweiler", "Arial Narrow Bold", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(22px, 8vw, 44px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--xqm-effect-ink, #fff);
+  text-shadow: 0 2px 0 rgb(0 0 0 / 0.45), 0 0 16px rgb(0 0 0 / 0.35);
+}
+.xqm-fx-label small {
+  display: block;
+  margin-top: 2px;
+  font: 600 11px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: 0.12em;
+  color: var(--xqm-effect-ink, #fff);
+}
+.xqm-fx-label-souls span { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(26px, 9vw, 52px); letter-spacing: 0.05em; color: #b91c1c; text-shadow: 0 0 22px rgb(185 28 28 / 0.55), 0 2px 2px #000; }
+.xqm-fx-label-wasted span { font-family: Impact, "Arial Narrow Bold", sans-serif; color: #ef4444; text-shadow: 0 2px 0 #000, 0 4px 0 #450a0a, 0 0 18px rgb(239 68 68 / 0.45); }
+.xqm-fx-label-terminal span { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-weight: 600; font-size: clamp(13px, 4.2vw, 20px); letter-spacing: 0.14em; color: #4ade80; text-shadow: 0 0 10px rgb(74 222 128 / 0.5); }
+.xqm-fx-label-toasty span { color: #fb923c; }
+.xqm-fx-label-stamp span { border: 3px solid var(--xqm-effect-ink, #e9543d); border-radius: 3px; padding: 2px 10px 1px; transform: rotate(-4deg); color: var(--xqm-effect-ink, #e9543d); background: color-mix(in srgb, currentColor 10%, transparent); }
+@keyframes xqm-fx-label-in {
+  0%   { opacity: 0; transform: translateX(-50%) scale(1.6) rotate(-4deg); }
+  18%  { opacity: 1; transform: translateX(-50%) scale(.95) rotate(-3deg); }
+  30%  { transform: translateX(-50%) scale(1) rotate(-3deg); }
+  75%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-50%) scale(1.05) rotate(-3deg); }
+}
+
+/* Old-web error stack */
+.xqm-errstack { position: absolute; inset: 0; z-index: 6; pointer-events: none; display: grid; place-items: start center; padding-top: 10px; }
+.xqm-errwin { grid-area: 1 / 1; width: min(74%, 290px); background: #d4d0c8; color: #101010; border: 1px solid #808080; box-shadow: 2px 2px 0 rgb(0 0 0 / 0.5); font: 11px/1.25 Tahoma, "Segoe UI", sans-serif; transform: translate(calc(var(--i) * 10px), calc(var(--i) * 11px)); animation: xqm-errwin-in 110ms steps(2, end) calc(var(--i) * 55ms) both; }
+.xqm-errwin-bar { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 2px 6px; background: linear-gradient(90deg, #0a246a, #3a6ea5); color: #fff; font-weight: 700; font-size: 10px; }
+.xqm-errwin-close { width: 14px; height: 12px; display: grid; place-items: center; background: #d4d0c8; color: #000; border: 1px solid #808080; font-size: 9px; }
+.xqm-errwin p { margin: 10px 8px 8px; }
+.xqm-errwin button { display: block; margin: 0 8px 8px auto; min-width: 52px; padding: 1px 7px; background: #d4d0c8; color: #000; border: 1px solid #808080; font: inherit; }
+@keyframes xqm-errwin-in { 0% { opacity: 0; transform: translate(calc(var(--i) * 10px + 6px), calc(var(--i) * 11px + 6px)) scale(0.96); } 100% { opacity: 1; } }
+
+/* Confetti bits (DOM only, no canvas) */
+.xqm-confetti-bit {
+  position: absolute;
+  top: -6px;
+  z-index: 6;
+  width: 6px;
+  height: 10px;
+  pointer-events: none;
+  opacity: 0;
+  animation: xqm-confetti-fall var(--d, 440ms) cubic-bezier(0.2, 0, 0.2, 1) var(--delay, 0ms) forwards;
+}
+@keyframes xqm-confetti-fall {
+  0%   { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
+  100% { opacity: 0; transform: translate3d(var(--x, 0px), var(--y, 150px), 0) rotate(var(--r, 360deg)); }
+}
+
 /* --------------------------------------------------------------------------
    Accessibility: reduced motion removes decoration, keeps the toast confirmation.
    Forced colors swaps custom inks for system colours so marks stay visible.
@@ -447,11 +547,17 @@ html.xqm-automating [data-testid="Dropdown"] {
   .xqm-muted-marker::after,
   .xqm-silence,
   .xqm-silence-bell,
-  .xqm-silence-slash {
+  .xqm-silence-slash,
+  .xqm-fx-label,
+  .xqm-errstack,
+  .xqm-confetti-bit {
     animation: none !important;
   }
   .xqm-verdict,
-  .xqm-silence {
+  .xqm-silence,
+  .xqm-fx-label,
+  .xqm-errstack,
+  .xqm-confetti-bit {
     display: none;
   }
 }

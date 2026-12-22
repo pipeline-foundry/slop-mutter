@@ -1,7 +1,7 @@
 # Slop Mutter — Art Direction
 
 Status: consolidated direction for the 0.2.x UI and motion work. The product
-ships a curated four-effect set (Off, Fade default, Fold, Slide); earlier
+ships a 17-name cultural set (Off, Fade default, Fold, Slide); earlier
 experimental effects and demo pages are archived in git history only.
 
 ## Thesis — The Feed Tribunal
@@ -121,7 +121,7 @@ curated effects and adds no canvas debris.
   200ms Not interested `NOT INTERESTED`), conversation HUSHED-badge flourish,
   theme detection, and `xqm:get` / `xqm:set` messages for the `xqm:effect:v2`
   localStorage value.
-- `popup.*` — curated Off/Fade/Fold/Slide chooser using `buildIcon(..., true)`;
+- `popup.*` — curated 17-effect cultural list chooser using `buildIcon(..., true)`;
   dual-cue active state; tactile button states; no extension storage.
 - `FX.md` — operational FX record: curated effects, clone lifecycle/timing,
   verdict stamps, conversation silence, theme/family tokens, reduced-motion,
