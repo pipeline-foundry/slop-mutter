@@ -1625,6 +1625,9 @@ if (ACTIVE_EFFECT === 'burn') {
     let ghost = null;
     let exitStarted = false;
     try {
+      // The native trigger shows its focus/open ring when the menu is driven
+      // programmatically; keep it visually quiet while our button owns the action.
+      caret.classList.add("xqm-caret-quiet");
       clickElement(caret);
 
       const menu = await waitFor(findOpenMenu, 2000);
@@ -1702,6 +1705,7 @@ if (ACTIVE_EFFECT === 'burn') {
       if (ghost && !exitStarted) removeGhost(ghost);
       if (article && article.isConnected) article.classList.remove("xqm-live-exit");
       releaseCaretFocus(caret);
+      if (caret && caret.isConnected) caret.classList.remove("xqm-caret-quiet");
       button.disabled = false;
     }
   }

@@ -86,6 +86,14 @@
   color: var(--xqm-accent);
 }
 
+/* Suppress X's focus/open ring on the native ... trigger while our button
+   drives the menu programmatically. */
+.xqm-caret-quiet {
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
 .xqm-toast {
   position: fixed;
   left: 50%;
