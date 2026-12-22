@@ -56,6 +56,15 @@
       liveWord: /\blive\b/i.test(bodyText),
       snippet: bodyText.slice(0, 60),
       buttons: buttons.length,
+      allButtons: buttons.map((b) => ({
+        node: desc(b),
+        label: b.getAttribute('aria-label'),
+        title: b.getAttribute('title'),
+        popup: b.getAttribute('aria-haspopup'),
+        tid: b.getAttribute('data-testid'),
+        text: (b.innerText || b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 50),
+        chain: chain(b, el),
+      })),
       moreLike: moreLike.map((b) => ({
         node: desc(b),
         label: b.getAttribute('aria-label'),
@@ -84,5 +93,11 @@
 
   window.__xqmInspect = result;
   console.log('[xqm-inspect]', JSON.stringify(result, null, 2));
-  console.log('Copied to window.__xqmInspect — run copy(JSON.stringify(window.__xqmInspect, null, 2))');
+  var blob = new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'xqm-live-inspect.json';
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+  console.log('[xqm-inspect] downloaded xqm-live-inspect.json (also on window.__xqmInspect)');
 })();

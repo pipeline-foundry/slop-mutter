@@ -253,6 +253,15 @@
     const fromHandle = authorAnchor ? handleSpanIn(authorAnchor) : null;
     if (fromHandle) return fromHandle;
 
+    // Live / video cards sometimes render the rebuilt author group without an
+    // <a href>; the handle span and/or AUTHOR_ANCHOR still exist.
+    const looseAnchor = [...article.querySelectorAll(AUTHOR_ANCHOR)].find(
+      (anchor) => anchor.closest(ARTICLE) === article && handleSpanIn(anchor),
+    );
+    if (looseAnchor) return handleSpanIn(looseAnchor);
+    const looseHandle = handleNodeIn(article);
+    if (looseHandle) return looseHandle.textContent.trim().slice(1);
+
     // Fallback: aria-label looks like "Name, @handle, date, text".
     const label = article.getAttribute("aria-label") || "";
     for (const part of label.split(",")) {
