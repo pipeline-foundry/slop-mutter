@@ -75,7 +75,7 @@
   // never changes, so the button still reads as "mute profile" /
   // "mute conversation" at a glance; the mark says *which* effect will play.
   // Marks are DOM-API built (no innerHTML), tag defaults to "path".
-  var ACTIVE_EFFECT = "burn";
+  var ACTIVE_EFFECT = "fade";
 
 ;
 
@@ -102,7 +102,7 @@
   // Effect selection. Persisted in this site's own localStorage under a
   // namespaced key so the choice survives reloads; no network, no sync,
   // nothing leaves the machine. Any read failure falls back to the default.
-  var EFFECT_STORAGE_KEY = "xqm:effect:v1";
+  var EFFECT_STORAGE_KEY = "xqm:effect:v2";
 
   function isKnownEffect(name) {
     return typeof name === "string" && Object.prototype.hasOwnProperty.call(EFFECT_MARKS, name);
@@ -550,6 +550,10 @@
   function playLight(g) {
     var ink = fxInks();
     switch (ACTIVE_EFFECT) {
+      case "fade":
+        // The default conversation path is deliberately silent on the canvas:
+        // the bell/marker carries the meaning, with no particle burst.
+        break;
       case "burn":
       case "toasty":
         emitEmbers(g, 14);
@@ -1222,6 +1226,10 @@
     function runGravity(gg) { engine.slice(gg, { source: source, bands: 24, vertical: true, spread: 40, life: 1.7, spinRate: 0.5 }); }
     function runPopups() { fxErrorStack(source); }
 
+    // Default effect: the row-removal CSS keyframe is the whole animation.
+    // No particles, flash, shake, labels or inline style mutation.
+    if (ACTIVE_EFFECT === "fade") return;
+
     // The demo's chain mutates the element's style and class directly (fades,
     // grayscale, blur). That is part of the feel, so the lines stay - but a
     // live post must not keep them, so the element is snapshotted and restored.
@@ -1555,6 +1563,7 @@ if (ACTIVE_EFFECT === 'burn') {
     if (!ghost) return;
     var cls = EFFECT_FX[ACTIVE_EFFECT];
     if (!cls) { removeGhost(ghost); return; }
+    if (reducedMotion()) { removeGhost(ghost); return; }
     if (!ghost.isConnected) document.body.appendChild(ghost);
 
     // Add the exit classes before starting particles so the CSS keyframes and
@@ -1577,7 +1586,7 @@ if (ACTIVE_EFFECT === 'burn') {
     timer = window.setTimeout(function () {
       ghost.removeEventListener("animationend", onEnd);
       removeGhost(ghost);
-    }, 2400);
+    }, ACTIVE_EFFECT === "fade" ? 450 : 2400);
   }
   // </icons:exit>
 

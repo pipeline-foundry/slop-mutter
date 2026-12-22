@@ -117,6 +117,11 @@
         { d: "M0.7 5h1.5" },
         { d: "M7.8 5h1.5" },
       ],
+      fade: [
+        { d: "M1.6 2.4h6.8" },
+        { d: "M1.6 5h6.8" },
+        { d: "M1.6 7.6h4.4" },
+      ],
       off: [
         { d: "M5 1.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z" },
         { d: "M3.3 5h3.4" },
@@ -128,7 +133,8 @@
       toasty: "pulse", shred: "jitter", blackhole: "spin", yeet: "launch",
       confetti: "pop", bonk: "swing", ratio: "drift", bruh: "pulse",
       skillissue: "spin", gravity: "drop", popups: "pop", glitch: "glitch",
-      stamp: "thump", ash: "drift", dissolve: "blink", cyber: "scan", off: "still",
+      stamp: "thump", ash: "drift", dissolve: "blink", cyber: "scan",
+      fade: "drift", off: "still",
     }
 
   var EFFECT_FAMILY = {
@@ -138,6 +144,7 @@
       gravity: "force", stamp: "force", shred: "force", popups: "force",
       ratio: "social", bruh: "social", skillissue: "social",
       cyber: "cyber",
+      fade: "system",
       off: "none",
     }
 
@@ -148,7 +155,8 @@
       bonk: "xqm-fx-stamp", ratio: "xqm-fx-soft", bruh: "xqm-fx-soft",
       skillissue: "xqm-fx-glitch", gravity: "xqm-fx-drop", popups: "xqm-fx-blast",
       glitch: "xqm-fx-glitch", stamp: "xqm-fx-stamp", ash: "xqm-fx-dissolve",
-      dissolve: "xqm-fx-dissolve", cyber: "xqm-fx-cyber", off: "",
+      dissolve: "xqm-fx-dissolve", cyber: "xqm-fx-cyber",
+      fade: "xqm-fx-row", off: "",
     }
 
   function buildIcon(kind, effect) {

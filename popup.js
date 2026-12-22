@@ -13,6 +13,7 @@
 
   var FREE_LABELS = {
     off: "Off",
+    fade: "Fade",
     burn: "Burn",
     toasty: "Toasty",
     acid: "Acid",

@@ -38,7 +38,7 @@ starts, so it cannot freeze over the live post.
 
 ---
 
-## 2. Effects: 21 names (20 effects + off), 12 visual classes
+## 2. Effects: 22 names (21 effects + off), 13 visual classes
 
 Effect names are user-facing; visual families are what the CSS implements.
 Several effects deliberately share a visual.
@@ -57,15 +57,19 @@ Several effects deliberately share a visual.
 | `xqm-fx-glitch` | skillissue, glitch |
 | `xqm-fx-drop` | gravity |
 | `xqm-fx-cyber` | cyber |
+| `xqm-fx-row` | fade (default) |
 
-`off` maps to no class at all: no snapshot is taken and no animation runs.
+`fade` is the default: one 240ms row fold/fade keyframe, no particles, flash,
+shake, label or inline-style mutation. `off` maps to no class at all: no
+snapshot is taken and no animation runs.
 
-The live-post (conversation) path uses the light flavour: a short debris burst
-plus `fxSilence` (bell + slash) and a temporary marker; no whole-post takeover.
+The live-post (conversation) path uses the light flavour: `fxSilence` (bell +
+slash) plus a temporary marker; the default `fade` adds no debris burst, while
+other effects add a short burst in their own colour. No whole-post takeover.
 
 ---
 
-## 3. Colour: six families + fallback, measured
+## 3. Colour: seven families, measured
 
 X ships **three** background schemas and does not follow
 `prefers-color-scheme`; the reader picks one in settings. `detectTheme()`
@@ -77,8 +81,8 @@ reads the rendered canvas and stamps `data-xqm-theme` on `<html>`.
 | dim | `#15202b` | 0.016 |
 | black | `#000000` | 0.000 |
 
-Six colour families are assigned to effects (plus `none` for `off`; `system`
-is only a code fallback and is not assigned to any effect):
+Seven colour families are assigned to effects (`system` is used by the calm
+default `fade`; `none` is the neutral state for `off`):
 
 | Family | white | dim | black |
 |---|---|---|---|
@@ -88,9 +92,9 @@ is only a code fallback and is not assigned to any effect):
 | force | `#b1822e` 3.44 | `#fcd34d` 11.44 | `#f2b134` 11.11 |
 | social | `#cf6a89` 3.46 | `#fbb6ce` 9.96 | `#f48fb1` 9.41 |
 | cyber | `#0891b2` 3.68 | `#67e8f9` 11.38 | `#22d3ee` 11.62 |
+| system | `#177abe` 4.60 | `#7dd3fc` 9.89 | `#3ea6f5` 7.98 |
 
-`system` fallback token: `#177abe` (4.60 white) / `#7dd3fc` (9.89 dim) /
-`#3ea6f5` (7.98 black). The toast uses `rgb(23,122,190)`, not X's
+The toast uses `rgb(23,122,190)`, not X's
 `rgb(29,155,240)` (which measures 3.00:1 on white and fails the 4.5:1 body-text
 floor).
 
@@ -123,9 +127,9 @@ Icon motion cadence varies by schema: 1.0x white, 0.9x dim, 0.82x black.
 
 ## 6. Effect selection
 
-`popup.html/css/js` is an effect chooser for all 21 names (including Off),
+`popup.html/css/js` is an effect chooser for all 22 names (including Off),
 using the same glyph builder and tables from `icons.js`. The active choice is
-persisted in x.com's `localStorage` key `xqm:effect:v1`; the content script
+persisted in x.com's `localStorage` key `xqm:effect:v2`; the content script
 exposes `xqm:get` / `xqm:set` runtime messages for open X tabs. The popup does
 not use extension storage.
 
@@ -138,7 +142,7 @@ the status line says so plainly when none is open.
 
 **Verified against files / live capture:**
 
-- 21 effect names load; `__xqm` exposes buildIcon / setEffect / playFx / ghost /
+- 22 effect names load; `__xqm` exposes buildIcon / setEffect / playFx / ghost /
   exitFx / effects / active / decode / killFx.
 - Glyph tables resolve per-effect marks and family colours; all marks built with
   DOM APIs.
@@ -167,15 +171,14 @@ the status line says so plainly when none is open.
 
 ## 8. Known defects / next work
 
-1. **Animation quality is still open.** The 21-effect set is loud and
-   inconsistent; timing is fixed, but the design direction (calm row removal +
-   subtle conversation marker vs. current pyrotechnics) has not been chosen.
-2. **Dead demo-port leftovers** (candidates for removal during the animation
-   pass): `fxJojo`, `fxRgbSplit`, `fxImpactFrame`, `emitStampText`, and unused
-   `LABELS` entries other than `cyber`; `fxDecode` is only reachable through
-   `window.__xqm.decode`.
+1. **Default motion redesigned; optional 20 effects still loud.** Default
+   `fade` uses calm row removal + silence/marker for conversation; the other
+   effects keep the old demo-style choreography until individually reworked.
+2. Live verification of the new default fade/row animation on x.com is still
+   pending (timing already verified live; CSS/visual feel not re-captured).
 3. `playChoreo` still carries demo-era per-effect inline style mutation and a
-   2800ms restore timer; exits currently rest on `xqm-fx-*` CSS plus particles.
+   2800ms restore timer for optional effects; exits currently rest on
+   `xqm-fx-*` CSS plus particles.
 4. `popup.css` imports the whole `content.css`; fine while the popup reuses mark
    styles, but couples popup layout to page stylesheet rules.
 

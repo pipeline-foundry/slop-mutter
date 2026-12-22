@@ -60,7 +60,7 @@ Data handling (for the submission privacy questions):
 - Transmits nothing: no network requests are made by the extension.
 - Shares/sells nothing; no analytics, no ads, no third-party code.
 - Stores nothing in extension storage. The selected mute-effect name is kept
-  in x.com's page localStorage (key `xqm:effect:v1`) on the user's device.
+  in x.com's page localStorage (key `xqm:effect:v2`) on the user's device.
 
 Source code notes for reviewers:
 - Package root: manifest.json (MV2 - Firefox treats MV3 host permissions as

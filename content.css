@@ -142,7 +142,7 @@
 
    The base silhouette never takes a family colour: it stays --xqm-icon so
    the button keeps reading as "mute" at a glance. Only the effect mark is
-   tinted, which is what makes twenty variants legible as one control.
+   tinted, which is what makes twenty-one variants legible as one control.
    ========================================================================== */
 
 /* X ships THREE schemas and each gets its own measured values. One dark
@@ -426,6 +426,18 @@
   70%      { opacity: 0.9; }
 }
 
+@keyframes xqm-fx-row {
+  /* Default exit: the row folds up and fades like a native timeline item. */
+  0%   { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0 0 0 0 round 16px); }
+  100% { opacity: 0; transform: translateY(-6px) scale(0.985); clip-path: inset(0 0 100% 0 round 16px); }
+}
+
+.xqm-fx-row {
+  animation-name: xqm-fx-row;
+  --xqm-fx-dur: 240ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
 .xqm-fx-blast    { animation-name: xqm-fx-blast; }
 .xqm-fx-char     { animation-name: xqm-fx-char;     --xqm-fx-dur: 1100ms; }
 .xqm-fx-dissolve { animation-name: xqm-fx-dissolve; --xqm-fx-dur: 1000ms; }
@@ -695,6 +707,15 @@
 .xqm-ghost.xqm-fx-drop     { --xqm-exit-fx: xqm-fx-drop; }
 .xqm-ghost.xqm-fx-soft     { --xqm-exit-fx: xqm-fx-soft; }
 .xqm-ghost.xqm-fx-cyber    { --xqm-exit-fx: xqm-fx-cyber; }
+
+/* Default row removal: one short keyframe, no layered loop, so the clone
+   collapses and leaves in 240ms instead of hanging over the timeline. */
+.xqm-ghost.xqm-fx.xqm-fx-row {
+  animation-name: xqm-fx-row;
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation-fill-mode: both;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .xqm-btn,
