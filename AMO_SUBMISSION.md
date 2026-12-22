@@ -45,8 +45,8 @@ The toolbar popup chooses one of four curated animations: Off, Fade (default),
 Fold and Slide. The popup shows each effect's small mark; on-post buttons stay
 plain silhouettes. Profile exits use a 480ms hidden-original clone with a
 "MUTED" verdict, Not interested uses a 200ms clone with "NOT INTERESTED", and
-conversation mute leaves the post in place with a quiet frame ring,
-bell/slash badge and top underline. Reduced-motion settings remove the motion
+conversation mute leaves the post in place with a compact HUSHED stamp badge
+(bell/slash + label) and top underline. Reduced-motion settings remove the motion
 and keep the confirmation toast.
 
 The core buttons are free to use for personal, non-commercial purposes,
@@ -91,5 +91,5 @@ Source code notes for reviewers:
 Version notes: 0.2.0 - pruned to the curated four-effect set (Off, Fade
 default, Fold, Slide), with three actions (Mute profile, Mute conversation,
 Not interested), event-driven action timing, hidden-original exit clones and
-conversation frame-ring feedback; Firefox and Chrome builds share the same
+conversation HUSHED-badge feedback; Firefox and Chrome builds share the same
 source.

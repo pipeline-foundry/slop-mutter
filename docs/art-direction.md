@@ -28,8 +28,7 @@ an **editor's stamp / redaction mark**:
 Per action:
 - **Profile mute** -> stamped `MUTED` verdict on the exiting row.
 - **Not interested** -> stamped `NOT INTERESTED` verdict, quick dismissal.
-- **Conversation mute** -> a quiet hush, not a joke: thin frame ring + compact
-  bell/slash badge + top underline marker.
+- **Conversation mute** -> a quiet hush, not a joke: compact HUSHED stamp badge (bell/slash + label) + top underline marker.
 
 ### 2. Old-web layer (chrome, toasts)
 
@@ -89,7 +88,7 @@ picker, or previews.
 | `slide` | short left slide + fade | shared stamped verdict |
 | `off` | no snapshot, no animation | no motion; toast only |
 
-Conversation mute uses the same frame-ring/badge/underline language for all
+Conversation mute uses the same HUSHED-badge/underline language for all
 curated effects and adds no canvas debris.
 
 ## Anti-patterns (reject)
@@ -111,7 +110,7 @@ curated effects and adds no canvas debris.
 - `content.css` — seven measured family tiers (`--xqm-effect-ink`,
   `--xqm-ink-dim`, `--xqm-ink-black`), `xqm-fx-row` / `xqm-fx-fold` /
   `xqm-fx-slide` exits, `.xqm-ghost`, `.xqm-verdict` stamp, `.xqm-muted-marker`
-  top underline, `.xqm-silence` frame ring and bell/slash badge, plus
+  top underline, `.xqm-silence` HUSHED stamp badge (bell/slash + label), plus
   reduced-motion and forced-colors guards.
 - `icons.js` — 24px glyph grid, 1.8 stroke, curated effect marks
   (`off`, `fade`, `fold`, `slide`) and family/motion tables; `buildIcon(kind,
@@ -119,7 +118,7 @@ curated effects and adds no canvas debris.
   `false` (on-post) and the tinted mark when `true` (popup/icon grids).
 - `content.js` — self-contained content script with no `fx-engine.js` or
   canvas/particle layer: hidden-original clone exits (480ms profile `MUTED`,
-  200ms Not interested `NOT INTERESTED`), conversation frame-ring flourish,
+  200ms Not interested `NOT INTERESTED`), conversation HUSHED-badge flourish,
   theme detection, and `xqm:get` / `xqm:set` messages for the `xqm:effect:v2`
   localStorage value.
 - `popup.*` — curated Off/Fade/Fold/Slide chooser using `buildIcon(..., true)`;

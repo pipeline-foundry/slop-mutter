@@ -21,7 +21,7 @@ classes (`EFFECT_MARKS`, `EFFECT_FAMILY`, `EFFECT_FX`).
 | Name | Exit class | Motion | Family | Conversation flourish |
 |---|---|---|---|---|
 | `off` | none | no snapshot, no class, no animation; toast only | none (neutral ink) | none (`playArticleFx` returns early) |
-| `fade` (default) | `xqm-fx-row` | row fade + slight lift / bottom clip; base CSS 240ms | system | frame ring + bell/slash badge + top underline |
+| `fade` (default) | `xqm-fx-row` | row fade + slight lift / bottom clip; base CSS 240ms | system | HUSHED stamp badge (bell/slash + label) + top underline |
 | `fold` | `xqm-fx-fold` | top-origin fold + clip collapse; base CSS 260ms | social | same marker, underline in social ink |
 | `slide` | `xqm-fx-slide` | short left slide + fade; base CSS 220ms | cyber | same marker, underline in cyber ink |
 
@@ -31,7 +31,7 @@ duration. Product exits pass explicit durations that override them on the ghost:
 takes no snapshot.
 
 Conversation mute is deliberately not a removal animation: the post stays in place and
-gets the shared frame-ring/badge/underline flourish in section 5 for every curated
+gets the shared HUSHED badge/underline flourish in section 5 for every curated
 effect.
 
 ---
@@ -58,7 +58,7 @@ Implications implemented in `content.js`:
   immediately over it for 480ms, inside X's ~455–520ms removal window.
 - **Not interested** (default `fade`): snapshot before click because X removes the post
   synchronously (~20ms); same hidden-original clone path with a 200ms exit.
-- **Conversation**: post survives; play the quiet frame-ring flourish in place after the
+- **Conversation**: post survives; play the quiet HUSHED badge/underline flourish in place after the
   menu closes (with a +90ms menu-gone grace and dialog handling if one appears).
 
 ---
@@ -110,16 +110,16 @@ The exit clone carries an editorial verdict badge, not an impact label:
   tracking; heat family ink and 2px border; 140ms `xqm-verdict-in`
 - lifecycle: appended inside the ghost so it leaves with the row; absent for `off`;
   hidden under `prefers-reduced-motion: reduce`
-- conversation mute has no verdict stamp; it uses the frame-ring marker instead.
+- conversation mute has no verdict stamp; it uses the HUSHED badge/marker instead.
 
 ---
 
-## 5. Conversation silence (frame ring + badge + underline)
+## 5. Conversation silence (HUSHED badge + underline)
 
 `playArticleFx(article)` runs on the surviving post for any non-`off` effect:
 
 - if `off` or the post is disconnected, it returns without touching the post;
-- `fxSilence(article)` appends `.xqm-silence` over the post: an inset 1.5px frame ring in
+- `fxSilence(article)` appends `.xqm-silence` over the post: a compact top-edge stamp badge:
   `--xqm-accent` (`rgb(23, 122, 190)`), a compact 24px bell-and-slash SVG badge at the top
   edge (bell pop 180ms, wave fade 140ms, slash draw 140ms with 110ms delay), and a 280ms
   fade-out; JS removes the wrapper at 300ms;
@@ -163,7 +163,7 @@ Current curated assignment: `fade` → system, `fold` → social, `slide` → cy
 `content.css` but are not assigned to a shipped effect.
 
 Accent: `--xqm-accent` is `rgb(23, 122, 190)` (`#177abe`, system white tier; 4.60:1 on
-white), used for the toast, focus outline, frame ring and silence slash. X's brighter blue
+white), used for the toast, focus outline, HUSHED badge border/text and silence slash. X's brighter blue
 `rgb(29, 155, 240)` measures 3.00:1 on white and survives only as the translucent
 `--xqm-accent-bright` hover wash, not for body text or the toast.
 
@@ -213,7 +213,7 @@ With no X tab open it says `Open x.com to pick an effect.` instead of pretending
   no `fx-engine.js` / `__xqmFx` reference; the package file list is `icons.js`,
   `content.js`, `content.css`, `popup.html`, `popup.css`, `popup.js`, `icons/`.
 - `content.js` implements the hidden-original clone path, 480ms/200ms exit overrides,
-  `MUTED` / `NOT INTERESTED` verdicts, and the frame-ring conversation marker without
+  `MUTED` / `NOT INTERESTED` verdicts, and the HUSHED-badge conversation marker without
   canvas/particle choreography.
 - `content.css` contains the seven family tier tokens, reduced-motion and forced-colors
   guards, and curated exit/marker keyframes.
@@ -258,7 +258,7 @@ With no X tab open it says `Open x.com to pick an effect.` instead of pretending
    X canvas colour would require re-measuring and updating the threshold.
 7. **Legacy stored effect names are ignored.** Only the four curated names are known, so
    an old value falls back to `fade`.
-8. **Conversation frame ring uses accent blue**, while the underline uses the effect's
+8. **Conversation HUSHED badge uses accent blue**, while the underline uses the effect's
    family ink; this asymmetry is intentional (the ring is the signal layer, the underline
    carries the effect family).
 
