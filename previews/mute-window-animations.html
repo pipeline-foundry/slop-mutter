@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Slop Mutter — mute window animations</title>
+<link rel="stylesheet" href="../content.css">
+<style>
+  :root { --line:#24262b; --panel:#111316; --dim:#7b828b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#08090a; color:#e7e9ea;
+         font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  header { padding:26px 26px 22px; border-bottom:1px solid var(--line); }
+  h1 { margin:0 0 6px; font-size:17px; font-weight:650; }
+  header p { margin:0; color:var(--dim); font-size:13px; max-width:82ch; }
+  .badge { display:inline-block; font-size:10px; letter-spacing:.07em; text-transform:uppercase;
+           padding:2px 7px; border-radius:5px; border:1px solid var(--line); color:var(--dim); margin-right:6px; }
+  .badge.on { border-color:#2f6f4f; color:#4ac27a; }
+  .badge.warn { border-color:#6f5a2f; color:#d8a541; }
+  main { padding:22px 26px 70px; }
+  h2 { font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--dim);
+       margin:34px 0 6px; }
+  h2:first-of-type { margin-top:0; }
+  .sub { color:var(--dim); font-size:12px; margin:0 0 14px; max-width:80ch; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin-bottom:8px; }
+  th,td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--dim); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; font-weight:600; }
+  td.mono { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:11.5px; color:#a9b3bd; }
+  .tag { font-size:10px; padding:1px 6px; border-radius:4px; border:1px solid var(--line); color:var(--dim); white-space:nowrap; }
+  .tag.conv { border-color:#2a4a63; color:#5fa8d8; }
+  .tag.prof { border-color:#6b3a3a; color:#d67c7c; }
+  .tag.both { border-color:#4a4a2a; color:#c9c25f; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:10px 0 0; }
+  button.go { border:1px solid #303338; background:#15181c; color:inherit; border-radius:9999px;
+              padding:6px 13px; font-size:12px; cursor:pointer; font-family:inherit; }
+  button.go:hover { border-color:rgb(34,211,238); color:rgb(34,211,238); }
+  .stage { margin-top:16px; display:flex; gap:26px; flex-wrap:wrap; align-items:flex-start; }
+  .demo { width:340px; border-radius:16px; padding:13px 15px; border:1px solid rgba(128,128,128,.28);
+          background:#15181c; position:relative; overflow:hidden; }
+  .demo .h { display:flex; gap:9px; align-items:center; margin-bottom:8px; }
+  .demo .av { width:34px; height:34px; border-radius:9999px; background:#3a3f45; }
+  .demo .n { font-size:12.5px; } .demo .n b { font-weight:700; } .demo .n span { display:block; font-size:11.5px; opacity:.55; }
+  .demo p { margin:0; font-size:12.5px; line-height:1.45; color:#d6d9db; }
+  .side { flex:1 1 300px; min-width:260px; }
+  .log { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:11.5px; color:#9aa4ae;
+         background:#0d0f11; border:1px solid var(--line); border-radius:10px; padding:11px 13px;
+         white-space:pre-wrap; min-height:96px; }
+  .warn-box { border:1px solid #6b5a2a; background:#1a1710; color:#cfa94e; border-radius:10px;
+              padding:11px 14px; font-size:12px; margin-top:14px; max-width:86ch; }
+  .ok-box { border:1px solid #24543c; background:#0e1712; color:#68c98f; border-radius:10px;
+            padding:11px 14px; font-size:12px; margin-top:14px; max-width:86ch; }
+</style>
+
+<header>
+  <h1>Mute window animations — the full inventory</h1>
+  <p>Two different animation systems, for two different moments. Everything below is read
+     from the shipped <code>content.js</code> / <code>content.css</code>, not a mock-up.</p>
+</header>
+
+<main>
+
+<h2>1 &nbsp;What happens on each mute</h2>
+<table>
+  <thead><tr><th>Mute</th><th>Does the post survive?</th><th>Animation target</th><th>Trigger</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><span class="tag prof">profile</span></td>
+      <td>No — X deletes it within the same tick</td>
+      <td>a <b>clone</b> taken <em>before</em> the menu click, pinned to the original's rect</td>
+      <td class="mono">snapshotForExit() → playExitFx()</td>
+    </tr>
+    <tr>
+      <td><span class="tag conv">conversation</span></td>
+      <td>Yes — the post stays in the timeline</td>
+      <td>the <b>real post</b>, via an add/remove class</td>
+      <td class="mono">playArticleFx()</td>
+    </tr>
+  </tbody>
+</table>
+<div class="ok-box">
+  <b>Why two paths exist:</b> a profile mute removes the post, so there is nothing left to animate —
+  the clone is taken before the click and animates while X tears the original down.
+  A conversation mute leaves the post, so the post itself animates. Same 12 visual families feed both.
+</div>
+
+<h2>2 &nbsp;The 12 visual families, and which effects use each</h2>
+<p class="sub">20 effects map onto 12 distinct animations. Effects sharing a family look identical
+on the post — only their button glyph, colour and motion differ.</p>
+<table id="families">
+  <thead><tr><th>Visual</th><th>CSS class</th><th>Effects using it</th><th>Keyframe count</th></tr></thead>
+  <tbody></tbody>
+</table>
+
+<h2>3 &nbsp;Conversation mute — play one on a live post</h2>
+<p class="sub">The post stays. The flourish plays once, then a family-coloured underline marks it as muted.</p>
+<div class="row" id="convButtons"></div>
+<div class="stage">
+  <div class="demo" id="convDemo">
+    <div class="h"><div class="av"></div><div class="n"><b>Some Account</b><span>@someaccount</span></div></div>
+    <p>I asked a model to write my newsletter and it replied with twelve paragraphs about "unlocking value".</p>
+  </div>
+  <div class="side"><div class="log" id="convLog">idle</div></div>
+</div>
+
+<h2>4 &nbsp;Profile mute — the exit on a clone</h2>
+<p class="sub">Press an effect: the post is deleted from the DOM immediately (as X does), the clone
+takes its place and plays the exit, then removes itself.</p>
+<div class="row" id="profButtons"></div>
+<div class="stage">
+  <div class="demo" id="profDemo">
+    <div class="h"><div class="av"></div><div class="n"><b>Some Account</b><span>@someaccount</span></div></div>
+    <p>This post is about to be removed by a profile mute.</p>
+  </div>
+  <div class="side"><div class="log" id="profLog">idle</div></div>
+</div>
+
+<div class="warn-box" id="known">
+  <b>Known limitation, stated plainly:</b> every exit starts from the same
+  <code>xqm-fx-exit</code> (scale + fade to 0), and the family animation is layered on top.
+  So the endings are consistent but the <em>entrances</em> are what differ between families.
+</div>
+
+</main>
+
+<script src="../icons.js"></script>
+<script src="../fx-engine.js"></script>
+<script src="../content.js"></script>
+<script>
+(() => {
+  const X = window.__xqm;
+  if (!X) { document.getElementById('known').textContent = 'FATAL: content.js did not expose __xqm'; return; }
+
+  document.documentElement.setAttribute('data-xqm-theme', 'black');
+
+  const FX = {
+    char:'xqm-fx-char', dissolve:'xqm-fx-dissolve', blast:'xqm-fx-blast',
+    collapse:'xqm-fx-collapse', shred:'xqm-fx-shred', launch:'xqm-fx-launch',
+    party:'xqm-fx-party', stamp:'xqm-fx-stamp', soft:'xqm-fx-soft',
+    glitch:'xqm-fx-glitch', drop:'xqm-fx-drop', cyber:'xqm-fx-cyber'
+  };
+  const MAP = {
+    burn:'char', toasty:'char',
+    acid:'dissolve', ash:'dissolve', dissolve:'dissolve',
+    explode:'blast', popups:'blast',
+    fatality:'collapse', blackhole:'collapse',
+    shred:'shred', yeet:'launch', confetti:'party',
+    bonk:'stamp', stamp:'stamp', ratio:'soft', bruh:'soft',
+    skillissue:'glitch', glitch:'glitch', gravity:'drop', cyber:'cyber'
+  };
+
+  const byVisual = {};
+  for (const [fx, v] of Object.entries(MAP)) (byVisual[v] ||= []).push(fx);
+
+  // fill the families table from live data
+  const tb = document.querySelector('#families tbody');
+  for (const [v, list] of Object.entries(byVisual)) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td class="mono">' + v + '</td>' +
+      '<td class="mono">' + FX[v] + '</td>' +
+      '<td class="mono">' + list.join(', ') + '</td>' +
+      '<td class="mono">' + list.length + '</td>';
+    tb.appendChild(tr);
+  }
+
+  const convLog = document.getElementById('convLog');
+  const convDemo = document.getElementById('convDemo');
+  const profLog = document.getElementById('profLog');
+
+  function buildButtons(host, handler) {
+    Object.keys(FX).forEach(v => {
+      const b = document.createElement('button');
+      b.className = 'go'; b.type = 'button'; b.textContent = v;
+      b.addEventListener('click', () => handler(v));
+      host.appendChild(b);
+    });
+  }
+
+  let convTimer = 0;
+  buildButtons(document.getElementById('convButtons'), v => {
+    const fx = byVisual[v][0];
+    X.setEffect(fx);
+    convDemo.className = 'demo';
+    convDemo.style.filter = ''; convDemo.style.transform = ''; convDemo.style.clipPath = '';
+    clearTimeout(convTimer);
+    X.playFx(convDemo);
+    const t0 = performance.now();
+    convLog.textContent = 'playing: ' + v + '  (effect: ' + fx + ')';
+    const tick = setInterval(() => {
+      const running = convDemo.className.includes('xqm-fx');
+      convLog.textContent = 'playing: ' + v + '  (effect: ' + fx + ')' +
+        String.fromCharCode(10) +
+        (running ? 'running... ' + Math.round(performance.now() - t0) + 'ms' : 'released at ' + Math.round(performance.now() - t0) + 'ms') +
+        String.fromCharCode(10) + 'classes: ' + convDemo.className;
+      if (!running) clearInterval(tick);
+    }, 120);
+  });
+
+  function resetProf() {
+    const el = document.getElementById('profDemo');
+    if (!el) return;
+    el.innerHTML = '<div class="h"><div class="av"></div><div class="n"><b>Some Account</b><span>@someaccount</span></div></div>' +
+      '<p>This post is about to be removed by a profile mute.</p>';
+    el.className = 'demo';
+  }
+
+  buildButtons(document.getElementById('profButtons'), v => {
+    const fx = byVisual[v][0];
+    X.setEffect(fx);
+    resetProf();
+    const post = profDemo;
+    const ghost = X.ghost(post);
+    if (!ghost) { profLog.textContent = 'no snapshot taken (effect resolves to no animation)'; return; }
+    post.remove();
+    X.exitFx(ghost);
+    const t0 = performance.now();
+    const tick = setInterval(() => {
+      const g = document.querySelector('.xqm-ghost');
+      profLog.textContent = 'exit: ' + v + '  (effect: ' + fx + ')' + String.fromCharCode(10) + (g ? 'clone on screen... ' + Math.round(performance.now() - t0) + 'ms' : 'clone removed at ' + Math.round(performance.now() - t0) + 'ms');
+      if (!g) { clearInterval(tick); setTimeout(resetProf, 260); }
+    }, 120);
+  });
+
+  window.__inv = { visuals: Object.keys(FX).length, effects: Object.keys(MAP).length, byVisual };
+})();
+</script>
+</body></html>

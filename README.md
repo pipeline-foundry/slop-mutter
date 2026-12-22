@@ -2,19 +2,21 @@
 
 AI slop is getting out of hand. Slop Mutter is a Firefox and
 Chrome/Chromium extension for X (formerly Twitter) that adds one-click
-mute buttons to every post.
+actions to every post.
 
-Adds two small buttons immediately to the left of the three-dots (...) menu on
+Adds small buttons immediately to the left of the three-dots (...) menu on
 every X post:
 
 - **Mute profile** (person-with-x icon) - mutes that account.
 - **Mute conversation** (slash-through-bubble icon) - mutes that conversation.
+- **Not interested in this post** (eye-with-slash icon) - dismisses the post
+  from the feed.
 
-Both buttons reuse X's own post menu: clicking one opens the ... menu for that
-post and clicks the matching native item (Mute @handle /
-Mute this conversation), including X's confirmation dialog when one appears.
-No X credentials, API tokens, or network calls are involved, and no data
-leaves the page.
+Every action reuses X's own post menu: clicking a button opens the ... menu for
+that post and clicks the matching native item (Mute @handle / Mute this
+conversation / Not interested in this post), including X's confirmation dialog
+when one appears. No X credentials, API tokens, or network calls are made by
+the extension, and no data leaves the page.
 
 ## Install
 
@@ -25,8 +27,8 @@ leaves the page.
 2. Open about:debugging#/runtime/this-firefox
 3. Click Load Temporary Add-on... and select manifest.json in the unzipped
    folder.
-4. Open (or reload) an x.com tab. The two buttons appear to the left of
-   the ... on each post; hover either button for its label.
+4. Open (or reload) an x.com tab. The buttons appear to the left of the ...
+   on each post; hover any button for its label.
 5. After changing manifest.json, click Reload on the extension card (or
    remove and re-load it) for new permissions/content_scripts to take effect.
 
@@ -38,25 +40,40 @@ updated with the listing link once it is live.
 ### Chrome / Edge (manual install from GitHub Releases)
 
 1. Download slop-mutter-chrome.zip from the Releases page (or build it
-   yourself) and unzip it anywhere.
+   yourself, see Build below) and unzip it anywhere.
 2. Chrome: open chrome://extensions - Edge: open edge://extensions.
    Enable Developer mode.
 3. Click Load unpacked and select the unzipped folder.
-4. Open (or reload) an x.com tab; the two buttons appear left of the ...
-   on each post, same as in Firefox.
+4. Open (or reload) an x.com tab; the buttons appear left of the ... on each
+   post, same as in Firefox.
+
+## Effect picker
+
+Click the extension toolbar button to pick the animation played when a mute or
+dismissal runs (21 names, including Off). The choice is stored in x.com's own
+`localStorage` under `xqm:effect:v1`; the popup asks open X tabs for the current
+value and pushes changes to them. With no X tab open the popup says so instead
+of pretending to save. Nothing is sent anywhere and no extension storage is
+used. The picker is currently a raw effect list; the animation set and its feel
+are still being revised (see FX.md).
 
 ## Notes / limitations
 
-- Menu matching is English-only for now (Mute @handle,
-  Mute this conversation). On a non-English X interface the buttons appear
+- Menu matching is English-only for now (Mute @handle, Mute this conversation,
+  Not interested in this post). On a non-English X interface the buttons appear
   but report that the item is not available instead of guessing.
-- The profile button is hidden on your own posts (X offers no self-mute).
+- The profile and Not interested buttons are hidden on your own posts.
 - If X ever removes one of the native menu items for a post, the extension
-  closes the menu and shows a toast instead of muting anything.
+  closes the menu and shows a toast instead of acting on the wrong item.
+- Action timing follows X's real DOM lifecycle: Not interested dismisses
+  optimistically (~20ms live), profile mute detaches after X's API response
+  (~0.5s live), and conversation mute leaves the post in place. See
+  `docs/live-mute-findings.md`.
 - Chrome/Chromium uses the MV3 manifest in chrome/; Firefox uses the MV2
   manifest.json at the repo root, because Firefox treats MV3 host
   permissions as optional (the content script then does not run until
-  the user grants site access). Both share content.js / content.css.
+  the user grants site access). Both share content.js / content.css /
+  icons.js / fx-engine.js / popup.
 - X now rolls out a rebuilt web app (x-web) with no data-testid hooks;
   the content script supports both the classic and rebuilt layouts.
   Append #xqmdebug to an x.com URL (then reload) for a one-shot
@@ -66,9 +83,22 @@ updated with the listing link once it is live.
 
 Run .\build.ps1 in PowerShell. It assembles dist\firefox (root MV2
 manifest) and dist\chrome (MV3 manifest from chrome/) from the shared
-content.js, content.css, and icons folder, then zips them to
-dist\slop-mutter-firefox.zip and dist\slop-mutter-chrome.zip.
-Keep the version in both manifests in sync when releasing.
+content.js, content.css, icons.js, fx-engine.js, popup assets, and icons
+folder, then zips them to dist\slop-mutter-firefox.zip and
+dist\slop-mutter-chrome.zip. Keep the version in both manifests in sync
+when releasing.
+
+## Development / diagnostics
+
+- `tools/x-mute-monitor.js` - read-only DevTools monitor to capture X's native
+  menu, network, dialog, post-removal and toast timing on x.com.
+- `docs/live-mute-findings.md` - measured lifecycle from a live X session.
+- `previews/` - static harness pages that load the real shared scripts/CSS.
+  Serve with `python -m http.server 8137` from the repo root and open
+  `http://127.0.0.1:8137/previews/`.
+- `FX.md` - animation/FX architecture and verification record.
+- `.skills-lock.json` - SkillHall pins for the audit/research skills used on
+  this repo.
 
 ## Publishing
 
@@ -83,7 +113,7 @@ that route is wanted later.
 ## Support / monetization
 
 Slop Mutter is MIT-licensed and free, with no ads, trackers, or network
-calls. The core mute buttons - and all bug and security fixes - stay free
+calls. The core buttons - and all bug and security fixes - stay free
 forever; that boundary will not move.
 
 Sustainability plan, in order:

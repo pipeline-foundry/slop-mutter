@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Slop Mutter</title>
+  </head>
+  <body>
+    <header>
+      <h1>Mute effect</h1>
+      <p id="status" role="status">Detecting&hellip;</p>
+    </header>
+
+    <div id="grid" role="radiogroup" aria-label="Mute effect"></div>
+
+    <footer>
+      <p>Applies to every X tab you have open. Nothing is sent anywhere.</p>
+    </footer>
+
+    <!-- icons.js holds the same mark tables the content script uses, so the
+         chooser cannot disagree with what actually plays. -->
+    <script src="icons.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

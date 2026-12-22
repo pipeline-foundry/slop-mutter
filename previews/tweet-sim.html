@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Slop Mutter — simulated Tweet</title>
+<link rel="stylesheet" href="../content.css">
+<style>
+  :root { --bg:#000; --ink:#e7e9ea; --dim:#71767b; --line:#2f3336; --accent:#1d9bf0; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); }
+  body { font:15px/1.3125 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+
+  .bar { position:sticky; top:0; z-index:20; display:flex; gap:10px; align-items:center;
+         padding:10px 18px; background:rgba(0,0,0,.72); backdrop-filter:blur(12px);
+         border-bottom:1px solid var(--line); font-size:12px; color:var(--dim); }
+  .bar b { color:var(--ink); font-weight:700; }
+  .bar select { background:transparent; color:inherit; border:1px solid #3a3f45; border-radius:9999px;
+                padding:4px 9px; font-size:12px; font-family:inherit; }
+  .bar .seg { display:flex; border:1px solid #3a3f45; border-radius:9999px; overflow:hidden; }
+  .bar .seg button { background:transparent; border:0; color:var(--dim); font:inherit;
+                     padding:4px 11px; cursor:pointer; }
+  .bar .seg button[aria-pressed="true"] { background:#1d9bf0; color:#fff; }
+
+  .shell { max-width:600px; margin:0 auto; border-left:1px solid var(--line); border-right:1px solid var(--line);
+           min-height:100vh; }
+
+  /* --- an X-shaped post ------------------------------------------------- */
+  .post { display:flex; gap:12px; padding:12px 16px; border-bottom:1px solid var(--line); position:relative; }
+  .post:hover { background:rgba(255,255,255,.03); }
+  .avatar { width:40px; height:40px; border-radius:9999px; flex:0 0 40px;
+            background:linear-gradient(140deg,#3a3f45,#22262b); }
+  .main { flex:1 1 auto; min-width:0; }
+  .head { display:flex; align-items:center; gap:4px; font-size:15px; position:relative; }
+  .name { font-weight:700; }
+  .verified { width:18px; height:18px; flex:0 0 18px; color:#1d9bf0; }
+  .handle, .dot, .time { color:var(--dim); font-weight:400; }
+  .head .spacer { margin-left:auto; }
+  .caret { width:34px; height:34px; border:0; border-radius:9999px; background:transparent;
+           color:var(--dim); cursor:pointer; display:inline-flex; align-items:center;
+           justify-content:center; flex:0 0 34px; }
+  .caret:hover { background:rgba(29,155,240,.1); color:#1d9bf0; }
+  .text { margin:2px 0 0; font-size:15px; line-height:20px; white-space:pre-wrap; }
+  .media { margin-top:10px; border-radius:16px; overflow:hidden; border:1px solid var(--line); }
+  .media .ph { aspect-ratio:16/9; background:
+      radial-gradient(120% 120% at 30% 20%, #24405c 0%, #16222e 55%, #0d1218 100%); }
+  .stamp { margin-top:12px; display:flex; gap:8px; align-items:center; font-size:13px;
+           color:var(--dim); border-top:1px solid var(--line); padding-top:10px; }
+  .actions { display:flex; justify-content:space-between; max-width:425px; margin-top:12px;
+             color:var(--dim); font-size:13px; }
+  .actions .a { display:flex; align-items:center; gap:6px; }
+  .actions .a span { font-variant-numeric:tabular-nums; }
+
+  .toast-note { position:fixed; left:50%; bottom:22px; transform:translateX(-50%);
+                background:#16181c; border:1px solid var(--line); border-radius:9999px;
+                padding:7px 14px; font-size:12px; color:var(--dim); pointer-events:none; }
+</style>
+
+<div class="bar">
+  <b>Simulated post</b>
+  <span>·</span>
+  <span>effect</span>
+  <select id="effectSel"></select>
+  <span>·</span>
+  <div class="seg" id="themeSeg">
+    <button type="button" data-t="black" aria-pressed="true">Lights out</button>
+    <button type="button" data-t="dim" aria-pressed="false">Dim</button>
+    <button type="button" data-t="light" aria-pressed="false">Light</button>
+  </div>
+  <span style="margin-left:auto" id="state">static preview</span>
+</div>
+
+<div class="shell">
+  <article class="post" id="post">
+    <div class="avatar" role="img" aria-label="Account avatar"></div>
+    <div class="main">
+      <div class="head">
+        <span class="name">Slop Account</span>
+        <svg class="verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81C14.67 2.63 13.43 1.75 12 1.75s-2.67.88-3.34 2.19c-1.39-.46-2.9-.2-3.91.81s-1.27 2.52-.81 3.91C2.63 9.33 1.75 10.57 1.75 12s.88 2.67 2.19 3.34c-.46 1.39-.2 2.9.81 3.91s2.52 1.27 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.67-.88 3.34-2.19c1.39.46 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/>
+        </svg>
+        <span class="handle">@slopaccount</span>
+        <span class="dot">·</span>
+        <span class="time">2h</span>
+        <span class="spacer"></span>
+        <div class="xqm-actions" id="cluster"></div>
+        <button class="caret" id="caret" type="button" aria-label="More options" aria-haspopup="menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="text">I asked a model to write my newsletter and it replied with twelve paragraphs about "unlocking value" and not one of them said anything. Anyway, here is my take.</p>
+
+      <div class="media"><div class="ph"></div></div>
+
+      <div class="stamp"><span>6:41 PM · Dec 21, 2026</span></div>
+
+      <div class="actions">
+        <div class="a"><span>128</span></div>
+        <div class="a"><span>2,904</span></div>
+        <div class="a"><span>41.2K</span></div>
+        <div class="a"><span>9,180</span></div>
+      </div>
+    </div>
+  </article>
+</div>
+
+<div class="toast-note" id="note">Buttons below are built by content.js, not markup</div>
+
+<script src="../icons.js"></script>
+<script src="../fx-engine.js"></script>
+<script src="../content.js"></script>
+<script>
+(() => {
+  const X = window.__xqm;
+  const EFFECTS = X.effects();
+  const sel = document.getElementById('effectSel');
+  const cluster = document.getElementById('cluster');
+  const state = document.getElementById('state');
+  const note = document.getElementById('note');
+
+  EFFECTS.forEach(e => {
+    const o = document.createElement('option');
+    o.value = e; o.textContent = e;
+    sel.appendChild(o);
+  });
+  sel.value = X.active();
+  sel.addEventListener('change', () => { X.setEffect(sel.value); paint(); });
+
+  function paint() {
+    // the real glyph builder, exactly as injected on X
+    cluster.replaceChildren();
+    ['profile', 'conversation', 'notinterested'].forEach(kind => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'xqm-btn xqm-' + kind;
+      b.setAttribute('aria-label', kind === 'profile' ? 'Mute @slopaccount' : kind === 'notinterested' ? 'Not interested in this post' : 'Mute conversation');
+      b.title = b.getAttribute('aria-label');
+      b.dataset.xqmKind = kind;
+      b.appendChild(X.buildIcon(kind, sel.value));
+      b.addEventListener('click', () => run(kind));
+      cluster.appendChild(b);
+    });
+  }
+
+  function run(kind) {
+    const post = document.getElementById('post');
+    const fx = sel.value;
+    state.textContent = kind + ': ' + fx;
+
+    if (kind === 'conversation') {
+      // the post survives a conversation mute, so it animates in place
+      X.playFx(post);
+      note.textContent = 'conversation mute — post stays, flourish plays on it';
+      return;
+    }
+
+    // profile mute and not interested remove the post; snapshot first, like the extension
+    const ghost = X.ghost(post);
+    if (!ghost) { note.textContent = 'no animation (effect "off")'; return; }
+    post.remove();
+    X.exitFx(ghost);
+    note.textContent = kind + ' — real post removed, clone played the exit';
+    setTimeout(() => {
+      const fresh = post.cloneNode(true);
+      fresh.removeAttribute('id');
+      const wrap = document.querySelector('.shell');
+      wrap.appendChild(fresh);
+      fresh.id = 'post';
+      const c = fresh.querySelector('#cluster') || fresh.querySelector('.xqm-actions');
+      if (c) { c.id = 'cluster'; c.replaceChildren(); }
+      const caret = fresh.querySelector('.caret');
+      if (caret) caret.id = 'caret';
+      // rebind the cluster on the restored post
+      const nc = fresh.querySelector('.xqm-actions');
+      if (nc) { nc.id = 'cluster'; }
+      paintInto(fresh.querySelector('.xqm-actions'));
+      document.getElementById('note').textContent = 'Buttons below are built by content.js, not markup';
+      state.textContent = 'static preview';
+    }, 1400);
+  }
+
+  function paintInto(host) {
+    if (!host) return;
+    host.replaceChildren();
+    ['profile', 'conversation', 'notinterested'].forEach(kind => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'xqm-btn xqm-' + kind;
+      b.setAttribute('aria-label', kind === 'profile' ? 'Mute @slopaccount' : kind === 'notinterested' ? 'Not interested in this post' : 'Mute conversation');
+      b.appendChild(X.buildIcon(kind, sel.value));
+      b.addEventListener('click', () => run(kind));
+      host.appendChild(b);
+    });
+  }
+
+  document.getElementById('caret').addEventListener('click', () => {
+    note.textContent = 'This is the real X caret position — the extension inserts left of it';
+  });
+
+  // theme switch, using the same attribute the extension detects
+  document.getElementById('themeSeg').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const t = b.dataset.t;
+    document.documentElement.setAttribute('data-xqm-theme', t === 'light' ? 'light' : t);
+    document.body.style.background = t === 'light' ? '#fff' : (t === 'dim' ? '#15202b' : '#000');
+    document.body.style.color = t === 'light' ? '#0f1419' : '#e7e9ea';
+    [...document.querySelectorAll('#themeSeg button')].forEach(x =>
+      x.setAttribute('aria-pressed', String(x === b)));
+  });
+
+  document.documentElement.setAttribute('data-xqm-theme', 'black');
+  paint();
+  window.__sim = { effects: EFFECTS.length, active: X.active() };
+})();
+</script>
+</body>
+</html>

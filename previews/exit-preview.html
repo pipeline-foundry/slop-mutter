@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Slop Mutter — profile-mute exit</title>
+<link rel="stylesheet" href="../content.css">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  .pane { padding:24px 22px 30px; }
+  .pane.black { background:#000; color:#e7e9ea; }
+  .pane.dim   { background:#15202b; color:#e7e9ea; }
+  .pane.white { background:#fff; color:#0f1419; }
+  .pane h3 { margin:0 0 3px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; opacity:.7; font-weight:700; }
+  .pane .meta { margin:0 0 14px; font-size:11.5px; opacity:.55; }
+  .post { border-radius:16px; padding:13px 15px; max-width:560px; border:1px solid rgba(128,128,128,.3); }
+  .pane.black .post, .pane.dim .post { background:#15181c; }
+  .pane.white .post { background:#fff; border-color:#d6d9db; }
+  .head { display:flex; gap:9px; align-items:center; margin-bottom:8px; }
+  .av { width:36px; height:36px; border-radius:9999px; background:#3a3f45; }
+  .who { font-size:13px; } .who b { font-weight:700; } .who span { display:block; font-size:12px; opacity:.55; }
+  .body { margin:0; font-size:13.5px; line-height:1.45; }
+  .controls { display:flex; gap:6px; flex-wrap:wrap; margin-top:14px; align-items:center; }
+  button.go { border:1px solid rgba(128,128,128,.45); background:transparent; color:inherit;
+              border-radius:9999px; padding:6px 13px; font-size:12px; cursor:pointer; font-family:inherit; }
+  button.go:hover { border-color:rgb(34,211,238); color:rgb(34,211,238); }
+  .status { font-size:11.5px; opacity:.6; margin-left:6px; font-variant-numeric:tabular-nums; }
+  .hero { padding:22px; background:#000; color:#e7e9ea; border-bottom:1px solid #1e2024; }
+  .hero h1 { margin:0 0 5px; font-size:16px; }
+  .hero p { margin:0; font-size:12.5px; color:#8b9096; max-width:76ch; }
+</style>
+
+<div class="hero">
+  <h1>Mute profile — the exit animation</h1>
+  <p>X deletes the post the instant a profile mute confirms. So the post is cloned
+     <em>before</em> the menu item is clicked, the clone is pinned exactly where the original sat,
+     the real post is removed underneath it, and the clone plays the effect and fades out.
+     Press a button: the post is deleted from the DOM immediately, exactly as X does.</p>
+</div>
+
+<div class="pane black" data-xqm-theme="black">
+  <h3>Lights out</h3><p class="meta">Snapshot exit with chromatic fringe and glow.</p>
+  <div class="post" id="post-black"><div class="head"><div class="av"></div><div class="who"><b>Some Account</b><span>@someaccount</span></div></div><p class="body">This post is about to be removed by a profile mute.</p></div>
+  <div class="controls" id="c-black"></div>
+</div>
+
+<div class="pane dim" data-xqm-theme="dim">
+  <h3>Dim</h3><p class="meta">X's default dark.</p>
+  <div class="post" id="post-dim"><div class="head"><div class="av"></div><div class="who"><b>Some Account</b><span>@someaccount</span></div></div><p class="body">Same exit, on the canvas most readers actually use.</p></div>
+  <div class="controls" id="c-dim"></div>
+</div>
+
+<div class="pane white" data-xqm-theme="light">
+  <h3>White</h3><p class="meta">Cast shadow instead of glow.</p>
+  <div class="post" id="post-white"><div class="head"><div class="av"></div><div class="who"><b>Some Account</b><span>@someaccount</span></div></div><p class="body">On white the exit reads as physical displacement.</p></div>
+  <div class="controls" id="c-white"></div>
+</div>
+
+<script src="../icons.js"></script>
+<script src="../fx-engine.js"></script>
+<script src="../content.js"></script>
+<script>
+(() => {
+  const X = window.__xqm;
+  const THEME = { black: 'black', dim: 'dim', white: 'light' };
+
+  function rebuild(id) {
+    const host = document.getElementById('c-' + id);
+    host.innerHTML = '';
+    ['cyber','glitch','explode','burn'].forEach(e => {
+      const b = document.createElement('button');
+      b.className = 'go'; b.type = 'button'; b.textContent = e;
+      b.addEventListener('click', () => run(id, e));
+      host.appendChild(b);
+    });
+    const s = document.createElement('span');
+    s.className = 'status'; s.id = 'st-' + id; s.textContent = 'idle';
+    host.appendChild(s);
+  }
+
+  function run(id, effect) {
+    const pane = document.querySelector('.pane.' + id);
+    // restore the post if a previous run deleted it
+    if (!document.getElementById('post-' + id)) location.reload();
+
+    const post = document.getElementById('post-' + id);
+    document.documentElement.setAttribute('data-xqm-theme', THEME[id]);
+    X.setEffect(effect);
+
+    // 1. snapshot BEFORE deletion — this is the whole trick
+    const ghost = X.ghost(post);
+    document.getElementById('st-' + id).textContent = ghost ? 'snapshot taken' : 'NO SNAPSHOT';
+
+    // 2. X removes the real post. Nothing else changes on screen.
+    post.remove();
+
+    // 3. play the exit on the clone
+    X.exitFx(ghost);
+
+    const t0 = performance.now();
+    const tick = setInterval(() => {
+      const g = document.querySelector('.xqm-ghost');
+      const st = document.getElementById('st-' + id);
+      if (st) st.textContent = g ? 'exiting… ' + Math.round(performance.now() - t0) + 'ms' : 'removed at ' + Math.round(performance.now() - t0) + 'ms';
+      if (!g) clearInterval(tick);
+    }, 100);
+    setTimeout(() => rebuild(id), 50);
+  }
+
+  ['black','dim','white'].forEach(rebuild);
+
+  window.__exitReport = (effect) => {
+    const post = document.getElementById('post-black');
+    document.documentElement.setAttribute('data-xqm-theme', 'black');
+    X.setEffect(effect);
+    const ghost = X.ghost(post);
+    if (!ghost) return { error: 'no ghost' };
+    const cs = getComputedStyle(ghost);
+    const out = {
+      effect,
+      classes: ghost.className,
+      position: cs.position,
+      zIndex: cs.zIndex,
+      pointerEvents: cs.pointerEvents,
+      hasButtons: ghost.querySelectorAll('.xqm-actions').length,
+      hasIds: ghost.querySelectorAll('[id]').length,
+      animName: cs.animationName,
+      animDur: cs.animationDuration,
+    };
+    return out;
+  };
+
+  window.__ghostCount = () => document.querySelectorAll('.xqm-ghost').length;
+})();
+</script>
+</body></html>

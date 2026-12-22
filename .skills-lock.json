@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "registry": "SkillHall",
+  "index": {
+    "url": "api/v1/index.json",
+    "sha256": "5a433da220a0ee138576ecca902f1d9fee4ea068c31306b756f8966a10ce121d",
+    "skills": 136
+  },
+  "skills": {
+    "writing/docs-code-drift-auditor": {
+      "version": "1.0.0",
+      "skill_md_sha256": "78403040fc92cb94f0807ac2870e8730185becf4c35eaa4d8f5c4549aae11f6f",
+      "archive_sha256": "51ba8453c9458ad464893675d1b6f4fb1b558a341a307f1c05287da3568f6841",
+      "archive_url": "archives/writing/docs-code-drift-auditor.zip",
+      "matched_needs": [
+        "docs code drift"
+      ]
+    },
+    "code/dynamic-host-dom-adapter": {
+      "version": "1.0.0",
+      "skill_md_sha256": "57b658515ae37094c15aced44448544218a0b545b0063ea4203c24ecc3d49648",
+      "archive_sha256": "abd28716e4a2431d5163d42272e17dde0ef44b20f392f904910e55e162d0dd2b",
+      "archive_url": "archives/code/dynamic-host-dom-adapter.zip",
+      "matched_needs": [
+        "dynamic dom lifecycle"
+      ]
+    },
+    "code/game-loop-auditor": {
+      "version": "1.0.0",
+      "skill_md_sha256": "35daf431c5c5825031a59acee0927ac3ee4fd762d5e7299a080f17384273585f",
+      "archive_sha256": "2d81a7f52d0bce35c80770aab2347615c6dff8be9035cabf3862fd1fc8c2bcfe",
+      "archive_url": "archives/code/game-loop-auditor.zip",
+      "matched_needs": [
+        "game loop frame timing"
+      ]
+    },
+    "code/browser-extension-auditor": {
+      "version": "1.1.0",
+      "skill_md_sha256": "4327c7d3a23e2e35979a44ba533d5681df3ac9918caa3ab9654fa42e7ad04ea0",
+      "archive_sha256": "ec266f1968abe0e23e98f994c9b9e36fe9a8ff324e59bc75e51cd481379234f5",
+      "archive_url": "archives/code/browser-extension-auditor.zip",
+      "matched_needs": [
+        "browser extension packaging"
+      ]
+    },
+    "design/visual-signature-designer": {
+      "version": "1.0.0",
+      "skill_md_sha256": "393094a96be7d904456948d78b3e259a45f003b888f2ba0dfc9e8f4986e7971b",
+      "archive_sha256": "f27e152bb6184c3f084625299c1b8ace432228664641c82f4d2c51920415d540",
+      "archive_url": "archives/design/visual-signature-designer.zip",
+      "matched_needs": [
+        "restrained motion cues"
+      ]
+    }
+  },
+  "budget": {
+    "max_skills": 5,
+    "max_tokens": 10000,
+    "selected_skills": 5,
+    "estimated_tokens": 7724
+  },
+  "rotated": {
+    "from": [
+      "design/ui-craft-details",
+      "design/svg-logo-designer"
+    ],
+    "to": [
+      "writing/docs-code-drift-auditor",
+      "code/dynamic-host-dom-adapter"
+    ]
+  }
+}

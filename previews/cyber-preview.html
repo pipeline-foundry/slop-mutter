@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Slop Mutter — cyber + three schemas</title>
+<link rel="stylesheet" href="../content.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#0a0a0a; }
+  .pane { padding:24px 22px 26px; }
+  .pane.black { background:#000; color:#e7e9ea; }
+  .pane.dim   { background:#15202b; color:#e7e9ea; }
+  .pane.white { background:#fff; color:#0f1419; }
+  .pane h3 { margin:0 0 3px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; opacity:.7; font-weight:700; }
+  .pane .meta { margin:0 0 16px; font-size:11.5px; opacity:.55; }
+  .strip { display:flex; gap:3px; flex-wrap:wrap; margin-bottom:16px; }
+  .post { border-radius:14px; padding:13px 15px; max-width:560px; position:relative; overflow:hidden;
+          border:1px solid rgba(128,128,128,.3); }
+  .pane.black .post, .pane.dim .post { background:#15181c; }
+  .pane.white .post { background:#fff; border-color:#d6d9db; }
+  .body { margin:0; font-size:13.5px; line-height:1.45; }
+  .controls { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; align-items:center; }
+  button.go { border:1px solid rgba(128,128,128,.45); background:transparent; color:inherit;
+              border-radius:9999px; padding:5px 12px; font-size:11.5px; cursor:pointer; font-family:inherit; }
+  button.go:hover { border-color:rgb(34,211,238); color:rgb(34,211,238); }
+  .hero { padding:26px 22px; background:#000; color:#e7e9ea; border-bottom:1px solid #1e2024; }
+  .hero h1 { margin:0 0 6px; font-size:17px; font-weight:650; }
+  .hero p { margin:0; font-size:13px; color:#8b9096; max-width:74ch; }
+  .cyberrow { display:flex; gap:34px; align-items:center; flex-wrap:wrap; margin-top:18px; }
+  .big { display:flex; flex-direction:column; align-items:center; gap:7px; }
+  .big .cap { font-size:10px; color:#71767b; letter-spacing:.06em; text-transform:uppercase; }
+</style>
+
+<div class="hero">
+  <h1>Cyber — the assassin reticle</h1>
+  <p>21st effect. Same silhouette family as the rest, cyan ink, stepped lock-on motion,
+     and a scan flourish on the post. The glitch loop on the mute glyph runs independently
+     of whichever effect is selected.</p>
+  <div class="cyberrow" id="heroRow"></div>
+</div>
+
+<div class="pane black" data-xqm-theme="black">
+  <h3>Lights out &mdash; #000000</h3>
+  <p class="meta">Emission variant. Brightest ink, fastest cadence (0.82&times;), glow + chromatic fringe.</p>
+  <div class="strip" id="s-black"></div>
+  <div class="post"><p class="body">I asked a model to write my newsletter and it replied with twelve paragraphs about "unlocking value".</p></div>
+  <div class="controls" id="c-black"></div>
+</div>
+
+<div class="pane dim" data-xqm-theme="dim">
+  <h3>Dim &mdash; #15202b</h3>
+  <p class="meta">X's default dark. Ink lifted above black because the raised canvas swallows a black-optimised glow. Cadence 0.9&times;.</p>
+  <div class="strip" id="s-dim"></div>
+  <div class="post"><p class="body">The dim theme is what most readers actually see, which makes it the one that matters most.</p></div>
+  <div class="controls" id="c-dim"></div>
+</div>
+
+<div class="pane white" data-xqm-theme="light">
+  <h3>White &mdash; #ffffff</h3>
+  <p class="meta">Reflection variant. Muted ink, base cadence, cast shadow instead of glow, no chromatic fringe.</p>
+  <div class="strip" id="s-white"></div>
+  <div class="post"><p class="body">On white the same effects read as physical displacement rather than as light.</p></div>
+  <div class="controls" id="c-white"></div>
+</div>
+
+<script src="../icons.js"></script>
+<script src="../fx-engine.js"></script>
+<script src="../content.js"></script>
+<script>
+(() => {
+  const X = window.__xqm;
+  const EFFECTS = X.effects();
+
+  // hero: cyber at real size and enlarged, plus the standalone glitch loop
+  const hero = document.getElementById('heroRow');
+  [['profile', 20], ['conversation', 20], ['profile', 44], ['conversation', 44]].forEach(([kind, size]) => {
+    const cell = document.createElement('div');
+    cell.className = 'big';
+    const btn = document.createElement('span');
+    btn.className = 'xqm-btn';
+    btn.style.pointerEvents = 'none';
+    btn.style.width = size + 14 + 'px';
+    btn.style.height = size + 14 + 'px';
+    const svg = X.buildIcon(kind, 'cyber');
+    svg.setAttribute('width', size);
+    svg.setAttribute('height', size);
+    btn.appendChild(svg);
+    cell.appendChild(btn);
+    const cap = document.createElement('span');
+    cap.className = 'cap';
+    cap.textContent = kind === 'profile' ? 'mute profile' : 'mute conv';
+    cell.appendChild(cap);
+    hero.appendChild(cell);
+  });
+
+  // one glyph strip per schema
+  ['black','dim','white'].forEach(t => {
+    const host = document.getElementById('s-' + t);
+    EFFECTS.forEach(e => {
+      const b = document.createElement('span');
+      b.className = 'xqm-btn';
+      b.style.pointerEvents = 'none';
+      b.appendChild(X.buildIcon('profile', e));
+      host.appendChild(b);
+    });
+  });
+
+  // playable flourishes per pane
+  ['black','dim','white'].forEach(t => {
+    const host = document.getElementById('c-' + t);
+    ['cyber','glitch','shred','burn'].forEach(e => {
+      const b = document.createElement('button');
+      b.className = 'go';
+      b.type = 'button';
+      b.textContent = e;
+      b.addEventListener('click', () => {
+        const pane = host.closest('.pane');
+        const post = pane.querySelector('.post');
+        document.documentElement.setAttribute('data-xqm-theme', t === 'white' ? 'light' : t);
+        X.setEffect(e);
+        X.playFx(post);
+      });
+      host.appendChild(b);
+    });
+  });
+
+  window.__report = () => {
+    const g = e => {
+      const host = document.getElementById('s-' + e);
+      const mark = host.querySelector('.xqm-mark-in');
+      const svg = host.querySelector('svg');
+      return {
+        stroke: getComputedStyle(mark).stroke,
+        markDur: getComputedStyle(mark).animationDuration,
+        glyphFilter: getComputedStyle(svg).filter,
+      };
+    };
+    return { count: EFFECTS.length, last: EFFECTS[EFFECTS.length - 1], black: g('black'), dim: g('dim'), white: g('white') };
+  };
+})();
+</script>
+</body></html>
