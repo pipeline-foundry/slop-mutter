@@ -71,20 +71,44 @@
   };
   // Beat map: ms after exit start before the verdict word lands, so each
   // label hits with its effect's impact frame instead of frame zero.
+  // Tuned to the ceremony windows (1000ms profile / 720ms skip) and each
+  // effect's own choreography: bonk waits for the hammer, blackhole for the
+  // collapse, shred for the strips, bruh for the end of the sigh.
   var FX_LABEL_BEAT = {
     fatality: 150,
     toasty: 90,
-    bonk: 110,
-    stamp: 120,
+    bonk: 170,
+    stamp: 160,
     ratio: 220,
-    bruh: 250,
-    yeet: 150,
-    blackhole: 180,
-    shred: 200,
+    bruh: 320,
+    yeet: 170,
+    blackhole: 230,
+    shred: 380,
     confetti: 70,
     glitch: 180,
-    cyber: 240,
+    cyber: 260,
   };
+  // Lower-third chyron copy: every exit is a produced event, so every
+  // event closes with a broadcast credit strip of its own. [kicker, caption].
+  var FX_TICKER = {
+    fade: ["ARCHIVE", "DOCKET 86-B \u00B7 SEALED BY ORDER OF THE FEED"],
+    fold: ["MAILROOM", "RETURN TO SENDER \u00B7 NO FORWARDING ADDRESS"],
+    slide: ["DEPARTURES", "PLATFORM 0 \u00B7 ONE WAY \u00B7 NO RETURN"],
+    fatality: ["ARENA", "SLOP KOMBAT \u00B7 BEST OF ONE \u00B7 NO REMATCH"],
+    toasty: ["KITCHEN", "ORDER UP \u00B7 WELL DONE \u00B7 COMPLIMENTS TO NO ONE"],
+    bonk: ["ANATOMY", "IMPACT REPORT: CRANIAL \u00B7 PROGNOSIS: SILENCE"],
+    stamp: ["BUREAU", "FORM 86-B \u00B7 DENIED \u00B7 FILE UNDER: NEVER"],
+    ratio: ["COURT", "THE FEED VS. THIS POST \u00B7 VERDICT: GUILTY"],
+    bruh: ["MOURNING", "A MOMENT OF SILENCE \u00B7 RESPECTFULLY"],
+    yeet: ["LAUNCH", "T-MINUS ZERO \u00B7 DESTINATION: ELSEWHERE"],
+    blackhole: ["OBSERVATORY", "MASS: ONE OPINION \u00B7 HORIZON CROSSED"],
+    shred: ["RECORDS", "CROSS-CUT \u00B7 CONFIDENTIAL \u00B7 DO NOT RECONSTRUCT"],
+    confetti: ["RSVP", "GOODBYE PARTY \u00B7 NOT INVITED BACK"],
+    popups: ["IT DESK", "47 POPUPS CLOSED \u00B7 TRY TURNING IT OFF"],
+    glitch: ["BROADCAST", "WE INTERRUPT THIS SLOP \u00B7 PLEASE STAND BY"],
+    cyber: ["TACTICAL", "TARGET ACQUIRED \u00B7 THREAT: MINIMAL \u00B7 PURGED"],
+  };
+  var FX_SKIP_TICKER = ["FEED", "MARKED NOT INTERESTED \u00B7 YOUR CALL IS FINAL"];
   var ERROR_WINDOWS = [
     ["x.com", "Something went wrong. Try muting it again."],
     ["Slop Mutter", "The post could not be saved. It has been muted anyway."],
@@ -663,6 +687,19 @@
     }
     var fx = ACTIVE_EFFECT;
 
+    // Broadcast chyron: every exit is a produced event, so every event
+    // closes with a lower-third credit strip -- live dot, kicker tag,
+    // typed caption -- with per-effect copy. Skips keep their own caption.
+    var ticker = kind === "notinterested" ? FX_SKIP_TICKER : FX_TICKER[fx];
+    if (ticker) {
+      var chyronStrip = layer("xqm-chyron");
+      var chyronKick = document.createElement("b");
+      chyronKick.textContent = ticker[0];
+      var chyronText = document.createElement("span");
+      chyronText.textContent = ticker[1];
+      chyronStrip.append(chyronKick, chyronText);
+    }
+
     if (kind === "profile") {
       ghost.classList.add("xqm-action-profile");
       meta((screenName ? "@" + screenName + " " : "") + "MUTED");
@@ -689,13 +726,26 @@
       ghost.classList.add("xqm-action-skip");
       meta("SKIPPED", "right");
       layer("xqm-skip-swipe");
+      // The post is torn off the feed: a perforation line scores the right
+      // edge, then chevrons march it out. Deliberately lighter than the
+      // profile ceremony -- a skip is a wave-off, not an erasure.
+      layer("xqm-perforation");
+      for (var chi = 0; chi < 3; chi++) {
+        var chev = layer("xqm-skip-chevron");
+        chev.textContent = "\u00BB";
+        chev.style.setProperty("--i", chi);
+      }
     }
 
     // Effect-specific staging: each exit is a produced moment with its own
     // anticipation / hit / verdict / exit beats -- never the same clone
     // transform with a label swap. All layers are reduced-motion safe.
     if (fx === "fade") {
-      // Classified file: ink bars sweep over the content line by line.
+      // Classified file: a manila exhibit tab drops in, the content is
+      // redacted line by line under a diagonal CLASSIFIED watermark, then
+      // the docket is sealed.
+      layer("xqm-file-tab").textContent = "EXHIBIT A";
+      layer("xqm-classified").textContent = "CLASSIFIED";
       var rpr = ghost.__xqmRect || { width: 360, height: 180 };
       var rCount = Math.max(3, Math.min(8, Math.round(rpr.height / 72)));
       var rWids = [72, 84, 54, 78, 62, 88, 48, 70];
@@ -706,11 +756,22 @@
         rbar.style.width = rWids[ri % rWids.length] + "%";
       }
     } else if (fx === "fold") {
-      // Crease score burns in, the corner turns, the page folds away.
+      // Dead-letter office: an airmail border frames the post, a wax seal
+      // is pressed onto it, the crease burns in, the corner turns, and the
+      // letter is filed away.
+      layer("xqm-airmail");
+      layer("xqm-wax-seal").textContent = "SM";
       layer("xqm-fold-crease");
       layer("xqm-fold-corner");
     } else if (fx === "slide") {
-      // Wind-up against the right wall, then launched off the left edge.
+      // Departures hall: the post is announced on a split-flap board, then
+      // wind-up against the right wall, then launched off the left edge.
+      var board = layer("xqm-departures");
+      var boardHead = document.createElement("b");
+      boardHead.textContent = "DEPARTURES";
+      var boardFlap = document.createElement("span");
+      boardFlap.textContent = "GONE \u00B7 GATE 0 \u00B7 NO RETURN";
+      board.append(boardHead, boardFlap);
       var sTop = [30, 44, 58, 72], sWid = [34, 52, 28, 42];
       for (var si = 0; si < 4; si++) {
         var st = layer("xqm-slide-streak");
@@ -719,19 +780,29 @@
         st.style.width = sWid[si] + "%";
       }
     } else if (fx === "fatality") {
-      // Arcade KO: arena dims, impact star + flash land, life bar drains
-      // in discrete ticks, the post slumps out of frame.
+      // Full arcade KO broadcast: HUD brackets snap onto the corners, the
+      // arena dims, impact star + flash land, the life bar drains in
+      // discrete ticks, and FLAWLESS VICTORY seals it after the meter empties.
       meta("FINISH HIM", "right");
+      ["tl", "tr", "bl", "br"].forEach(function (pos) {
+        layer("xqm-hud-corner xqm-hud-" + pos);
+      });
       layer("xqm-fx-dim");
       layer("xqm-fx-flash");
       layer("xqm-impact-star");
       var lifebar = layer("xqm-lifebar");
       lifebar.appendChild(document.createElement("i"));
+      layer("xqm-victory").textContent = "FLAWLESS VICTORY";
     } else if (fx === "toasty") {
-      // Toasted: warm wash floods, embers rise, smoke drifts up, the post
-      // shrivels and curls out.
+      // Kitchen send-off: grill-grate shadows close over the post, a
+      // doneness meter fills, embers and smoke rise, and the oven timer
+      // DINGs just before the shrivel and curl.
       layer("xqm-toasty-glow");
-      for (var ei = 0; ei < 12; ei++) {
+      layer("xqm-grate");
+      var crust = layer("xqm-crust");
+      crust.appendChild(document.createElement("i"));
+      layer("xqm-ding").textContent = "DING!";
+      for (var ei = 0; ei < 10; ei++) {
         var epr = ghost.__xqmRect || { width: 360, height: 180 };
         var ember = layer("xqm-ember-bit");
         ember.style.left = (8 + Math.random() * 84) + "%";
@@ -746,14 +817,20 @@
         wisp.style.setProperty("--i", wi);
       }
     } else if (fx === "bonk") {
-      // Comic hammer: wind-up stretch, splat squash with shock ring and
-      // speedlines, jelly rebound, knock-down exit.
+      // Comic-panel KO: a mallet swings in from above and slams on the hit
+      // beat, splat squash with shock ring and speedlines, jelly rebound,
+      // knock-down exit.
+      var hammer = layer("xqm-bonk-hammer");
+      hammer.appendChild(document.createElement("i"));
       layer("xqm-fx-speedlines");
       layer("xqm-impact-star");
       layer("xqm-shock-ring");
     } else if (fx === "stamp") {
-      // Officially denied: ink splatter bursts, a filing barcode rises, the
-      // post is stamped flat twice before being filed away.
+      // Officially denied: a bureau letterhead lands on the masthead, ink
+      // splatter bursts, a filing barcode rises, the post is stamped flat
+      // twice and gets a side tab before being filed away.
+      layer("xqm-letterhead").textContent = "BUREAU OF FEED STANDARDS \u00B7 FORM 86-B";
+      layer("xqm-side-tab").textContent = "FILED";
       layer("xqm-ink-splatter");
       var barcode = layer("xqm-barcode");
       for (var bi = 0; bi < 12; bi++) {
@@ -762,9 +839,16 @@
         barcode.appendChild(bl);
       }
     } else if (fx === "ratio") {
-      // The replies take over: a rule sweeps in, quote-cards stack up the
-      // right edge, the counter flips 0 -> L, each hit shoves the post.
+      // The replies take over: a rule sweeps in, the scoreboard reads
+      // REPLIES 999 / TAKES 0, quote-cards stack up the right edge, the
+      // counter flips 0 -> L, each hit shoves the post.
       layer("xqm-ratio-rule");
+      var score = layer("xqm-scoreboard");
+      var scoreA = document.createElement("b");
+      scoreA.textContent = "REPLIES 999";
+      var scoreB = document.createElement("span");
+      scoreB.textContent = "TAKES 0";
+      score.append(scoreA, scoreB);
       var badge = document.createElement("div");
       badge.className = "xqm-ratio-badge xqm-f-heat";
       badge.setAttribute("aria-hidden", "true");
@@ -786,26 +870,56 @@
         reply.appendChild(document.createElement("i"));
       }
     } else if (fx === "bruh") {
-      // Disappointment: one deep breath, a long deflating sigh, a pressure
-      // gauge bleeding out, and the flattest label in the set.
+      // The anti-ceremony: three silence dots land one beat apart, one deep
+      // breath, a long deflating sigh with a pressure gauge bleeding out,
+      // and the flattest label in the set. The restraint IS the event.
+      for (var di = 0; di < 3; di++) {
+        var sighDot = layer("xqm-bruh-dot");
+        sighDot.style.setProperty("--i", di);
+      }
       var pressure = layer("xqm-pressure");
       pressure.appendChild(document.createElement("i"));
     } else if (fx === "yeet") {
-      // Ballistic: crouch, launch up the arc, trail streaks, and a puff
-      // cloud where the post left the timeline.
+      // Ballistic launch: a T-3/2/1 counter flips in the corner, the pad
+      // marks the spot, then crouch, launch up the arc, trail streaks, and
+      // a puff cloud where the post left the timeline.
+      var count = layer("xqm-count");
+      for (var yi = 0; yi < 3; yi++) {
+        var tick = document.createElement("span");
+        tick.textContent = "T-" + (3 - yi);
+        count.appendChild(tick);
+      }
+      layer("xqm-launchpad");
       layer("xqm-fx-speedlines");
       layer("xqm-yeet-trail");
       layer("xqm-yeet-poof");
     } else if (fx === "blackhole") {
-      // Singularity: the frame trembles, the post spaghettifies toward the
-      // centre and is slurped through a collapsing vortex.
+      // Singularity: the frame trembles, a starfield surfaces, the post
+      // spaghettifies toward the centre and is slurped through a collapsing
+      // vortex, with an observatory plate logging the mass.
       layer("xqm-fx-dim");
+      var stars = layer("xqm-starfield");
+      var starGrad = [];
+      for (var sti = 0; sti < 12; sti++) {
+        var bigStar = Math.random() < 0.3;
+        starGrad.push(
+          "radial-gradient(circle at " + (6 + Math.random() * 88).toFixed(1) + "% " +
+          (8 + Math.random() * 84).toFixed(1) + "%, var(--xqm-star, rgb(255 255 255 / 0.85)) 0 " +
+          (bigStar ? "1.5px" : "1px") + ", transparent " + (bigStar ? "2.2px" : "1.7px") + ")"
+        );
+      }
+      stars.style.backgroundImage = starGrad.join(", ");
+      layer("xqm-nmass").textContent = "MASS: ONE (1) OPINION";
       layer("xqm-fx-vortex");
       layer("xqm-suck-ring");
     } else if (fx === "shred") {
-      // The shredder mouth opens, cutter lines rattle down, the post is
-      // dragged below the slot and paper strips flutter after it.
+      // The shredder mouth opens, status LEDs flip from green to red while
+      // a FEEDING tag blinks, cutter lines rattle down, the post is dragged
+      // below the slot and paper strips flutter after it.
       layer("xqm-shred-slot");
+      var leds = layer("xqm-shred-leds");
+      leds.appendChild(document.createElement("span"));
+      layer("xqm-shred-status").textContent = "FEEDING";
       for (var shi = 0; shi < 8; shi++) {
         var cut = layer("xqm-shred-line");
         cut.style.left = (7 + shi * 12) + "%";
@@ -819,12 +933,26 @@
         strip.style.setProperty("--drop", Math.round(Math.max(28, Math.min(spr.height * 0.3, 140))) + "px");
       }
     } else if (fx === "confetti") {
-      // Celebration: squash, pop, mixed-shape confetti rain, dashed
+      // Goodbye party: bunting drops from the top rail, balloons rise with
+      // swaying strings, squash, pop, mixed-shape confetti rain, dashed
       // birthday-card verdict.
       layer("xqm-party-burst");
       var colors = ["#f0abfc", "#f472b6", "#fcd34d", "#67e8f9", "#4ade80", "#fb923c"];
+      var bunting = layer("xqm-bunting");
+      for (var fi = 0; fi < 6; fi++) {
+        var flag = document.createElement("i");
+        flag.style.setProperty("--i", fi);
+        bunting.appendChild(flag);
+      }
+      for (var bli = 0; bli < 3; bli++) {
+        var balloon = layer("xqm-balloon");
+        balloon.style.setProperty("--i", bli);
+        balloon.style.left = (10 + bli * 36) + "%";
+        balloon.style.background = colors[(bli + 1) % colors.length];
+        balloon.style.color = colors[(bli + 1) % colors.length];
+      }
       var cpr = ghost.__xqmRect || { width: 360, height: 180 };
-      var cCount = Math.max(24, Math.min(52, Math.round((cpr.width * cpr.height) / 2600)));
+      var cCount = Math.max(22, Math.min(32, Math.round((cpr.width * cpr.height) / 3400)));
       for (var ci = 0; ci < cCount; ci++) {
         var bit = layer("xqm-confetti-bit");
         bit.style.left = (4 + Math.random() * 92) + "%";
@@ -867,10 +995,21 @@
       ghost.appendChild(stack);
       var bsod = layer("xqm-bsod");
       bsod.textContent = "OUT OF PATIENCE \u00B7 0x5L0P";
+      // A whole dying desktop: the taskbar rises last, so the scene is a
+      // machine giving up, not just windows stacking.
+      var taskbar = layer("xqm-taskbar");
+      var startChip = document.createElement("b");
+      startChip.textContent = "Start";
+      var trayChip = document.createElement("span");
+      trayChip.textContent = "MUTED";
+      taskbar.append(startChip, trayChip);
     } else if (fx === "glitch") {
-      // Signal death: RGB tears, scanline noise, a chromatic-split verdict,
-      // a horizontal de-sync wipe.
+      // Signal death: RGB tears, scanline noise, a broadcast test card
+      // snaps in with a NO SIGNAL tag, a chromatic-split verdict, and a
+      // horizontal de-sync wipe.
       layer("xqm-fx-scanlines");
+      layer("xqm-testcard");
+      layer("xqm-nosignal").textContent = "NO SIGNAL";
       var gTop = [24, 48, 70];
       for (var gi = 0; gi < 3; gi++) {
         var gbar = layer("xqm-glitch-bar");
@@ -878,10 +1017,13 @@
         gbar.style.top = gTop[gi] + "%";
       }
     } else if (fx === "cyber") {
-      // Lock-on: reticle corners snap in, two scan passes sweep, a readout
-      // types out the subject, then the data is deleted column by column.
+      // Lock-on: a tactical HUD titlebar types in, reticle corners snap on,
+      // two scan passes sweep, a readout types out the subject, corner data
+      // blocks tick, then the data is deleted column by column.
       layer("xqm-fx-scanlines");
       layer("xqm-reticle");
+      layer("xqm-hud-title").textContent = "XQM/TACTICAL v2.1";
+      layer("xqm-hud-data").textContent = "AZ 042 \u00B7 EL 880 \u00B7 SIG 98%";
       layer("xqm-scanbeam");
       layer("xqm-scanbeam xqm-scanbeam-2");
       var readout = layer("xqm-cyber-readout");
@@ -1077,7 +1219,9 @@
 
       const removesPost = kind === "profile" || kind === "notinterested";
       const liveExit = !!EFFECT_FX[ACTIVE_EFFECT];
-      const exitMs = kind === "notinterested" ? 680 : 880;
+      // Grand ceremony window: profile exits get a full three-act staging
+      // (summons, verdict, send-off); the skip stays a beat snappier.
+      const exitMs = kind === "notinterested" ? 720 : 1000;
       // Snapshot BEFORE the click: Not interested removes the post
       // synchronously during the click dispatch, so a later snapshot is gone.
       if (removesPost) ghost = snapshotForExit(article);
@@ -1100,7 +1244,7 @@
           kind,
           screenName
         );
-        const lead = kind === "notinterested" ? exitMs - 20 : 330;
+        const lead = kind === "notinterested" ? exitMs - 20 : 430;
         await new Promise(function (resolve) { window.setTimeout(resolve, lead); });
       }
 
