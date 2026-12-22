@@ -640,17 +640,28 @@
     var cls = EFFECT_FX[ACTIVE_EFFECT];
     if (!cls) { removeGhost(ghost); return; }
     if (reducedMotion()) { removeGhost(ghost); return; }
-    if (!ghost.isConnected) document.body.appendChild(ghost);
+    // Append to <html> rather than <body>: if a host page puts a transform or
+    // containment on body, a fixed-position child of body is positioned and
+    // clipped relative to body instead of the viewport.
+    if (!ghost.isConnected) document.documentElement.appendChild(ghost);
 
     // Add the exit classes so the CSS keyframes start on the same clock.
     ghost.classList.add("xqm-fx", cls, "xqm-f-" + (EFFECT_FAMILY[ACTIVE_EFFECT] || "none"));
-    // Belt-and-braces inline animation: survives any staging/CSS refresh race
-    // and guarantees the clone is visible at the exact old rect.
+    // Belt-and-braces inline animation/positioning: survives any staging/CSS
+    // refresh race and guarantees the clone is visible at the exact old rect.
     var dur = durationMs || (ACTIVE_EFFECT === "fold" ? 260 : ACTIVE_EFFECT === "slide" ? 220 : 240);
-    ghost.style.position = "fixed";
-    ghost.style.visibility = "visible";
-    ghost.style.display = "block";
-    ghost.style.zIndex = "2147483000";
+    var rect = ghost.__xqmRect;
+    var pin = function (prop, value) { ghost.style.setProperty(prop, String(value), "important"); };
+    pin("position", "fixed");
+    pin("visibility", "visible");
+    pin("display", "block");
+    pin("z-index", "2147483646");
+    if (rect) {
+      pin("top", rect.top + "px");
+      pin("left", rect.left + "px");
+      pin("width", rect.width + "px");
+      pin("height", rect.height + "px");
+    }
     ghost.style.animationName = cls;
     ghost.style.animationDuration = dur + "ms";
     ghost.style.animationTimingFunction = "cubic-bezier(0.3, 0.7, 0.2, 1)";
@@ -662,7 +673,14 @@
       stamp.textContent = verdict;
       ghost.appendChild(stamp);
     }
-    if (DEBUG) console.log("[slop-mutter debug] exit", { effect: ACTIVE_EFFECT, dur: dur, verdict: verdict, rect: ghost.__xqmRect });
+    window.__xqm.lastExit = {
+      effect: ACTIVE_EFFECT,
+      dur: dur,
+      verdict: verdict,
+      rect: rect,
+      style: ghost.getAttribute("style"),
+    };
+    if (DEBUG) console.log("[slop-mutter debug] exit", window.__xqm.lastExit);
 
     var timer = 0;
     var onEnd = function (event) {

@@ -21,7 +21,7 @@ canvas/particle runtime in the package.
 
 Name: Slop Mutter
 
-Summary: AI slop is getting out of hand. Slop Mutter adds one-click Mute profile, Mute conversation, and Not interested buttons next to the three-dots menu on X posts. Free, open source, no data collected.
+Summary: AI slop is getting out of hand. Slop Mutter adds one-click Mute profile, Mute conversation, and Not interested buttons next to the three-dots menu on X posts. Free to use for personal non-commercial use, source-available, no data collected.
 
 Description:
 AI slop is getting out of hand. Slop Mutter adds three one-click action
@@ -49,17 +49,14 @@ conversation mute leaves the post in place with a quiet frame ring,
 bell/slash badge and top underline. Reduced-motion settings remove the motion
 and keep the confirmation toast.
 
-The core buttons are free forever, including all fixes. The extension makes no
-network calls, includes no analytics or tracking, and collects no data. The
-toolbar popup stores the selected effect name only in x.com's own
-localStorage on the user's device (key `xqm:effect:v2`), never in extension
-storage. Source is unminified in the submission package and in the public
-repository.
-
-Slop Mutter is maintained by one person in spare time. If it saves you
-time, voluntary support via GitHub Sponsors helps keep it maintained
-through X's frequent layout changes:
-https://github.com/sponsors/Jorge-Mouta
+The core buttons are free to use for personal, non-commercial purposes,
+including all fixes. Slop Mutter is source-available, not open source: use is
+permitted for personal, non-commercial purposes only, and redistribution,
+publication, sale, or commercial/profit use is not permitted. See LICENSE. The
+extension makes no network calls, includes no analytics or tracking, and
+collects no data. The toolbar popup stores the selected effect name only in
+x.com's own localStorage on the user's device (key `xqm:effect:v2`), never in
+extension storage. Source is unminified in the submission package.
 
 Permissions justification:
 Host access to x.com and twitter.com is required so the content script

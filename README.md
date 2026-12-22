@@ -136,27 +136,13 @@ registration fee); until then Chrome/Edge users install manually as above.
 Microsoft Edge Add-ons submission is free and uses the same Chrome zip if
 that route is wanted later.
 
-## Support / monetization
-
-Slop Mutter is MIT-licensed and free, with no ads, trackers, or network
-calls. The core buttons - and all bug and security fixes - stay free
-forever; that boundary will not move.
-
-Sustainability plan, in order:
-
-1. Voluntary GitHub Sponsors support:
-   https://github.com/sponsors/Jorge-Mouta - Slop Mutter is maintained by
-   one person in spare time, and sponsorships fund keeping up with X
-   layout changes.
-2. Only if usage warrants it, an optional one-time-unlock Pro add-on for
-   convenience features (for example synced mute lists or auto-mute
-   rules) sold outside the stores. The free core is never paywalled,
-   slowed, or nagged to upsell it.
-
-Explicitly rejected: advertising or sponsor slots inside the extension
-(it injects into someone else's product), telemetry, and dark-pattern
-upsells of any kind.
-
 ## License
 
-MIT - see LICENSE.
+Slop Mutter is **source-available, not open source**. It is open to personal,
+non-commercial use only: you may view, run, and use it for yourself, but you
+may not distribute, publish, share, sublicense, sell, or use it or any
+derivative for commercial purposes or to generate revenue or profit. See
+`LICENSE` for the full terms.
+
+The extension makes no network calls, includes no analytics or tracking, and
+collects no data.
