@@ -1606,6 +1606,17 @@ if (ACTIVE_EFFECT === 'burn') {
 
   // </icons:fx>
 
+  function releaseCaretFocus(caret) {
+    if (!caret) return;
+    const blurIfFocused = () => {
+      if (caret.isConnected && document.activeElement === caret) caret.blur();
+    };
+    blurIfFocused();
+    window.setTimeout(blurIfFocused, 0);
+    window.setTimeout(blurIfFocused, 120);
+    window.setTimeout(blurIfFocused, 300);
+  }
+
   async function runMute(button, kind, article) {
     const caret = caretForArticle(article);
     if (!caret || button.disabled) return;
@@ -1646,6 +1657,10 @@ if (ACTIVE_EFFECT === 'burn') {
       }
 
       clickElement(item);
+      // X can restore keyboard focus to the ... trigger when the menu closes;
+      // because the menu was opened programmatically that shows a focus ring
+      // around the dots. Release it once the menu action has been dispatched.
+      releaseCaretFocus(caret);
       if (liveExit && kind !== "conversation") {
         article.classList.add("xqm-live-exit");
       }
@@ -1686,6 +1701,7 @@ if (ACTIVE_EFFECT === 'burn') {
       // now, or a failed mute would leave a copy of the post pinned on screen.
       if (ghost && !exitStarted) removeGhost(ghost);
       if (article && article.isConnected) article.classList.remove("xqm-live-exit");
+      releaseCaretFocus(caret);
       button.disabled = false;
     }
   }
