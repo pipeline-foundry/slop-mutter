@@ -97,6 +97,8 @@ when releasing.
   Serve with `python -m http.server 8137` from the repo root and open
   `http://127.0.0.1:8137/previews/`.
 - `FX.md` - animation/FX architecture and verification record.
+- `docs/art-direction.md` - cultural art direction: The Feed Tribunal, stamp
+  verdicts, old-web/timeline layers, palette/type/motion rules.
 - `.skills-lock.json` - SkillHall pins for the audit/research skills used on
   this repo.
 

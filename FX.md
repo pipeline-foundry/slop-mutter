@@ -3,7 +3,8 @@
 Branch: `feature/mute-fx` (main stays at the shipped `0.1.1`, commit `19307ed`).
 
 This file records the FX layer as it exists now, what is measured, and what is
-still open. Verified claims cite files or the live capture in
+still open. Cultural direction (tone, references, stamp verdicts, anti-patterns)
+lives in `docs/art-direction.md`. Verified claims cite files or the live capture in
 `docs/live-mute-findings.md`; everything else is marked not verified.
 
 ---

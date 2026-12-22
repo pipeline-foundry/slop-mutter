@@ -1564,7 +1564,7 @@ if (ACTIVE_EFFECT === 'burn') {
     }, 460);
   }
 
-  function playExitFx(ghost, durationMs) {
+  function playExitFx(ghost, durationMs, verdict) {
     if (!ghost) return;
     var cls = EFFECT_FX[ACTIVE_EFFECT];
     if (!cls) { removeGhost(ghost); return; }
@@ -1575,6 +1575,13 @@ if (ACTIVE_EFFECT === 'burn') {
     // the canvas choreography start on the same clock.
     ghost.classList.add("xqm-fx", cls, "xqm-f-" + (EFFECT_FAMILY[ACTIVE_EFFECT] || "none"));
     if (durationMs) ghost.style.animationDuration = durationMs + "ms";
+    if (verdict) {
+      var stamp = document.createElement("div");
+      stamp.className = "xqm-verdict xqm-f-heat";
+      stamp.setAttribute("aria-hidden", "true");
+      stamp.textContent = verdict;
+      ghost.appendChild(stamp);
+    }
 
     // The clone is pinned to the post's exact rect, so those bounds are the
     // bounds the debris should originate from.
@@ -1679,7 +1686,11 @@ if (ACTIVE_EFFECT === 'burn') {
         hiddenVisibility = article.style.visibility;
         article.style.visibility = "hidden";
         exitStarted = true;
-        playExitFx(ghost, kind === "notinterested" ? 200 : 480);
+        playExitFx(
+          ghost,
+          kind === "notinterested" ? 200 : 480,
+          kind === "notinterested" ? "NOT INTERESTED" : "MUTED"
+        );
       }
       if (kind !== "notinterested") {
         await confirmIfDialogAppears(article, menu);
