@@ -41,7 +41,7 @@
 
   // Primary selectors, with fallbacks in case X renames its testids: any
   // <article> post, and the header "More options" button by aria-label.
-  const ARTICLE = 'article[data-testid="tweet"], article';
+  const ARTICLE = 'article[data-testid="tweet"], article, [role="article"]';
   const CARET = '[data-testid="caret"], button[aria-label="More options"]';
   // Rebuilt x-web app: no data-testid hooks at all. Posts are plain
   // <article>s and the author group is an anchor-to-hovered-child block
@@ -295,7 +295,7 @@
   function isHeaderCaret(caret, article) {
     const authorAnchor = authorAnchorForArticle(article);
     let el = caret.parentElement;
-    for (let level = 0; el && el !== article && level < 4; level++) {
+    for (let level = 0; el && el !== article && level < 8; level++) {
       if (el.querySelector('[data-testid="User-Name"] a[href]')) return true;
       if (authorAnchor && el.contains(authorAnchor)) return true;
       el = el.parentElement;
@@ -327,7 +327,7 @@
       if (el.querySelector('svg use[href^="#icon-verified"], [aria-label="Verified account"]')) return false;
       if (handleNode && !(handleNode.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) return false;
       let node = el.parentElement;
-      for (let level = 0; node && node !== article && level < 5; level++) {
+      for (let level = 0; node && node !== article && level < 8; level++) {
         if (node.contains(author)) return true;
         node = node.parentElement;
       }
@@ -1189,7 +1189,11 @@
     if (!article) return;
     if (!isHeaderCaret(caret, article)) return;
     const authorAnchor = authorAnchorForArticle(article);
-    if (!article.querySelector('[data-testid="User-Name"] a[href]') && !authorAnchor) return;
+    const hasAuthor =
+      article.querySelector('[data-testid="User-Name"] a[href]') ||
+      authorAnchor ||
+      screenNameFromArticle(article);
+    if (!hasAuthor) return;
 
     const wrapper = caret.parentElement;
     if (!wrapper) return;
