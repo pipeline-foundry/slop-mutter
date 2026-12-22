@@ -317,8 +317,11 @@
   // with the author group. Engagement buttons are excluded by attribute.
   function structuralMenuButton(article) {
     const author = authorAnchorForArticle(article);
-    if (!author) return null;
-    const handleNode = handleNodeIn(author);
+    // Live/video cards can lack AUTHOR_ANCHOR/a[href]; use the visible @handle
+    // span as the header anchor instead of giving up.
+    const handleNode = author ? handleNodeIn(author) : handleNodeIn(article);
+    const headerAnchor = author || handleNode;
+    if (!headerAnchor) return null;
     const candidates = [...article.querySelectorAll('button[aria-haspopup], [role="button"][aria-haspopup]')].filter((el) => {
       if (el.closest(ARTICLE) !== article) return false;
       if (el.getAttribute("data-engagement-action") || el.closest("[data-engagement-action]")) return false;
@@ -337,7 +340,7 @@
       if (handleNode && !(handleNode.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) return false;
       let node = el.parentElement;
       for (let level = 0; node && node !== article && level < 8; level++) {
-        if (node.contains(author)) return true;
+        if (node.contains(headerAnchor)) return true;
         node = node.parentElement;
       }
       return false;
