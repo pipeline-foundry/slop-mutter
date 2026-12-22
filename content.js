@@ -784,6 +784,97 @@
         ghost.appendChild(bit);
       }
     }
+    // Effect-specific set pieces so every theme is a produced moment, not a
+    // label swap. Small DOM layers, all reduced-motion safe.
+    function layer(cls) {
+      var el = document.createElement("div");
+      el.className = cls;
+      el.setAttribute("aria-hidden", "true");
+      ghost.appendChild(el);
+      return el;
+    }
+    if (ACTIVE_EFFECT === "fade") {
+      var rTop = [38, 52, 66], rWid = [72, 84, 54];
+      for (var ri = 0; ri < 3; ri++) {
+        var rbar = layer("xqm-redact-bar");
+        rbar.style.setProperty("--i", ri);
+        rbar.style.top = rTop[ri] + "%";
+        rbar.style.width = rWid[ri] + "%";
+      }
+    } else if (ACTIVE_EFFECT === "fold") {
+      layer("xqm-fold-crease");
+      layer("xqm-fold-corner");
+    } else if (ACTIVE_EFFECT === "slide") {
+      var sTop = [30, 44, 58, 72], sWid = [34, 52, 28, 42];
+      for (var si = 0; si < 4; si++) {
+        var st = layer("xqm-slide-streak");
+        st.style.setProperty("--i", si);
+        st.style.top = sTop[si] + "%";
+        st.style.width = sWid[si] + "%";
+      }
+    } else if (ACTIVE_EFFECT === "fatality") {
+      layer("xqm-impact-star");
+      var lifebar = layer("xqm-lifebar");
+      lifebar.appendChild(document.createElement("i"));
+    } else if (ACTIVE_EFFECT === "toasty") {
+      for (var ei = 0; ei < 12; ei++) {
+        var ember = layer("xqm-ember-bit");
+        ember.style.left = (8 + Math.random() * 84) + "%";
+        ember.style.setProperty("--dx", Math.round((Math.random() - 0.5) * 50) + "px");
+        ember.style.setProperty("--delay", Math.round(Math.random() * 120) + "ms");
+        ember.style.setProperty("--d", (380 + Math.round(Math.random() * 200)) + "ms");
+      }
+    } else if (ACTIVE_EFFECT === "bonk") {
+      layer("xqm-impact-star");
+      layer("xqm-shock-ring");
+    } else if (ACTIVE_EFFECT === "stamp") {
+      layer("xqm-ink-splatter");
+      var barcode = layer("xqm-barcode");
+      for (var bi = 0; bi < 12; bi++) {
+        var bl = document.createElement("i");
+        bl.style.height = (6 + Math.floor(Math.random() * 12)) + "px";
+        barcode.appendChild(bl);
+      }
+    } else if (ACTIVE_EFFECT === "ratio") {
+      for (var rri = 0; rri < 3; rri++) {
+        var reply = layer("xqm-ratio-reply");
+        reply.style.setProperty("--i", rri);
+        reply.appendChild(document.createElement("b"));
+        reply.appendChild(document.createElement("span"));
+      }
+    } else if (ACTIVE_EFFECT === "bruh") {
+      var pressure = layer("xqm-pressure");
+      pressure.appendChild(document.createElement("i"));
+    } else if (ACTIVE_EFFECT === "yeet") {
+      layer("xqm-yeet-trail");
+    } else if (ACTIVE_EFFECT === "blackhole") {
+      layer("xqm-suck-ring");
+    } else if (ACTIVE_EFFECT === "shred") {
+      for (var shi = 0; shi < 8; shi++) {
+        var cut = layer("xqm-shred-line");
+        cut.style.left = (7 + shi * 12) + "%";
+        cut.style.setProperty("--i", shi);
+      }
+      for (var spi = 0; spi < 6; spi++) {
+        var strip = layer("xqm-paper-strip");
+        strip.style.left = (8 + spi * 14) + "%";
+        strip.style.setProperty("--i", spi);
+      }
+    } else if (ACTIVE_EFFECT === "confetti") {
+      layer("xqm-party-burst");
+    } else if (ACTIVE_EFFECT === "popups") {
+      layer("xqm-fake-cursor");
+    } else if (ACTIVE_EFFECT === "glitch") {
+      var gTop = [24, 48, 70];
+      for (var gi = 0; gi < 3; gi++) {
+        var gbar = layer("xqm-glitch-bar");
+        gbar.style.setProperty("--i", gi);
+        gbar.style.top = gTop[gi] + "%";
+      }
+    } else if (ACTIVE_EFFECT === "cyber") {
+      layer("xqm-reticle");
+      layer("xqm-scanbeam");
+    }
   }
 
   function playExitFx(ghost, durationMs, verdict, kind, screenName) {
