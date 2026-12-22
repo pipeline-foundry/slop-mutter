@@ -7,13 +7,31 @@
     "skills": 146
   },
   "skills": {
-    "research/deep-research-protocol": {
+    "arts/creative-concept-ideator": {
       "version": "1.0.0",
-      "skill_md_sha256": "10ef94cffb506a2c281b7f8e124ec80feef2371e9e08cd26fa55b890eabfde7c",
-      "archive_sha256": "72208ee3bbaa1240b0de0b57f23626524c3eeb1cf0493d8497f27322e6f1765e",
-      "archive_url": "archives/research/deep-research-protocol.zip",
+      "skill_md_sha256": "a2ebf9c35dffc60458d2b1a6ffc87e96da18bf72384d09a9b20f29d39f56370c",
+      "archive_sha256": "c9735b724e10f977c27dfc661b2726cdf7b87f03e42d12100130ff97c8b1fe74",
+      "archive_url": "archives/arts/creative-concept-ideator.zip",
       "matched_needs": [
-        "decision-grade cultural research"
+        "creative concept ideation"
+      ]
+    },
+    "arts/editorial-typography-architect": {
+      "version": "1.0.0",
+      "skill_md_sha256": "244e3f449b62f490dbaa91b3d5afb08370d8ca63c67756cd141ee2e43dcf8a08",
+      "archive_sha256": "4d7618c363bb7b49d14adb25fcd7d8c2edf2064ca6ad865a4e3857229abdb85d",
+      "archive_url": "archives/arts/editorial-typography-architect.zip",
+      "matched_needs": [
+        "editorial typography"
+      ]
+    },
+    "arts/storyboard-sequence-director": {
+      "version": "1.0.0",
+      "skill_md_sha256": "b3f1f722e4ba3896f656c60d339e927ea306cc0f54aa88215e1790dda6030f13",
+      "archive_sha256": "2f02fcd0909c18f1edc44f8e1c8f0202496c2f88f0732dfe9405b36b6f5576f7",
+      "archive_url": "archives/arts/storyboard-sequence-director.zip",
+      "matched_needs": [
+        "storyboard timing"
       ]
     },
     "arts/project-art-director": {
@@ -23,24 +41,6 @@
       "archive_url": "archives/arts/project-art-director.zip",
       "matched_needs": [
         "art direction"
-      ]
-    },
-    "design/brand-identity-architect": {
-      "version": "1.0.0",
-      "skill_md_sha256": "fabd4b805171e01fd66f9e42137586a877ee63ee96e30bbb0a23362d14398c16",
-      "archive_sha256": "5b49790ed82758fe9a26d6ff86a78e209cc7472af7be701e678d6092c2e2e537",
-      "archive_url": "archives/design/brand-identity-architect.zip",
-      "matched_needs": [
-        "brand identity voice"
-      ]
-    },
-    "writing/developer-copy-editor": {
-      "version": "1.0.0",
-      "skill_md_sha256": "8ac314359fc9f52d47cd5f28a816c6d1ed89d515d0767113467eb391df0dbc80",
-      "archive_sha256": "c866a07bc43d38d6ee5563a71440d5edfd7e717f4c2f22f02c669add574ce3fc",
-      "archive_url": "archives/writing/developer-copy-editor.zip",
-      "matched_needs": [
-        "anti-slop developer copy"
       ]
     },
     "design/visual-signature-designer": {
@@ -57,20 +57,18 @@
     "max_skills": 5,
     "max_tokens": 10000,
     "selected_skills": 5,
-    "estimated_tokens": 8730
+    "estimated_tokens": 6230
   },
   "rotated": {
     "from": [
-      "design/ui-craft-details",
-      "design/ux-accessibility-auditor",
-      "design/ui-architecture-designer",
-      "ops/worker-task-delegator"
-    ],
-    "to": [
       "research/deep-research-protocol",
-      "arts/project-art-director",
       "design/brand-identity-architect",
       "writing/developer-copy-editor"
+    ],
+    "to": [
+      "arts/creative-concept-ideator",
+      "arts/editorial-typography-architect",
+      "arts/storyboard-sequence-director"
     ]
   }
 }
