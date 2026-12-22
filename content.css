@@ -635,14 +635,27 @@
      effect is "off" and no family applies. */
   background: var(--xqm-effect-ink, var(--xqm-accent));
   opacity: 0;
-  animation: xqm-marker 1.8s ease-out forwards;
+  animation: xqm-marker 420ms ease-out forwards;
   pointer-events: none;
 }
 @keyframes xqm-marker {
   0%   { opacity: 0; transform: scaleX(0.2); }
-  18%  { opacity: 0.9; transform: scaleX(1); }
-  70%  { opacity: 0.9; transform: scaleX(1); }
+  20%  { opacity: 0.9; transform: scaleX(1); }
+  72%  { opacity: 0.9; transform: scaleX(1); }
   100% { opacity: 0; transform: scaleX(1); }
+}
+
+@keyframes xqm-row-out {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-4px) scale(0.992); }
+}
+
+/* Default timeline exit: runs on the live post while X's request is in
+   flight (~500ms profile window), so X removes an already-gone row instead of
+   leaving a fixed clone over the reflowed timeline. */
+.xqm-live-exit {
+  animation: xqm-row-out 500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
 }
 
 /* Windows high-contrast mode discards custom colours entirely. The marks
@@ -721,6 +734,9 @@
   .xqm-btn,
   .xqm-toast {
     transition: none;
+  }
+  .xqm-live-exit {
+    animation: none;
   }
   /* Icon motion and post FX are decoration, never information: with motion
      reduced they are dropped entirely rather than shortened, and the toast
@@ -1051,7 +1067,7 @@
   /* Neutral on purpose: silence is the same signal whatever effect is set,
      so it inherits the post's own ink instead of the effect colour. */
   color: inherit;
-  animation: xqm-silence-out 1050ms ease-out forwards;
+  animation: xqm-silence-out 280ms ease-out forwards;
 }
 
 .xqm-silence svg {
@@ -1063,11 +1079,11 @@
 
 .xqm-silence-bell {
   transform-origin: 50% 62%;
-  animation: xqm-silence-pop 460ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  animation: xqm-silence-pop 180ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
 }
 
 .xqm-silence-wave {
-  animation: xqm-silence-wave 420ms ease-out forwards;
+  animation: xqm-silence-wave 140ms ease-out forwards;
 }
 
 .xqm-silence-slash {
@@ -1075,7 +1091,7 @@
   stroke-width: 2.4;
   stroke-dasharray: 23;
   stroke-dashoffset: 23;
-  animation: xqm-silence-slash 300ms 260ms cubic-bezier(0.6, 0, 0.9, 0.3) forwards;
+  animation: xqm-silence-slash 140ms 110ms cubic-bezier(0.6, 0, 0.9, 0.3) forwards;
 }
 
 @keyframes xqm-silence-pop {
@@ -1094,7 +1110,7 @@
 }
 
 @keyframes xqm-silence-out {
-  0%, 68% { opacity: 1; }
+  0%, 72% { opacity: 1; }
   100%    { opacity: 0; }
 }
 

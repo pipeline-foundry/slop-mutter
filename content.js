@@ -499,8 +499,8 @@
         if (!menuOpen) {
           if (!menuGoneAt) {
             menuGoneAt = Date.now();
-            graceTimer = window.setTimeout(check, 140);
-          } else if (Date.now() - menuGoneAt >= 120) {
+            graceTimer = window.setTimeout(check, 110);
+          } else if (Date.now() - menuGoneAt >= 90) {
             finish();
           }
         } else {
@@ -720,16 +720,16 @@
 
     // the sound itself, dying
     part("path", { d: "M19.4 8.4a4.6 4.6 0 0 1 0 7.2", "class": "xqm-silence-wave", style: "animation-delay:0ms" });
-    part("path", { d: "M21.6 5.6a8.2 8.2 0 0 1 0 12.8", "class": "xqm-silence-wave", style: "animation-delay:80ms" });
+    part("path", { d: "M21.6 5.6a8.2 8.2 0 0 1 0 12.8", "class": "xqm-silence-wave", style: "animation-delay:40ms" });
     part("path", { d: "M4.6 8.4a4.6 4.6 0 0 0 0 7.2", "class": "xqm-silence-wave", style: "animation-delay:0ms" });
-    part("path", { d: "M2.4 5.6a8.2 8.2 0 0 0 0 12.8", "class": "xqm-silence-wave", style: "animation-delay:80ms" });
+    part("path", { d: "M2.4 5.6a8.2 8.2 0 0 0 0 12.8", "class": "xqm-silence-wave", style: "animation-delay:40ms" });
 
     // ...cut
     part("line", { x1: "4", y1: "4", x2: "20", y2: "20", "class": "xqm-silence-slash" });
 
     wrap.appendChild(svg);
     el.appendChild(wrap);
-    fxHold(wrap, 1050);
+    fxHold(wrap, 300);
   }
 
   // ---- cultural set pieces ------------------------------------------------
@@ -1556,7 +1556,7 @@ if (ACTIVE_EFFECT === 'burn') {
       article.classList.remove("xqm-muted-marker");
       clearArticleFx(article);
       FX_ACTIVE.delete(article);
-    }, 1200);
+    }, 460);
   }
 
   function playExitFx(ghost) {
@@ -1599,7 +1599,7 @@ if (ACTIVE_EFFECT === 'burn') {
     // Color family is set on the post for the duration of the flourish so the
     // confirmation underline matches the effect, then removed with everything
     // else. A post must never keep state it did not have before the click.
-    for (var fam in { heat: 1, acid: 1, chaos: 1, force: 1, social: 1, cyber: 1, none: 1 }) {
+    for (var fam in { heat: 1, acid: 1, chaos: 1, force: 1, social: 1, cyber: 1, system: 1, none: 1 }) {
       el.classList.remove("xqm-f-" + fam);
     }
   }
@@ -1637,13 +1637,18 @@ if (ACTIVE_EFFECT === 'burn') {
         return;
       }
 
-      // Snapshot BEFORE the click: by the time the action resolves, X has
-      // already removed the post and there is nothing left to copy.
-      if (kind === "profile" || kind === "notinterested") {
+      // The default fade runs on the live post inside X's own removal window
+      // (~500ms profile API wait, ~20ms Not interested), so no fixed clone is
+      // painted over the reflowed timeline. Other effects keep the snapshot.
+      const liveExit = ACTIVE_EFFECT === "fade";
+      if (!liveExit && (kind === "profile" || kind === "notinterested")) {
         ghost = snapshotForExit(article);
       }
 
       clickElement(item);
+      if (liveExit && kind !== "conversation") {
+        article.classList.add("xqm-live-exit");
+      }
       if (kind !== "notinterested") {
         await confirmIfDialogAppears(article, menu);
       }
@@ -1658,6 +1663,9 @@ if (ACTIVE_EFFECT === 'burn') {
         // A conversation mute leaves the post on screen, so the flourish is
         // the only feedback on the post itself.
         playArticleFx(article);
+      } else if (liveExit) {
+        exitStarted = true;
+        await waitForDetach(article, kind === "notinterested" ? 250 : 900);
       } else {
         // Profile mute detaches after X's API resolves (~500ms live);
         // Not interested detaches optimistically (~20ms live). Wait for the
@@ -1677,6 +1685,7 @@ if (ACTIVE_EFFECT === 'burn') {
       // Any path that did not hand the snapshot to an animation must drop it
       // now, or a failed mute would leave a copy of the post pinned on screen.
       if (ghost && !exitStarted) removeGhost(ghost);
+      if (article && article.isConnected) article.classList.remove("xqm-live-exit");
       button.disabled = false;
     }
   }
