@@ -1561,7 +1561,7 @@ if (ACTIVE_EFFECT === 'burn') {
     }, 460);
   }
 
-  function playExitFx(ghost) {
+  function playExitFx(ghost, durationMs) {
     if (!ghost) return;
     var cls = EFFECT_FX[ACTIVE_EFFECT];
     if (!cls) { removeGhost(ghost); return; }
@@ -1571,6 +1571,7 @@ if (ACTIVE_EFFECT === 'burn') {
     // Add the exit classes before starting particles so the CSS keyframes and
     // the canvas choreography start on the same clock.
     ghost.classList.add("xqm-fx", cls, "xqm-f-" + (EFFECT_FAMILY[ACTIVE_EFFECT] || "none"));
+    if (durationMs) ghost.style.animationDuration = durationMs + "ms";
 
     // The clone is pinned to the post's exact rect, so those bounds are the
     // bounds the debris should originate from.
@@ -1588,7 +1589,7 @@ if (ACTIVE_EFFECT === 'burn') {
     timer = window.setTimeout(function () {
       ghost.removeEventListener("animationend", onEnd);
       removeGhost(ghost);
-    }, ACTIVE_EFFECT === "fade" ? 450 : 2400);
+    }, durationMs ? durationMs + 250 : 2400);
   }
   // </icons:exit>
 
@@ -1626,6 +1627,7 @@ if (ACTIVE_EFFECT === 'burn') {
     button.disabled = true;
     let ghost = null;
     let exitStarted = false;
+    let hiddenVisibility = null;
     try {
       // The native trigger shows its focus/open ring when the menu is driven
       // programmatically; keep it visually quiet while our button owns the action.
@@ -1653,21 +1655,25 @@ if (ACTIVE_EFFECT === 'burn') {
         return;
       }
 
-      // The default fade runs on the live post inside X's own removal window
-      // (~500ms profile API wait, ~20ms Not interested), so no fixed clone is
-      // painted over the reflowed timeline. Other effects keep the snapshot.
+      const removesPost = kind === "profile" || kind === "notinterested";
       const liveExit = ACTIVE_EFFECT === "fade";
-      if (!liveExit && (kind === "profile" || kind === "notinterested")) {
-        ghost = snapshotForExit(article);
-      }
+      // Snapshot BEFORE the click: Not interested removes the post
+      // synchronously during the click dispatch, so a later snapshot is gone.
+      if (removesPost) ghost = snapshotForExit(article);
 
       clickElement(item);
       // X can restore keyboard focus to the ... trigger when the menu closes;
       // because the menu was opened programmatically that shows a focus ring
       // around the dots. Release it once the menu action has been dispatched.
       releaseCaretFocus(caret);
-      if (liveExit && kind !== "conversation") {
-        article.classList.add("xqm-live-exit");
+      if (liveExit && removesPost && ghost) {
+        // Hide the live original (keeping its layout space) and play the
+        // exit clone immediately over it inside the natural action window:
+        // 480ms matches profile's API wait; 200ms for the instant dismiss.
+        hiddenVisibility = article.style.visibility;
+        article.style.visibility = "hidden";
+        exitStarted = true;
+        playExitFx(ghost, kind === "notinterested" ? 200 : 480);
       }
       if (kind !== "notinterested") {
         await confirmIfDialogAppears(article, menu);
@@ -1685,11 +1691,10 @@ if (ACTIVE_EFFECT === 'burn') {
         playArticleFx(article);
       } else if (liveExit) {
         exitStarted = true;
-        await waitForDetach(article, kind === "notinterested" ? 250 : 900);
+        await waitForDetach(article, kind === "notinterested" ? 300 : 1100);
       } else {
-        // Profile mute detaches after X's API resolves (~500ms live);
-        // Not interested detaches optimistically (~20ms live). Wait for the
-        // real detach boundary so the clone starts when the row leaves.
+        // Optional effects: wait for the real detach boundary so the clone
+        // starts exactly when the row leaves.
         exitStarted = true;
         await waitForDetach(article, kind === "notinterested" ? 350 : 700);
         playExitFx(ghost);
@@ -1705,7 +1710,9 @@ if (ACTIVE_EFFECT === 'burn') {
       // Any path that did not hand the snapshot to an animation must drop it
       // now, or a failed mute would leave a copy of the post pinned on screen.
       if (ghost && !exitStarted) removeGhost(ghost);
-      if (article && article.isConnected) article.classList.remove("xqm-live-exit");
+      if (article && article.isConnected && hiddenVisibility !== null) {
+        article.style.visibility = hiddenVisibility;
+      }
       releaseCaretFocus(caret);
       if (caret && caret.isConnected) caret.classList.remove("xqm-caret-quiet");
       button.disabled = false;

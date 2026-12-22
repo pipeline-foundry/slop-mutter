@@ -155,18 +155,7 @@
       return;
     }
 
-    // default fade runs on the live post inside X's removal window
-    if (X.active() === 'fade') {
-      post.classList.add('xqm-live-exit');
-      note.textContent = kind + ' — live post exit (fade)';
-      setTimeout(() => {
-        post.remove();
-        document.getElementById('note').textContent = kind + ' removed at ~500ms (X window)';
-      }, 500);
-      return;
-    }
-
-    // other effects remove the post and play the exit on a snapshot clone
+    // profile mute and not interested remove the post; snapshot first, like the extension
     const ghost = X.ghost(post);
     if (!ghost) { note.textContent = 'no animation (effect "off")'; return; }
     post.remove();

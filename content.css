@@ -653,19 +653,6 @@
   100% { opacity: 0; transform: scaleX(1); }
 }
 
-@keyframes xqm-row-out {
-  0%   { opacity: 1; transform: translateY(0) scale(1); }
-  100% { opacity: 0; transform: translateY(-4px) scale(0.992); }
-}
-
-/* Default timeline exit: runs on the live post while X's request is in
-   flight (~500ms profile window), so X removes an already-gone row instead of
-   leaving a fixed clone over the reflowed timeline. */
-.xqm-live-exit {
-  animation: xqm-row-out 500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  pointer-events: none;
-}
-
 /* Windows high-contrast mode discards custom colours entirely. The marks
    must still be visible there, so they fall back to the system ink rather
    than disappearing. */
@@ -742,9 +729,6 @@
   .xqm-btn,
   .xqm-toast {
     transition: none;
-  }
-  .xqm-live-exit {
-    animation: none;
   }
   /* Icon motion and post FX are decoration, never information: with motion
      reduced they are dropped entirely rather than shortened, and the toast
@@ -1070,22 +1054,26 @@
 .xqm-silence {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: start center;
-  padding-top: 14px;
   pointer-events: none;
   z-index: 3;
-  /* Neutral on purpose: silence is the same signal whatever effect is set,
-     so it inherits the post's own ink instead of the effect colour. */
+  /* Tight to the post frame: a quiet accent ring on the row itself, not a
+     floating graphic over the content. The compact bell/slash badge sits
+     just inside the top edge. */
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1.5px var(--xqm-accent, rgb(23, 122, 190));
   color: inherit;
   animation: xqm-silence-out 280ms ease-out forwards;
 }
 
 .xqm-silence svg {
-  width: 46px;
-  height: 46px;
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translateX(-50%);
   overflow: visible;
-  filter: drop-shadow(0 2px 10px rgb(0 0 0 / 0.55));
+  filter: drop-shadow(0 1px 4px rgb(0 0 0 / 0.45));
 }
 
 .xqm-silence-bell {

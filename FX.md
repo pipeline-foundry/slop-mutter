@@ -24,15 +24,16 @@ Caret in the rebuilt app: `button.group.x-button.transition-colors` with
 
 `runMute(button, kind, article)` now drives FX from these boundaries:
 
-- **profile** (default `fade`): animate the **live post** with a 500ms fade/lift
-  starting right after the native item click, inside X's own ~455–520ms removal
-  window. When X detaches the row it is already visually gone, so no clone
-  lingers over the reflowed timeline. Extra effects keep the detached-clone path.
-- **notinterested** (default `fade`): same live exit starts on click; X detaches
-  optimistically at ~20ms, so the natural instant removal is preserved.
+- **profile** (default `fade`): snapshot the article before clicking; hide the
+  live original (preserving its layout space) and play the exit clone immediately
+  over it for 480ms, matching X's ~455–520ms API/removal window. No double image
+  and no delayed clone popping up after reflow.
+- **notinterested** (default `fade`): same hidden-original clone path, 200ms
+  exit, because X removes the post synchronously (~20ms) during click dispatch.
 - **conversation**: the post survives; click the native item, wait for the menu
   to close (+90ms grace, still handles a confirmation dialog if one ever
-  appears), then play a ~280ms silence glyph and ~420ms underline marker on the
+  appears), then play a ~280ms frame-hugging accent ring with a compact 24px
+  bell/slash badge tucked at the top edge and ~420ms top underline marker on the
   live post, inside X's ~316ms API-response window.
 
 For non-default effects the clone is not appended during the wait; it appears
