@@ -628,6 +628,22 @@
     if (kind === "profile") {
       ghost.classList.add("xqm-action-profile");
       meta((screenName ? "@" + screenName + " " : "") + "MUTED");
+      // Press-proof registration: crop marks + ink sweep + print grain frame
+      // the post as an editorial artefact before the identity is redacted.
+      ["tl", "tr", "bl", "br"].forEach(function (pos) {
+        var cm = document.createElement("div");
+        cm.className = "xqm-cropmark xqm-cropmark-" + pos;
+        cm.setAttribute("aria-hidden", "true");
+        ghost.appendChild(cm);
+      });
+      var sweep = document.createElement("div");
+      sweep.className = "xqm-ink-sweep";
+      sweep.setAttribute("aria-hidden", "true");
+      ghost.appendChild(sweep);
+      var grain = document.createElement("div");
+      grain.className = "xqm-print-grain";
+      grain.setAttribute("aria-hidden", "true");
+      ghost.appendChild(grain);
       // Redact the author identity itself: handle gets an ink bar, avatar
       // desaturates and drops. This is the difference from hiding a post.
       var nodes = ghost.querySelectorAll("span, a");
@@ -805,8 +821,16 @@
       var stamp = document.createElement("div");
       stamp.className = "xqm-verdict xqm-f-heat";
       stamp.setAttribute("aria-hidden", "true");
+      stamp.setAttribute("data-verdict", verdict);
       stamp.textContent = verdict;
       ghost.appendChild(stamp);
+      if (kind === "profile") {
+        var sub = document.createElement("div");
+        sub.className = "xqm-verdict-sub xqm-f-heat";
+        sub.setAttribute("aria-hidden", "true");
+        sub.textContent = "IDENTITY REMOVED FROM FEED";
+        ghost.appendChild(sub);
+      }
     }
     appendCulturalFx(ghost, dur, kind, screenName);
     window.__xqm.lastExit = {
