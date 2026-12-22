@@ -342,6 +342,35 @@ html.xqm-automating [data-testid="Dropdown"] {
   100% { opacity: 0; }
 }
 
+/* Action semantics: profile mute redacts identity; Not interested skips the post */
+.xqm-fx-meta-right { left: auto; right: 12px; }
+.xqm-author-handle { position: relative; }
+.xqm-author-handle::after {
+  content: "";
+  position: absolute;
+  inset: 14% -2px;
+  background: var(--xqm-effect-ink, #e9543d);
+  transform-origin: left center;
+  animation: xqm-redact 420ms cubic-bezier(0.2, 0, 0, 1) 80ms both;
+  pointer-events: none;
+}
+@keyframes xqm-redact { 0% { transform: scaleX(0); opacity: 0; } 25% { opacity: 1; } 100% { transform: scaleX(1); opacity: 1; } }
+.xqm-author-avatar {
+  filter: grayscale(1) contrast(1.15);
+  animation: xqm-avatar-out 520ms cubic-bezier(0.05, 0.7, 0.1, 1) both;
+}
+@keyframes xqm-avatar-out { 0% { opacity: 1; transform: scale(1) rotate(0); } 40% { opacity: .7; transform: scale(.88) rotate(-6deg); } 100% { opacity: 0; transform: scale(.4) rotate(-18deg); } }
+.xqm-skip-swipe {
+  position: absolute;
+  inset: -10% -40%;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 34%, rgb(255 255 255 / 0.22) 46%, rgb(255 255 255 / 0.42) 50%, rgb(255 255 255 / 0.22) 54%, transparent 66%);
+  transform: translateX(-120%);
+  animation: xqm-skip-swipe 520ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+@keyframes xqm-skip-swipe { 0% { transform: translateX(-120%); opacity: 0; } 18% { opacity: 1; } 100% { transform: translateX(120%); opacity: 0; } }
+
 /* Flagship FX kit: meta line, impact flash, warm wash, ratio rule/counter */
 .xqm-fx-meta {
   position: absolute;
@@ -584,6 +613,9 @@ html.xqm-automating [data-testid="Dropdown"] {
   .xqm-toasty-glow,
   .xqm-ratio-rule,
   .xqm-ratio-badge,
+  .xqm-author-handle::after,
+  .xqm-author-avatar,
+  .xqm-skip-swipe,
   .xqm-fx-dim,
   .xqm-fx-speedlines,
   .xqm-fx-scanlines,
@@ -600,6 +632,9 @@ html.xqm-automating [data-testid="Dropdown"] {
   .xqm-toasty-glow,
   .xqm-ratio-rule,
   .xqm-ratio-badge,
+  .xqm-author-handle::after,
+  .xqm-author-avatar,
+  .xqm-skip-swipe,
   .xqm-fx-dim,
   .xqm-fx-speedlines,
   .xqm-fx-scanlines,

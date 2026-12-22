@@ -617,16 +617,39 @@
     }, 420);
   }
 
-  function appendCulturalFx(ghost, dur) {
-    function meta(text) {
+  function appendCulturalFx(ghost, dur, kind, screenName) {
+    function meta(text, side) {
       var m = document.createElement("div");
-      m.className = "xqm-fx-meta";
+      m.className = "xqm-fx-meta" + (side === "right" ? " xqm-fx-meta-right" : "");
       m.setAttribute("aria-hidden", "true");
       m.textContent = text;
       ghost.appendChild(m);
     }
+    if (kind === "profile") {
+      ghost.classList.add("xqm-action-profile");
+      meta((screenName ? "@" + screenName + " " : "") + "MUTED");
+      // Redact the author identity itself: handle gets an ink bar, avatar
+      // desaturates and drops. This is the difference from hiding a post.
+      var nodes = ghost.querySelectorAll("span, a");
+      for (var ni = 0; ni < nodes.length && ni < 90; ni++) {
+        var t = (nodes[ni].textContent || "").trim();
+        if (screenName && t.toLowerCase() === "@" + screenName.toLowerCase()) {
+          nodes[ni].classList.add("xqm-author-handle");
+        }
+      }
+      var avatars = ghost.querySelectorAll('[data-post-avatar="true"], img[src*="profile_images"]');
+      for (var ai = 0; ai < avatars.length; ai++) avatars[ai].classList.add("xqm-author-avatar");
+    }
+    if (kind === "notinterested") {
+      ghost.classList.add("xqm-action-skip");
+      meta("SKIPPED", "right");
+      var swipe = document.createElement("div");
+      swipe.className = "xqm-skip-swipe";
+      swipe.setAttribute("aria-hidden", "true");
+      ghost.appendChild(swipe);
+    }
     if (ACTIVE_EFFECT === "fatality") {
-      meta("FINISH HIM");
+      meta("FINISH HIM", "right");
       var flash = document.createElement("div");
       flash.className = "xqm-fx-flash";
       flash.setAttribute("aria-hidden", "true");
@@ -747,7 +770,7 @@
     }
   }
 
-  function playExitFx(ghost, durationMs, verdict) {
+  function playExitFx(ghost, durationMs, verdict, kind, screenName) {
     if (!ghost) return;
     var cls = EFFECT_FX[ACTIVE_EFFECT];
     if (!cls) { removeGhost(ghost); return; }
@@ -785,7 +808,7 @@
       stamp.textContent = verdict;
       ghost.appendChild(stamp);
     }
-    appendCulturalFx(ghost, dur);
+    appendCulturalFx(ghost, dur, kind, screenName);
     window.__xqm.lastExit = {
       effect: ACTIVE_EFFECT,
       dur: dur,
@@ -907,8 +930,12 @@
           ghost,
           exitMs,
           EDITORIAL_EFFECTS[ACTIVE_EFFECT]
-            ? (kind === "notinterested" ? "NOT INTERESTED" : "MUTED")
-            : null
+            ? (kind === "notinterested"
+                ? "NOT INTERESTED"
+                : (screenName ? "MUTED @" + screenName : "MUTED"))
+            : null,
+          kind,
+          screenName
         );
         const lead = kind === "notinterested" ? exitMs - 20 : 190;
         await new Promise(function (resolve) { window.setTimeout(resolve, lead); });
