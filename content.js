@@ -547,7 +547,7 @@
     veil.className = "xqm-conv-blink";
     veil.setAttribute("aria-hidden", "true");
     el.appendChild(veil);
-    window.setTimeout(function () { if (veil.isConnected) veil.remove(); }, 420);
+    window.setTimeout(function () { if (veil.isConnected) veil.remove(); }, 480);
   }
 
   // <icons:fx>
@@ -631,7 +631,7 @@
     window.setTimeout(function () {
       clearArticleFx(article);
       FX_ACTIVE.delete(article);
-    }, 420);
+    }, 480);
   }
 
   function appendCulturalFx(ghost, dur, kind, screenName) {
@@ -1046,7 +1046,7 @@
 
       const removesPost = kind === "profile" || kind === "notinterested";
       const liveExit = !!EFFECT_FX[ACTIVE_EFFECT];
-      const exitMs = kind === "notinterested" ? 560 : 760;
+      const exitMs = kind === "notinterested" ? 680 : 880;
       // Snapshot BEFORE the click: Not interested removes the post
       // synchronously during the click dispatch, so a later snapshot is gone.
       if (removesPost) ghost = snapshotForExit(article);
@@ -1069,7 +1069,7 @@
           kind,
           screenName
         );
-        const lead = kind === "notinterested" ? exitMs - 20 : 190;
+        const lead = kind === "notinterested" ? exitMs - 20 : 330;
         await new Promise(function (resolve) { window.setTimeout(resolve, lead); });
       }
 

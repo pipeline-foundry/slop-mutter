@@ -361,7 +361,7 @@ html.xqm-automating [data-testid="Dropdown"] {
   );
   opacity: 0;
   will-change: opacity;
-  animation: xqm-conv-blink 360ms cubic-bezier(0.4, 0, 0.2, 1);
+  animation: xqm-conv-blink 420ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @keyframes xqm-conv-blink {
@@ -589,7 +589,7 @@ html.xqm-automating [data-testid="Dropdown"] {
    per-segment easing declared inside the keyframes (a keyframe's own
    animation-timing-function governs the segment that follows it, overriding
    the inline whole-animation easing). Every keyframe resolves to opacity 0;
-   inline duration = X action window (760ms profile / 560ms dismiss).
+   inline duration = X action window (880ms profile / 680ms dismiss).
    -------------------------------------------------------------------------- */
 @keyframes xqm-fx-fatality {
   0%   { opacity: 1; transform: none; filter: saturate(0.9) brightness(1); }
