@@ -1457,7 +1457,9 @@ if (ACTIVE_EFFECT === 'burn') {
 
     FX_MODE = mode === "light" ? "light" : "full";
     E = engine;
-    var g = { x: rect.left, y: rect.top, w: rect.width, h: rect.height };
+    // Anchor emitters near the post header: long posts can be taller than the
+    // viewport, and debris spawned around the vertical center would be unseen.
+    var g = { x: rect.left, y: rect.top, w: rect.width, h: Math.min(rect.height, 360) };
 
     // A conversation mute keeps the post, so it gets a light flourish and
     // returns here. Everything below - labels, hitstop, shake, slicing the post
