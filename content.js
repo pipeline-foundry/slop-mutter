@@ -519,7 +519,6 @@
     svg.setAttribute("stroke-width", "1.8");
     svg.setAttribute("stroke-linecap", "round");
     svg.setAttribute("stroke-linejoin", "round");
-
     function part(name, attrs) {
       var node = document.createElementNS(NS, name);
       for (var key in attrs) {
@@ -528,22 +527,15 @@
       svg.appendChild(node);
       return node;
     }
-
     part("path", { d: "M12 3.2a4.8 4.8 0 0 0-4.8 4.8v3.3L5.6 15h12.8l-1.6-3.7V8A4.8 4.8 0 0 0 12 3.2z", "class": "xqm-silence-bell" });
     part("path", { d: "M10.3 17.6a1.7 1.7 0 0 0 3.4 0", "class": "xqm-silence-bell" });
-
-    // the sound itself, dying
-    part("path", { d: "M19.4 8.4a4.6 4.6 0 0 1 0 7.2", "class": "xqm-silence-wave", style: "animation-delay:0ms" });
-    part("path", { d: "M21.6 5.6a8.2 8.2 0 0 1 0 12.8", "class": "xqm-silence-wave", style: "animation-delay:40ms" });
-    part("path", { d: "M4.6 8.4a4.6 4.6 0 0 0 0 7.2", "class": "xqm-silence-wave", style: "animation-delay:0ms" });
-    part("path", { d: "M2.4 5.6a8.2 8.2 0 0 0 0 12.8", "class": "xqm-silence-wave", style: "animation-delay:40ms" });
-
-    // ...cut
     part("line", { x1: "4", y1: "4", x2: "20", y2: "20", "class": "xqm-silence-slash" });
-
+    var label = document.createElement("span");
+    label.textContent = "HUSHED";
     wrap.appendChild(svg);
+    wrap.appendChild(label);
     el.appendChild(wrap);
-    window.setTimeout(function () { if (wrap.isConnected) wrap.remove(); }, 300);
+    window.setTimeout(function () { if (wrap.isConnected) wrap.remove(); }, 340);
   }
 
   // <icons:fx>
@@ -715,6 +707,18 @@
 
   // </icons:fx>
 
+  var automatingTimer = 0;
+  function beginAutomating() {
+    window.clearTimeout(automatingTimer);
+    document.documentElement.classList.add("xqm-automating");
+  }
+  function endAutomating() {
+    window.clearTimeout(automatingTimer);
+    automatingTimer = window.setTimeout(function () {
+      document.documentElement.classList.remove("xqm-automating");
+    }, 220);
+  }
+
   function releaseCaretFocus(caret) {
     if (!caret) return;
     const blurIfFocused = () => {
@@ -737,7 +741,7 @@
     try {
       // Hide the native menu/dialog chrome while we drive it programmatically,
       // so the action feels like the button itself instead of a menu flash.
-      document.documentElement.classList.add("xqm-automating");
+      beginAutomating();
       // The native trigger shows its focus/open ring when the menu is driven
       // programmatically; keep it visually quiet while our button owns the action.
       caret.classList.add("xqm-caret-quiet");
@@ -826,7 +830,7 @@
       if (article && article.isConnected && hiddenVisibility !== null) {
         article.style.visibility = hiddenVisibility;
       }
-      document.documentElement.classList.remove("xqm-automating");
+      endAutomating();
       releaseCaretFocus(caret);
       if (caret && caret.isConnected) caret.classList.remove("xqm-caret-quiet");
       button.disabled = false;
