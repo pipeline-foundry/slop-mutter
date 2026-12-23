@@ -1000,6 +1000,65 @@
     }, 220);
   }
 
+  var feedbackWatchUntil = 0;
+  var feedbackAnimated = new WeakSet();
+  var FEEDBACK_RE = /(?:fewer\s+posts|posts\s+like\s+this|this\s+post\s+is\s+irrelevant|not\s+interested)/i;
+
+  function armFeedbackWatch() {
+    feedbackWatchUntil = Date.now() + 6000;
+  }
+
+  function animateFeedbackIn(root) {
+    if (Date.now() > feedbackWatchUntil || reducedMotion()) return;
+    if (!(root instanceof Element)) return;
+    var w = window.innerWidth, h = window.innerHeight;
+    var all = [root].concat(Array.from(root.querySelectorAll("*")));
+    for (var el of all) {
+      if (feedbackAnimated.has(el)) continue;
+      if (!el.getClientRects().length) continue;
+      if (el.closest(".xqm-toast, .xqm-ghost, .xqm-actions, .xqm-fx-label, .xqm-verdict")) continue;
+      var text = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
+      if (!text || text.length > 320 || !FEEDBACK_RE.test(text)) continue;
+      var rect = el.getBoundingClientRect();
+      if (rect.width < 40 || rect.height < 18) continue;
+      // Skip huge containers that merely include an article/post with matching text.
+      if (rect.width * rect.height > w * h * 0.42) continue;
+      var role = (el.getAttribute("role") || "").toLowerCase();
+      var isDialog = /dialog|alertdialog|menu/.test(role) || /alert|status/.test(role);
+      var isToastLike = rect.top > h * 0.55 || rect.bottom > h * 0.82;
+      var fromY = isToastLike ? 14 : (rect.top < h * 0.28 ? -10 : 0);
+      var scale = isDialog || rect.width > 260 ? 0.96 : 0.98;
+      feedbackAnimated.add(el);
+      el.animate(
+        [
+          { opacity: 0, transform: "translateY(" + fromY + "px) scale(" + scale + ")" },
+          { opacity: 1, transform: "translateY(0) scale(1.012)", offset: 0.66 },
+          { opacity: 1, transform: "translateY(0) scale(1)" },
+        ],
+        { duration: 380, easing: "cubic-bezier(0.05, 0.7, 0.1, 1)", fill: "both" }
+      );
+      var options = Array.from(el.querySelectorAll('button, [role="button"], a[role="button"]'));
+      options.forEach(function (btn, i) {
+        if (feedbackAnimated.has(btn)) return;
+        feedbackAnimated.add(btn);
+        btn.animate(
+          [
+            { opacity: 0, transform: "translateY(7px) scale(0.98)" },
+            { opacity: 1, transform: "translateY(0) scale(1)" },
+          ],
+          {
+            duration: 260,
+            delay: 130 + i * 65,
+            easing: "cubic-bezier(0.2, 0, 0, 1)",
+            fill: "backwards",
+          }
+        );
+      });
+      if (DEBUG) console.log("[slop-mutter debug] feedback animated", { role: role, text: text.slice(0, 90), options: options.length });
+      return;
+    }
+  }
+
   function releaseCaretFocus(caret) {
     if (!caret) return;
     const blurIfFocused = () => {
@@ -1089,6 +1148,7 @@
         const item2 = menu2 ? findMenuItem(menu2, kind, screenName) : null;
         if (item2) clickElement(item2);
       }
+      if (kind === "notinterested") armFeedbackWatch();
       // X can restore keyboard focus to the ... trigger when the menu closes;
       // because the menu was opened programmatically that shows a focus ring
       // around the dots. Release it once the menu action has been dispatched.
@@ -1257,7 +1317,15 @@
     });
   }
 
-  new MutationObserver(scheduleScan).observe(document.documentElement, {
+  new MutationObserver((mutations) => {
+    scheduleScan();
+    if (Date.now() > feedbackWatchUntil) return;
+    for (const m of mutations) {
+      for (const n of m.addedNodes) {
+        if (n instanceof Element) animateFeedbackIn(n);
+      }
+    }
+  }).observe(document.documentElement, {
     childList: true,
     subtree: true,
   });
