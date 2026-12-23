@@ -1002,10 +1002,33 @@
 
   var feedbackWatchUntil = 0;
   var feedbackAnimated = new WeakSet();
-  var FEEDBACK_RE = /(?:fewer\s+posts|posts\s+like\s+this|this\s+post\s+is\s+irrelevant|not\s+interested)/i;
+  var FEEDBACK_RE = /(?:(?:fewer|less)\s+posts?|posts?\s+(?:like\s+this|similar)|post\s+(?:is\s+)?(?:not\s+)?relevant|irrelevant|not\s+interested|don'?t\s+show)/i;
 
+  var feedbackPoll = 0;
+  var FEEDBACK_SEL = '[role="status"], [role="alert"], [role="dialog"], [role="alertdialog"], [role="menu"], [data-testid*="toast" i], [data-testid*="feedback" i], [aria-live]';
+  function scanFeedbackDocument() {
+    if (Date.now() > feedbackWatchUntil) {
+      window.clearInterval(feedbackPoll);
+      feedbackPoll = 0;
+      return;
+    }
+    var nodes = document.querySelectorAll(FEEDBACK_SEL);
+    for (var n of nodes) {
+      if (!n.getClientRects().length) continue;
+      var txt = (n.innerText || n.textContent || "").replace(/\s+/g, " ").trim();
+      if (txt && txt.length <= 320 && FEEDBACK_RE.test(txt)) {
+        animateFeedbackIn(n);
+        return;
+      }
+    }
+  }
   function armFeedbackWatch() {
     feedbackWatchUntil = Date.now() + 6000;
+    window.clearInterval(feedbackPoll);
+    feedbackPoll = window.setInterval(scanFeedbackDocument, 250);
+    window.setTimeout(function () {
+      if (feedbackPoll) { window.clearInterval(feedbackPoll); feedbackPoll = 0; }
+    }, 6300);
   }
 
   function feedbackInk() {
@@ -1073,9 +1096,12 @@
       if (!text || text.length > 320 || !FEEDBACK_RE.test(text)) continue;
       var rect = el.getBoundingClientRect();
       if (rect.width < 40 || rect.height < 18) continue;
-      if (rect.width * rect.height > w * h * 0.42) continue;
+      if (el.querySelector("article")) continue;
       var role = (el.getAttribute("role") || "").toLowerCase();
       var isDialog = /dialog|alertdialog|menu/.test(role) || /alert|status/.test(role);
+      // Skip huge containers unless they are an actual dialog/toast surface.
+      var maxArea = isDialog ? 0.9 : 0.42;
+      if (rect.width * rect.height > w * h * maxArea) continue;
       var p = feedbackMotion();
       var ink = feedbackInk();
       var ring = withAlpha(ink, p.shadow);
@@ -1401,6 +1427,10 @@
     scheduleScan();
     if (Date.now() > feedbackWatchUntil) return;
     for (const m of mutations) {
+      if (m.type === "characterData") {
+        if (m.target && m.target.parentElement) animateFeedbackIn(m.target.parentElement);
+        continue;
+      }
       for (const n of m.addedNodes) {
         if (n && n.nodeType === 1) animateFeedbackIn(n);
       }
@@ -1408,6 +1438,7 @@
   }).observe(document.documentElement, {
     childList: true,
     subtree: true,
+    characterData: true,
   });
   // X switches themes by swapping classes/styles on html/body without
   // necessarily replacing DOM nodes; watch those attributes too so all
