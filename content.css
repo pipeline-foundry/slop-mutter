@@ -72,6 +72,18 @@
   color: var(--xqm-accent);
 }
 
+/* Not interested is a lighter, distinct action from the two mute buttons:
+   measured system-blue ink per X schema so it never reads as another mute. */
+.xqm-btn.xqm-notinterested {
+  color: #177abe;
+}
+[data-xqm-theme="dim"] .xqm-btn.xqm-notinterested {
+  color: #7dd3fc;
+}
+[data-xqm-theme="black"] .xqm-btn.xqm-notinterested {
+  color: #3ea6f5;
+}
+
 /* Quiet X's own focus/open ring on the native menu trigger. */
 .xqm-caret-quiet {
   outline: none !important;
