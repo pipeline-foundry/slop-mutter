@@ -2,3 +2,6 @@ dist/
 *.zip
 *.xpi
 /scratch/
+.DS_Store
+Thumbs.db
+*.log

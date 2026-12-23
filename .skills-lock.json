@@ -3,72 +3,56 @@
   "registry": "SkillHall",
   "index": {
     "url": "api/v1/index.json",
-    "sha256": "98d035fd108b384cab84835c17b73ee394d9e2538de01e56666af0069d68a35d",
-    "skills": 146
+    "sha256": "8696a761161ce91ee39b4dead9ec0f5b131cad85ab4805739b7f34c8459d20e5",
+    "skills": 256
   },
   "skills": {
-    "arts/creative-concept-ideator": {
+    "writing/docs-code-drift-auditor": {
       "version": "1.0.0",
-      "skill_md_sha256": "a2ebf9c35dffc60458d2b1a6ffc87e96da18bf72384d09a9b20f29d39f56370c",
-      "archive_sha256": "c9735b724e10f977c27dfc661b2726cdf7b87f03e42d12100130ff97c8b1fe74",
-      "archive_url": "archives/arts/creative-concept-ideator.zip",
+      "skill_md_sha256": "78403040fc92cb94f0807ac2870e8730185becf4c35eaa4d8f5c4549aae11f6f",
+      "archive_sha256": "85daf4894d5c48f597a1b8e5338348ec243dee529b1eb04edffd6f1e2eef4554",
+      "archive_url": "archives/writing/docs-code-drift-auditor.zip",
       "matched_needs": [
-        "creative concept ideation"
+        "docs code drift"
       ]
     },
-    "arts/editorial-typography-architect": {
+    "code/repo-hygiene-auditor": {
       "version": "1.0.0",
-      "skill_md_sha256": "244e3f449b62f490dbaa91b3d5afb08370d8ca63c67756cd141ee2e43dcf8a08",
-      "archive_sha256": "4d7618c363bb7b49d14adb25fcd7d8c2edf2064ca6ad865a4e3857229abdb85d",
-      "archive_url": "archives/arts/editorial-typography-architect.zip",
+      "skill_md_sha256": "34aaaa74ff79cd813ca6da76ebbbf93855e5aa888ee33e574b27af0b3fd34821",
+      "archive_sha256": "c4bc210db9c377c70935f9520e611172d52e203e1095c85ed7fc0661355e1835",
+      "archive_url": "archives/code/repo-hygiene-auditor.zip",
       "matched_needs": [
-        "editorial typography"
+        "repo hygiene"
       ]
     },
-    "arts/storyboard-sequence-director": {
+    "ops/git-pr-workflow": {
       "version": "1.0.0",
-      "skill_md_sha256": "b3f1f722e4ba3896f656c60d339e927ea306cc0f54aa88215e1790dda6030f13",
-      "archive_sha256": "2f02fcd0909c18f1edc44f8e1c8f0202496c2f88f0732dfe9405b36b6f5576f7",
-      "archive_url": "archives/arts/storyboard-sequence-director.zip",
+      "skill_md_sha256": "96e6c62acf3e4a91ec4caa33d1926200353479baad1dc0ca02b8ddf14872bcdf",
+      "archive_sha256": "2f31bf246f6d4535de8297e6b56e910f9f6dae87d49319a0c6d997b2a45eea05",
+      "archive_url": "archives/ops/git-pr-workflow.zip",
       "matched_needs": [
-        "storyboard timing"
-      ]
-    },
-    "arts/project-art-director": {
-      "version": "1.0.0",
-      "skill_md_sha256": "6702a5d3d20de244c560429a2f404f32a0b999478b733488df9ed9f1c06ca4f9",
-      "archive_sha256": "aee3eb0e80cf59a63e097e36af0a069500343e9eb67f886a51038006bc617f40",
-      "archive_url": "archives/arts/project-art-director.zip",
-      "matched_needs": [
-        "art direction"
-      ]
-    },
-    "design/visual-signature-designer": {
-      "version": "1.0.0",
-      "skill_md_sha256": "393094a96be7d904456948d78b3e259a45f003b888f2ba0dfc9e8f4986e7971b",
-      "archive_sha256": "fa60e24e4f5b6c44db53fd453ed922edae84e664648e6f0a5ab3d8bff53f1f31",
-      "archive_url": "archives/design/visual-signature-designer.zip",
-      "matched_needs": [
-        "purposeful micro-interactions"
+        "git pr workflow"
       ]
     }
   },
   "budget": {
     "max_skills": 5,
     "max_tokens": 10000,
-    "selected_skills": 5,
-    "estimated_tokens": 6230
+    "selected_skills": 3,
+    "estimated_tokens": 4844
   },
   "rotated": {
     "from": [
-      "research/deep-research-protocol",
-      "design/brand-identity-architect",
-      "writing/developer-copy-editor"
-    ],
-    "to": [
       "arts/creative-concept-ideator",
       "arts/editorial-typography-architect",
-      "arts/storyboard-sequence-director"
+      "arts/storyboard-sequence-director",
+      "arts/project-art-director",
+      "design/visual-signature-designer"
+    ],
+    "to": [
+      "code/repo-hygiene-auditor",
+      "ops/git-pr-workflow",
+      "writing/docs-code-drift-auditor"
     ]
   }
 }
