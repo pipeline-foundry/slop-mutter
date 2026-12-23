@@ -1010,7 +1010,7 @@
 
   function animateFeedbackIn(root) {
     if (Date.now() > feedbackWatchUntil || reducedMotion()) return;
-    if (!(root instanceof Element)) return;
+    if (!root || root.nodeType !== 1) return;
     var w = window.innerWidth, h = window.innerHeight;
     var all = [root].concat(Array.from(root.querySelectorAll("*")));
     for (var el of all) {
@@ -1322,7 +1322,7 @@
     if (Date.now() > feedbackWatchUntil) return;
     for (const m of mutations) {
       for (const n of m.addedNodes) {
-        if (n instanceof Element) animateFeedbackIn(n);
+        if (n && n.nodeType === 1) animateFeedbackIn(n);
       }
     }
   }).observe(document.documentElement, {
