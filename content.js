@@ -1009,14 +1009,18 @@
   }
 
   function feedbackInk() {
+    // Ensure data-xqm-theme is current before resolving the family token, so
+    // light / dim / black always pick their measured ink tier.
+    applyTheme();
     var fam = EFFECT_FAMILY[ACTIVE_EFFECT] || "none";
     var probe = document.createElement("span");
-    probe.className = "xqm-f-" + fam;
+    probe.className = "xqm-f-" + fam + " xqm-actions";
     probe.style.cssText = "position:fixed;left:-9999px;top:-9999px;pointer-events:none";
     document.documentElement.appendChild(probe);
     var ink = getComputedStyle(probe).getPropertyValue("--xqm-effect-ink").trim();
     probe.remove();
-    return ink || "rgb(23, 122, 190)";
+    if (!ink || ink.indexOf("rgb") !== 0) return "rgb(23, 122, 190)";
+    return ink;
   }
 
   function withAlpha(color, alpha) {
@@ -1047,6 +1051,8 @@
       p.fromY = 8; p.scale = 0.96; p.easing = "cubic-bezier(0.2, 0, 0, 1)";
     } else if (fx === "confetti") {
       p.fromY = 20; p.rot = -1.5; p.scale = 0.94; p.dur = 340;
+    } else if (fx === "shred") {
+      p.fromY = -10; p.scale = 0.96; p.easing = "cubic-bezier(0.2, 0, 0, 1)"; p.dur = 340;
     } else if (fx === "fade" || fx === "off") {
       p.fromY = 10; p.scale = 0.985; p.dur = 360;
     }
