@@ -21,7 +21,7 @@ canvas/particle runtime in the package.
 
 Name: Slop Mutter
 
-Summary: AI slop is getting out of hand. Slop Mutter adds one-click Mute profile, Mute conversation, and Not interested buttons next to the three-dots menu on X posts. Free for noncommercial use (PolyForm Strict 1.0.0). Source-available, no data collected.
+Summary: AI slop is getting out of hand. Slop Mutter adds one-click Mute profile, Mute conversation, and Not interested buttons next to the three-dots menu on X posts. Free for noncommercial use (PolyForm Noncommercial 1.0.0). Source-available, no data collected.
 
 Description:
 AI slop is getting out of hand. Slop Mutter adds three one-click action
@@ -52,8 +52,9 @@ with a smooth 420ms theme-coloured wash. Reduced-motion settings remove the
 motion and keep the confirmation toast.
 
 The core buttons are free for noncommercial use, including all fixes. Slop
-Mutter is source-available, not open source, under the PolyForm Strict License
-1.0.0: no distribution, no changes/derivatives, and no commercial use. See
+Mutter is source-available, not open source, under the PolyForm Noncommercial
+License 1.0.0: you may use, modify, and share/fork it for noncommercial
+purposes with license/notices retained; commercial use is not permitted. See
 LICENSE. The
 extension makes no network calls, includes no analytics or tracking, and
 collects no data. The toolbar popup stores the selected effect name only in
@@ -89,7 +90,7 @@ effects plus Off; there is no canvas or particle runtime.
 - Debug aid: appending #xqmdebug to an x.com URL shows a one-shot toast with
   DOM counts. It is inert in normal use.
 
-Version notes: 0.2.2 - licensed under PolyForm Strict 1.0.0; 0.2.1 - license wording corrected; 0.2.0 - 17-name cultural effect set (Editorial, Arcade, Meme,
+Version notes: 0.2.3 - licensed under PolyForm Noncommercial 1.0.0; 0.2.2 - license wording corrected; 0.2.0 - 17-name cultural effect set (Editorial, Arcade, Meme,
 Old Web / Signal + Off), three actions (Mute profile, Mute conversation, Not
 interested), event-driven action timing, hidden-original exit clones,
 collaborative popup with GitHub support link, and subtle conversation wash;

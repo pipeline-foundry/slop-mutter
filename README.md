@@ -147,10 +147,10 @@ that route is wanted later.
 ## License
 
 Slop Mutter is **source-available, not open source**, licensed under the
-**PolyForm Strict License 1.0.0**: free for noncommercial use (personal,
-hobby, research, education, nonprofit, government). You may not distribute the
-software or derivatives, make changes or new works based on it, or commercialize
-it. See `LICENSE` for the full terms.
+**PolyForm Noncommercial License 1.0.0**: free for noncommercial use (personal,
+hobby, research, education, nonprofit, government). You may use, copy, modify,
+and share/fork it for noncommercial purposes with the license and notices
+retained; commercial use is not permitted. See `LICENSE` for the full terms.
 
 The extension makes no network calls, includes no analytics or tracking, and
 collects no data.

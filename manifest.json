@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "Slop Mutter",
   "short_name": "Slop Mutter",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Slop Mutter: one-click Mute profile, Mute conversation, and Not interested buttons next to the three-dots menu on X posts.",
   "browser_specific_settings": {
     "gecko": {
