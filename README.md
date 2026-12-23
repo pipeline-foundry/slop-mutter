@@ -47,28 +47,35 @@ updated with the listing link once it is live.
 2. Chrome: open chrome://extensions - Edge: open edge://extensions.
    Enable Developer mode.
 3. Click Load unpacked and select the unzipped folder.
-4. Open (or reload) an x.com tab; the three silhouette buttons appear left of
+4. Open (or reload) an x.com tab; the three action buttons appear left of
    the ... on each post, same as in Firefox.
 
 ## Effect picker
 
 Click the extension toolbar button to pick the animation played when a mute or
-dismissal runs. The popup exposes the curated set only: **Off, Fade (default),
-Fold, Slide**.
+dismissal runs. The popup is grouped into Editorial, Arcade, Meme, and Old
+Web / Signal families with 17 names: **Off, Fade (default), Fold, Slide,
+Fatality, Toasty, Bonk, Stamp, Ratio, Bruh, Yeet, Black hole, Shred, Confetti,
+Pop-ups, Glitch, Cyber**.
 
-- **Fade** (default) - calm row fade/lift and clip collapse.
-- **Fold** - top-origin fold and clip collapse.
-- **Slide** - short left slide with fade.
+- **Editorial** - Fade / Fold / Slide / Off; dry redaction and row removal.
+- **Arcade** - Fatality, Toasty, Bonk, Stamp; game-finisher verdicts.
+- **Meme** - Ratio, Bruh, Yeet, Black hole, Confetti; timeline physics.
+- **Old Web / Signal** - Shred, Pop-ups, Glitch, Cyber; system failure and
+  broadcast death.
 - **Off** - no snapshot and no animation; only X's native removal and the
   confirmation toast.
 
-The popup shows each effect's mark (`buildIcon(kind, effect, true)`); on-post
-buttons use the silhouette-only form (`buildIcon(kind, effect, false)`). The
+Each on-post button shows its base silhouette plus the active effect's colored
+mark (`buildIcon(kind, effect, true)`); the Not interested silhouette uses a
+distinct measured blue ink so it never blends with the two mute buttons. The
 choice is stored in x.com's own `localStorage` under `xqm:effect:v2`; the popup
 asks open X tabs for the current value and pushes changes to them. With no X
 tab open the popup says so instead of pretending to save. Nothing is sent
-anywhere and no extension storage is used. See `FX.md` for the exact exit and
-conversation-marker timings, and `docs/art-direction.md` for the look and tone.
+anywhere and no extension storage is used. Exits run in X's action window
+(~1000ms profile, ~720ms Not interested) with a 420ms subtle conversation wash.
+See `FX.md` for the detailed record, `docs/art-direction.md` for tone and
+`docs/fx-design-system.md` for the motion system.
 
 ## Notes / limitations
 

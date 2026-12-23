@@ -41,12 +41,15 @@ the rebuilt x-web layout. On your own posts the profile and Not interested
 buttons are hidden, and if X does not offer an item for a post, the button
 says so instead of guessing.
 
-The toolbar popup chooses one of four curated animations: Off, Fade (default),
-Fold and Slide. The popup shows each effect's small mark; on-post buttons stay
-plain silhouettes. Profile exits use a 480ms hidden-original clone with a
-"MUTED" verdict, Not interested uses a 200ms clone with "NOT INTERESTED", and
-conversation mute leaves the post in place with a smooth soft theme-coloured wash. Reduced-motion settings remove the motion
-and keep the confirmation toast.
+The toolbar popup chooses among 17 grouped animations across Editorial (Off,
+Fade, Fold, Slide), Arcade (Fatality, Toasty, Bonk, Stamp), Meme (Ratio, Bruh,
+Yeet, Black hole, Confetti) and Old Web / Signal (Shred, Pop-ups, Glitch,
+Cyber). On-post buttons show the active effect's colored mark; the Not
+interested button uses a distinct measured blue ink. Profile exits run in a
+~1000ms hidden-original clone ceremony with an identity-redaction verdict;
+Not interested uses a ~720ms skip ceremony; conversation mute stays in place
+with a smooth 420ms theme-coloured wash. Reduced-motion settings remove the
+motion and keep the confirmation toast.
 
 The core buttons are free to use for personal, non-commercial purposes,
 including all fixes. Slop Mutter is source-available, not open source: use is
@@ -68,7 +71,7 @@ Data handling (for the submission privacy questions):
 - Transmits nothing: no network requests are made by the extension.
 - Shares/sells nothing; no analytics, no ads, no third-party code.
 - Stores nothing in extension storage. The selected effect name
-  (`off`, `fade`, `fold`, or `slide`) is kept in x.com's page localStorage
+  (`off` + the selected effect name) is kept in x.com's page localStorage
   under key `xqm:effect:v2` on the user's device. The popup reads and writes
   that value only by messaging open X tabs; with no X tab open it cannot
   read or save and says so.
@@ -77,18 +80,17 @@ Source code notes for reviewers:
 - Package root: manifest.json (MV2 - Firefox treats MV3 host permissions as
   optional, which prevents content scripts from running on temporary
   installs), content.js, content.css, icons.js, popup.html, popup.css,
-  popup.js, icons/. The package does not include fx-engine.js.
+  popup.js, LICENSE, icons/. The package does not include fx-engine.js.
 - content.js is a single unminified content script with no build step and no
-  remote code. It uses only CSS keyframes and a small DOM marker for the four
-  curated effects; there is no canvas or particle runtime.
-- icons.js is the shared glyph table: on-post controls are monochrome
-  silhouettes (`buildIcon(kind, effect, false)`), while the popup shows the
-  curated effect marks (`buildIcon(kind, effect, true)`).
+  remote code. It uses only CSS keyframes and DOM layers for the 16 cultural
+effects plus Off; there is no canvas or particle runtime.
+- icons.js is the shared glyph table for all 17 effect marks, used by both
+  on-post buttons and the popup (`buildIcon(kind, effect, true)`).
 - Debug aid: appending #xqmdebug to an x.com URL shows a one-shot toast with
   DOM counts. It is inert in normal use.
 
-Version notes: 0.2.0 - pruned to the 17-name cultural set (Off, Fade
-default, Fold, Slide), with three actions (Mute profile, Mute conversation,
-Not interested), event-driven action timing, hidden-original exit clones and
-conversation blink feedback; Firefox and Chrome builds share the same
-source.
+Version notes: 0.2.0 - 17-name cultural effect set (Editorial, Arcade, Meme,
+Old Web / Signal + Off), three actions (Mute profile, Mute conversation, Not
+interested), event-driven action timing, hidden-original exit clones,
+collaborative popup with GitHub support link, and subtle conversation wash;
+Firefox and Chrome builds share the same source.

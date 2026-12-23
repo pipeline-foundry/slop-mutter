@@ -14,7 +14,7 @@ foreach ($d in @($firefoxDir, $chromeDir)) {
     # it loads before content.js, so a package that omits it ships a manifest
     # pointing at missing files.
     foreach ($f in @('icons.js', 'content.js', 'content.css',
-                     'popup.html', 'popup.css', 'popup.js')) {
+                     'popup.html', 'popup.css', 'popup.js', 'LICENSE')) {
         Copy-Item (Join-Path $root $f) (Join-Path $d $f)
     }
     Copy-Item (Join-Path $root 'icons') (Join-Path $d 'icons') -Recurse
