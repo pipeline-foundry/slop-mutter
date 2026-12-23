@@ -1,36 +1,48 @@
-Slop Mutter Source-Available License
+Slop Mutter — Free-to-Use, Non-Commercialization License
 
-Copyright (c) 2026 pipeline-foundry contributors. All rights reserved.
+Copyright (c) 2026 Jorge Mouta (pipeline-foundry). All rights reserved.
 
 This software and associated documentation files (the "Software") are
 source-available, not open source.
 
-Permission is granted to any person obtaining a copy of the Software to view,
-run, and use the Software for personal, non-commercial purposes, and to modify
-it for personal, non-commercial use, subject to the following conditions:
+Short version: anyone is free to use the Software. Nobody may commercialize it.
 
-1. No Distribution. You may not sell, resell, license, sublicense, publish,
-   share, upload, redistribute, or otherwise make the Software or any
-   modification or derivative work available to any third party, whether for
-   free or for payment, including in any browser extension store, marketplace,
-   repository, product bundle, or hosted service.
+1. Free Use
+   Permission is granted to any person obtaining a copy of the Software to
+   view, run, copy, and use the Software free of charge, and to modify it for
+   their own use, subject to the conditions below. This includes personal use
+   and internal use within an organization, as long as the Software itself is
+   not commercialized.
 
-2. No Commercial Use or Profit. You may not use the Software or any
-   modification or derivative work for any commercial purpose or to generate
-   revenue, profit, or commercial advantage, including advertising,
-   sponsorship, paid products, paid services, consulting, or software as a
-   service.
+2. No Commercialization
+   You may not commercialize the Software or any modification or derivative
+   work. This means you may not sell, resell, rent, license, sublicense, or
+   otherwise charge for the Software or any product or service built
+   substantially around it, and you may not use it to generate revenue or
+   profit (including paid products, paid services, consulting, advertising,
+   sponsorship, or a paid hosted/software-as-a-service offering).
 
-3. Notices. You must retain this license and all copyright notices in any
-   copies you are permitted to make for personal use.
+3. No Distribution
+   You may not publish, share, upload, redistribute, or otherwise make the
+   Software or any modification or derivative work available to any third
+   party, whether for free or for payment, including in any browser extension
+   store, marketplace, repository, product bundle, or hosted service. The
+   copyright holder's own public repository and release downloads are the
+   authorized source.
 
-4. Termination. All rights granted under this license terminate automatically
-   if you breach any of these conditions.
+4. Notices
+   You must retain this license and all copyright notices in any copies you
+   are permitted to make.
 
-5. No Warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
-   KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
-   NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
-   DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
-   OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
-   USE OR OTHER DEALINGS IN THE SOFTWARE.
+5. Termination
+   All rights granted under this license terminate automatically if you
+   breach any of these conditions.
+
+6. No Warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+   FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+   DEALINGS IN THE SOFTWARE.

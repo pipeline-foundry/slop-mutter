@@ -21,7 +21,7 @@ canvas/particle runtime in the package.
 
 Name: Slop Mutter
 
-Summary: AI slop is getting out of hand. Slop Mutter adds one-click Mute profile, Mute conversation, and Not interested buttons next to the three-dots menu on X posts. Free to use for personal non-commercial use, source-available, no data collected.
+Summary: AI slop is getting out of hand. Slop Mutter adds one-click Mute profile, Mute conversation, and Not interested buttons next to the three-dots menu on X posts. Free to use, no commercialization. Source-available, no data collected.
 
 Description:
 AI slop is getting out of hand. Slop Mutter adds three one-click action
@@ -51,10 +51,9 @@ Not interested uses a ~720ms skip ceremony; conversation mute stays in place
 with a smooth 420ms theme-coloured wash. Reduced-motion settings remove the
 motion and keep the confirmation toast.
 
-The core buttons are free to use for personal, non-commercial purposes,
-including all fixes. Slop Mutter is source-available, not open source: use is
-permitted for personal, non-commercial purposes only, and redistribution,
-publication, sale, or commercial/profit use is not permitted. See LICENSE. The
+The core buttons are free to use, including all fixes. Slop Mutter is
+source-available, not open source: anyone may use it, but you may not
+commercialize it or redistribute/publish it or derivative works. See LICENSE. The
 extension makes no network calls, includes no analytics or tracking, and
 collects no data. The toolbar popup stores the selected effect name only in
 x.com's own localStorage on the user's device (key `xqm:effect:v2`), never in
@@ -89,7 +88,7 @@ effects plus Off; there is no canvas or particle runtime.
 - Debug aid: appending #xqmdebug to an x.com URL shows a one-shot toast with
   DOM counts. It is inert in normal use.
 
-Version notes: 0.2.0 - 17-name cultural effect set (Editorial, Arcade, Meme,
+Version notes: 0.2.1 - license corrected to free-to-use, non-commercialization; 0.2.0 - 17-name cultural effect set (Editorial, Arcade, Meme,
 Old Web / Signal + Off), three actions (Mute profile, Mute conversation, Not
 interested), event-driven action timing, hidden-original exit clones,
 collaborative popup with GitHub support link, and subtle conversation wash;
