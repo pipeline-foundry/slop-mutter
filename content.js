@@ -1008,9 +1008,55 @@
     feedbackWatchUntil = Date.now() + 6000;
   }
 
+  function feedbackInk() {
+    var fam = EFFECT_FAMILY[ACTIVE_EFFECT] || "none";
+    var probe = document.createElement("span");
+    probe.className = "xqm-f-" + fam;
+    probe.style.cssText = "position:fixed;left:-9999px;top:-9999px;pointer-events:none";
+    document.documentElement.appendChild(probe);
+    var ink = getComputedStyle(probe).getPropertyValue("--xqm-effect-ink").trim();
+    probe.remove();
+    return ink || "rgb(23, 122, 190)";
+  }
+
+  function withAlpha(color, alpha) {
+    var m = /rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(color || "");
+    if (!m) return color;
+    return "rgba(" + m[1] + ", " + m[2] + ", " + m[3] + ", " + alpha + ")";
+  }
+
+  function feedbackMotion() {
+    var theme = (document.documentElement.getAttribute(THEME_ATTR) || detectTheme());
+    var fx = ACTIVE_EFFECT;
+    var p = {
+      fromX: 0, fromY: 12, rot: 0, scale: 0.98,
+      easing: "cubic-bezier(0.05, 0.7, 0.1, 1)", dur: 380,
+      shadow: theme === "light" ? 0.32 : 0.48,
+      glow: theme === "light" ? 0.18 : 0.3,
+    };
+    if (fx === "fold" || fx === "toasty") {
+      p.fromY = -12; p.scale = 0.97;
+    } else if (fx === "slide" || fx === "ratio" || fx === "yeet") {
+      p.fromX = 22; p.fromY = 0; p.easing = "cubic-bezier(0.2, 0, 0, 1)";
+    } else if (fx === "fatality" || fx === "bonk" || fx === "stamp") {
+      p.fromY = 18; p.scale = 0.92; p.rot = fx === "bonk" ? -1.2 : 0; p.dur = 320;
+      p.easing = "cubic-bezier(0.05, 0.7, 0.1, 1)";
+    } else if (fx === "bruh" || fx === "blackhole") {
+      p.fromY = 16; p.scale = 0.95; p.dur = 420;
+    } else if (fx === "popups" || fx === "glitch" || fx === "cyber") {
+      p.fromY = 8; p.scale = 0.96; p.easing = "cubic-bezier(0.2, 0, 0, 1)";
+    } else if (fx === "confetti") {
+      p.fromY = 20; p.rot = -1.5; p.scale = 0.94; p.dur = 340;
+    } else if (fx === "fade" || fx === "off") {
+      p.fromY = 10; p.scale = 0.985; p.dur = 360;
+    }
+    return p;
+  }
+
   function animateFeedbackIn(root) {
     if (Date.now() > feedbackWatchUntil || reducedMotion()) return;
     if (!root || root.nodeType !== 1) return;
+    if (typeof Element.prototype.animate !== "function") return;
     var w = window.innerWidth, h = window.innerHeight;
     var all = [root].concat(Array.from(root.querySelectorAll("*")));
     for (var el of all) {
@@ -1021,21 +1067,35 @@
       if (!text || text.length > 320 || !FEEDBACK_RE.test(text)) continue;
       var rect = el.getBoundingClientRect();
       if (rect.width < 40 || rect.height < 18) continue;
-      // Skip huge containers that merely include an article/post with matching text.
       if (rect.width * rect.height > w * h * 0.42) continue;
       var role = (el.getAttribute("role") || "").toLowerCase();
       var isDialog = /dialog|alertdialog|menu/.test(role) || /alert|status/.test(role);
-      var isToastLike = rect.top > h * 0.55 || rect.bottom > h * 0.82;
-      var fromY = isToastLike ? 14 : (rect.top < h * 0.28 ? -10 : 0);
-      var scale = isDialog || rect.width > 260 ? 0.96 : 0.98;
+      var p = feedbackMotion();
+      var ink = feedbackInk();
+      var ring = withAlpha(ink, p.shadow);
+      var glow = withAlpha(ink, p.glow);
+      var scale = isDialog || rect.width > 260 ? Math.min(p.scale, 0.96) : p.scale;
       feedbackAnimated.add(el);
       el.animate(
         [
-          { opacity: 0, transform: "translateY(" + fromY + "px) scale(" + scale + ")" },
-          { opacity: 1, transform: "translateY(0) scale(1.012)", offset: 0.66 },
-          { opacity: 1, transform: "translateY(0) scale(1)" },
+          {
+            opacity: 0,
+            transform: "translate(" + p.fromX + "px," + p.fromY + "px) rotate(" + p.rot + "deg) scale(" + scale + ")",
+            boxShadow: "0 0 0 0px " + ring + ", 0 0 0 " + glow,
+          },
+          {
+            opacity: 1,
+            transform: "translate(0px,0px) rotate(0deg) scale(1.012)",
+            boxShadow: "0 0 0 1px " + ring + ", 0 14px 36px " + glow,
+            offset: 0.66,
+          },
+          {
+            opacity: 1,
+            transform: "translate(0px,0px) rotate(0deg) scale(1)",
+            boxShadow: "0 0 0 0px transparent, 0 0 0 transparent",
+          },
         ],
-        { duration: 380, easing: "cubic-bezier(0.05, 0.7, 0.1, 1)", fill: "both" }
+        { duration: p.dur, easing: p.easing, fill: "none" }
       );
       var options = Array.from(el.querySelectorAll('button, [role="button"], a[role="button"]'));
       options.forEach(function (btn, i) {
@@ -1043,18 +1103,32 @@
         feedbackAnimated.add(btn);
         btn.animate(
           [
-            { opacity: 0, transform: "translateY(7px) scale(0.98)" },
-            { opacity: 1, transform: "translateY(0) scale(1)" },
+            {
+              opacity: 0,
+              transform: "translateY(7px) scale(0.98)",
+              boxShadow: "0 0 0 0px " + ring,
+            },
+            {
+              opacity: 1,
+              transform: "translateY(0) scale(1)",
+              boxShadow: "0 0 0 1px " + ring,
+              offset: 0.7,
+            },
+            {
+              opacity: 1,
+              transform: "translateY(0) scale(1)",
+              boxShadow: "0 0 0 0px transparent",
+            },
           ],
           {
-            duration: 260,
+            duration: 280,
             delay: 130 + i * 65,
-            easing: "cubic-bezier(0.2, 0, 0, 1)",
+            easing: p.easing,
             fill: "backwards",
           }
         );
       });
-      if (DEBUG) console.log("[slop-mutter debug] feedback animated", { role: role, text: text.slice(0, 90), options: options.length });
+      if (DEBUG) console.log("[slop-mutter debug] feedback animated", { effect: ACTIVE_EFFECT, theme: document.documentElement.getAttribute(THEME_ATTR), ink: ink, role: role, text: text.slice(0, 90), options: options.length });
       return;
     }
   }
